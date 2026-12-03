@@ -26,6 +26,18 @@
       "types": "./dist/alert.d.ts",
       "default": "./dist/alert.js"
     },
+    "./link": {
+      "types": "./dist/link.d.ts",
+      "default": "./dist/link.js"
+    },
+    "./safe-url": {
+      "types": "./dist/safe-url.d.ts",
+      "default": "./dist/safe-url.js"
+    },
+    "./textarea": {
+      "types": "./dist/textarea.d.ts",
+      "default": "./dist/textarea.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {

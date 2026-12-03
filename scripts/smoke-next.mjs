@@ -43,9 +43,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 // A Server Component importing both a server-safe and two client components.
 writeFileSync(
   join(app, "app/page.tsx"),
-  `import { Alert, Button, TextInput } from "@mashrabiya-ui/components";
+  `import { Alert, Button, Link, Textarea, TextInput } from "@mashrabiya-ui/components";
 export default function Page() {
-  return <main><Alert title="تنبيه من الخادم">محتوى</Alert><TextInput label="الاسم" /><Button type="submit">إرسال</Button></main>;
+  return <main><Alert title="تنبيه من الخادم">محتوى</Alert><TextInput label="الاسم" /><Textarea label="الوصف" /><Link href="/terms">الشروط</Link><Button type="submit">إرسال</Button></main>;
 }
 `,
 );
@@ -54,7 +54,14 @@ run("npx", ["next", "build"], app);
 
 const { readFileSync } = await import("node:fs");
 const html = readFileSync(join(app, ".next/server/app/index.html"), "utf8");
-for (const expected of ["msh-alert", "msh-field__input", "msh-button", "تنبيه من الخادم"]) {
+for (const expected of [
+  "msh-alert",
+  "msh-field__input",
+  "msh-field__textarea",
+  "msh-link",
+  "msh-button",
+  "تنبيه من الخادم",
+]) {
   if (!html.includes(expected)) throw new Error(`Prerendered HTML is missing ${expected}`);
 }
 console.log(`\nSmoke test passed with React ${react}: ${app}`);

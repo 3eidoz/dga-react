@@ -13,7 +13,7 @@ for (const name of readdirSync("packages/components/dist").filter((f) => f.endsW
 }
 // Real consumer cost, including dependencies but excluding React.
 const dir = mkdtempSync(join(tmpdir(), "msh-size-"));
-for (const name of ["Alert", "Button", "TextInput"]) {
+for (const name of ["Alert", "Button", "Link", "TextInput", "Textarea"]) {
   const entry = join(dir, `${name}.js`);
   writeFileSync(entry, `export { ${name} } from "${process.cwd()}/packages/components/dist/index.js";`);
   const out = await build({

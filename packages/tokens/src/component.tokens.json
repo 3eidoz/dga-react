@@ -79,6 +79,14 @@
     "border-error": {
       "$value": "{color.red.700}",
       "$type": "color"
+    },
+    "height-textarea": {
+      "$value": "6rem",
+      "$type": "dimension"
+    },
+    "padding-block": {
+      "$value": "{space.3}",
+      "$type": "dimension"
     }
   },
   "alert": {
@@ -207,6 +215,40 @@
         "$value": "{color.neutral.50}",
         "$type": "color"
       }
+    }
+  },
+  "link": {
+    "primary": {
+      "$value": "{color.green.600}",
+      "$type": "color"
+    },
+    "primary-hover": {
+      "$value": "{color.green.700}",
+      "$type": "color"
+    },
+    "primary-pressed": {
+      "$value": "{color.green.900}",
+      "$type": "color"
+    },
+    "neutral": {
+      "$value": "{color.neutral.700}",
+      "$type": "color"
+    },
+    "neutral-hover": {
+      "$value": "{color.neutral.800}",
+      "$type": "color"
+    },
+    "neutral-pressed": {
+      "$value": "{color.neutral.950}",
+      "$type": "color"
+    },
+    "visited": {
+      "$value": "{color.green.800}",
+      "$type": "color"
+    },
+    "on-color": {
+      "$value": "{color.white}",
+      "$type": "color"
     }
   }
 }

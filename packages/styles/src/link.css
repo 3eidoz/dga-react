@@ -1,0 +1,65 @@
+.msh-link {
+  --_fg: var(--msh-link-primary);
+  --_fg-hover: var(--msh-link-primary-hover);
+  --_fg-pressed: var(--msh-link-primary-pressed);
+  --_fg-visited: var(--msh-link-visited);
+  --_focus: var(--msh-semantic-text-default);
+
+  color: var(--_fg);
+  overflow-wrap: anywhere;
+  text-decoration-line: underline;
+  text-underline-offset: 0.2em;
+}
+
+.msh-link[data-variant="neutral"] {
+  --_fg: var(--msh-link-neutral);
+  --_fg-hover: var(--msh-link-neutral-hover);
+  --_fg-pressed: var(--msh-link-neutral-pressed);
+}
+
+/* For dark or brand-coloured backgrounds. Opacity states in Figma are not used: they lose contrast. */
+.msh-link[data-variant="on-color"] {
+  --_fg: var(--msh-link-on-color);
+  --_fg-hover: var(--msh-link-on-color);
+  --_fg-pressed: var(--msh-link-on-color);
+  --_fg-visited: var(--msh-link-on-color);
+  --_focus: var(--msh-link-on-color);
+}
+
+.msh-link[data-size="md"] {
+  font-size: var(--msh-font-size-md);
+  line-height: var(--msh-font-line-height-md);
+}
+
+.msh-link[data-size="sm"] {
+  font-size: var(--msh-font-size-sm);
+  line-height: var(--msh-font-line-height-sm);
+}
+
+.msh-link[data-standalone] {
+  text-decoration-line: none;
+}
+
+.msh-link:visited {
+  color: var(--_fg-visited);
+}
+
+.msh-link[href]:hover {
+  color: var(--_fg-hover);
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--msh-border-width-thick);
+}
+
+.msh-link[href]:active {
+  color: var(--_fg-pressed);
+}
+
+.msh-link:focus-visible {
+  outline: var(--msh-border-width-thick) solid var(--_focus);
+  outline-offset: var(--msh-space-0-5);
+}
+
+.msh-link[data-blocked] {
+  color: inherit;
+  text-decoration-line: none;
+}

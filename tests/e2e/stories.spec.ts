@@ -1,11 +1,14 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
 
 const stories = [
   "components-button--variants",
   "components-textinput--states",
   "components-alert--tones",
   "components-alert--dismiss",
+  "components-link--variants",
+  "components-textarea--states",
 ];
 const locales = [
   { id: "ar-SA", dir: "rtl" },
@@ -14,10 +17,7 @@ const locales = [
 
 async function open(page: Page, story: string, locale: string) {
   await page.goto(`/iframe.html?id=${story}&viewMode=story&globals=locale:${locale};a11y.manual:!true`);
-  await page
-    .locator("#storybook-root .msh-button, #storybook-root .msh-field, #storybook-root .msh-alert")
-    .first()
-    .waitFor();
+  await page.locator("#storybook-root :is(.msh-button, .msh-field, .msh-alert, .msh-link)").first().waitFor();
 }
 
 for (const story of stories) {
@@ -90,4 +90,33 @@ test("a pending button does not react to hover", async ({ page, isMobile }) => {
   const pending = page.locator(".msh-button[data-pending]");
   await pending.hover();
   await expect(pending).toHaveCSS("background-color", "rgb(27, 131, 84)");
+});
+
+test("link hover and pressed colours keep text contrast", async ({ page, isMobile }) => {
+  test.skip(isMobile, "no hover on touch devices");
+  await open(page, "components-link--variants", "en");
+  const link = page.locator(".msh-link").first();
+  await expect(link).toHaveCSS("text-decoration-line", "underline");
+  await expect(page.locator(".msh-link[data-standalone]")).toHaveCSS("text-decoration-line", "none");
+  await link.hover();
+  await expect(link).toHaveCSS("color", "rgb(22, 106, 69)");
+  await page.mouse.down();
+  await expect(link).toHaveCSS("color", "rgb(16, 70, 49)");
+  await page.mouse.up();
+});
+
+test("textarea has the specified minimum height and resizes vertically only", async ({ page }) => {
+  await open(page, "components-textarea--states", "ar-SA");
+  const area = page.locator(".msh-field__textarea").first();
+  expect((await area.boundingBox())?.height).toBeGreaterThanOrEqual(96);
+  await expect(area).toHaveCSS("resize", "vertical");
+});
+
+test("textarea keeps its height when text-input.css loads after textarea.css", async ({ page }) => {
+  const css = (name: string) => readFileSync(`packages/styles/dist/${name}.css`, "utf8");
+  await page.setContent(
+    '<div class="msh-field"><textarea class="msh-field__input msh-field__textarea"></textarea></div>',
+  );
+  for (const name of ["base", "textarea", "text-input"]) await page.addStyleTag({ content: css(name) });
+  await expect(page.locator("textarea")).toHaveCSS("min-height", "96px");
 });

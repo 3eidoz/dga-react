@@ -21,6 +21,22 @@ Load `index.css`, or `base.css` followed by per-component files.
 - `data-size`: `lg` (default), `md`
 - Non-React consumers must wire `label[for]`, `aria-describedby` and `aria-invalid` themselves.
 
+## Textarea
+
+Same structure as Text input (without `data-size`), with `textarea.msh-field__input.msh-field__textarea`. `textarea.css` includes the
+shared field rules.
+
+## Link
+
+`a.msh-link[data-variant][data-size?][data-standalone?][data-blocked?]`
+
+- `data-variant`: `primary` (default), `neutral`, `on-color`
+- `data-size`: `md`, `sm`; omitted links inherit the text size
+- a visited `neutral` link takes the primary visited colour, as in Figma
+- `primary` meets 4.5:1 on white and the `-25` tints, not on darker surfaces such as
+  `--msh-semantic-surface-hover` (4.32:1); use `neutral` there
+- underlined unless `data-standalone`; `data-blocked` marks a rejected URL (no `href`)
+
 ## Alert
 
 `.msh-alert[data-tone]` containing `.msh-alert__icon`, `.msh-alert__content`

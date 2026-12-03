@@ -1,0 +1,7 @@
+/* Compound selector: text-input.css may load after this file and must not reset the height. */
+.msh-field__input.msh-field__textarea {
+  min-block-size: var(--msh-field-height-textarea);
+  padding-block: var(--msh-field-padding-block);
+  /* Horizontal resizing would break the layout at narrow widths. */
+  resize: vertical;
+}

@@ -15,10 +15,18 @@ const base =
 await writeFile(at("./dist/base.css"), base);
 
 let all = base;
-for (const name of ["button", "text-input", "alert"]) {
-  const css = wrap("msh.components", await readFile(at(`./src/${name}.css`), "utf8"));
+const source = (name) => readFile(at(`./src/${name}.css`), "utf8");
+for (const name of ["button", "text-input", "alert", "link"]) {
+  const css = wrap("msh.components", await source(name));
   // Per-component files require base.css to be loaded first.
   await writeFile(at(`./dist/${name}.css`), layers + css);
   all += css;
 }
+const textarea = wrap("msh.components", await source("textarea"));
+// textarea.css carries the shared field rules so that it works without text-input.css.
+await writeFile(
+  at("./dist/textarea.css"),
+  layers + wrap("msh.components", await source("text-input")) + textarea,
+);
+all += textarea;
 await writeFile(at("./dist/index.css"), all);
