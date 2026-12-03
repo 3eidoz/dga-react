@@ -1,0 +1,169 @@
+.msh-radio {
+  --_checked: var(--msh-radio-primary);
+  --_checked-hover: var(--msh-radio-primary-hover);
+  --_checked-pressed: var(--msh-radio-primary-pressed);
+  --_mark: var(--_checked);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--msh-space-1);
+  text-align: start;
+}
+
+.msh-radio[data-variant="neutral"] {
+  --_checked: var(--msh-radio-neutral);
+  --_checked-hover: var(--msh-radio-neutral-hover);
+  --_checked-pressed: var(--msh-radio-neutral-pressed);
+}
+
+.msh-radio__control {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--msh-radio-gap);
+  min-block-size: var(--msh-radio-size);
+  color: var(--msh-semantic-text-display);
+  font-size: var(--msh-font-size-md);
+  font-weight: var(--msh-font-weight-medium);
+  line-height: var(--msh-font-line-height-md);
+  cursor: pointer;
+}
+
+.msh-radio__label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.msh-radio__circle {
+  position: relative;
+  flex: none;
+  inline-size: var(--msh-radio-size);
+  block-size: var(--msh-radio-size);
+  border: var(--msh-border-width-thin) solid var(--msh-radio-border);
+  border-radius: 50%;
+  background: var(--msh-radio-background);
+}
+
+.msh-radio__circle::after {
+  position: absolute;
+  /* The inner dot is five eighths of the circle in Figma. */
+  inset: 18%;
+  border-radius: 50%;
+  background: var(--_mark);
+  content: "";
+  visibility: hidden;
+}
+
+.msh-radio__control[data-selected] .msh-radio__circle {
+  border-color: var(--_mark);
+}
+
+.msh-radio__control[data-selected] .msh-radio__circle::after {
+  visibility: visible;
+}
+
+.msh-radio__control:is([data-hovered], [data-pressed]):not([data-readonly]) .msh-radio__circle {
+  box-shadow: 0 0 0 var(--msh-space-1) var(--msh-radio-halo);
+}
+
+.msh-radio__control[data-pressed]:not([data-readonly], [data-selected]) .msh-radio__circle {
+  background: var(--msh-radio-pressed);
+}
+
+.msh-radio__control[data-hovered]:not([data-readonly]) {
+  --_mark: var(--_checked-hover);
+}
+
+.msh-radio__control[data-pressed]:not([data-readonly]) {
+  --_mark: var(--_checked-pressed);
+}
+
+.msh-radio__control[data-invalid] .msh-radio__circle {
+  border-color: var(--msh-field-border-error);
+}
+
+/* Invalid stays visible through hover and press. */
+.msh-radio .msh-radio__control[data-invalid] {
+  --_mark: var(--msh-field-border-error);
+}
+
+.msh-radio__control[data-focus-visible] .msh-radio__circle {
+  outline: var(--msh-border-width-thick) solid var(--msh-semantic-text-default);
+  outline-offset: var(--msh-space-0-5);
+}
+
+.msh-radio__control[data-readonly] {
+  cursor: default;
+}
+
+.msh-radio__control[data-disabled] {
+  color: var(--msh-semantic-text-disabled);
+  cursor: not-allowed;
+}
+
+.msh-radio .msh-radio__control[data-disabled] {
+  --_mark: var(--msh-semantic-border-disabled);
+}
+
+.msh-radio__control[data-disabled] .msh-radio__circle {
+  border-color: var(--msh-semantic-border-disabled);
+}
+
+.msh-radio > .msh-field__description {
+  padding-inline-start: calc(var(--msh-radio-size) + var(--msh-radio-gap));
+}
+
+.msh-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--msh-field-gap);
+  color: var(--msh-semantic-text-default);
+  text-align: start;
+}
+
+.msh-radio-group__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--msh-space-3);
+}
+
+.msh-radio-group[data-orientation="horizontal"] .msh-radio-group__items {
+  flex-flow: row wrap;
+  column-gap: var(--msh-space-6);
+}
+
+/*
+ * Forced colours replace backgrounds, which would hide the dot. Opting the circle out of adjustment lets
+ * every authored state colour through, so these declarations have to win over all of them.
+ */
+@media (forced-colors: active) {
+  .msh-radio__circle {
+    forced-color-adjust: none;
+    border-color: ButtonText !important;
+    background: Canvas !important;
+    box-shadow: none !important;
+  }
+
+  .msh-radio__control[data-selected] .msh-radio__circle {
+    border-color: Highlight !important;
+  }
+
+  .msh-radio__circle::after {
+    background: Highlight !important;
+  }
+
+  .msh-radio__control[data-focus-visible] .msh-radio__circle {
+    outline-color: Highlight;
+  }
+
+  .msh-radio__control[data-disabled] {
+    color: GrayText;
+  }
+
+  .msh-radio__control[data-disabled] .msh-radio__circle {
+    border-color: GrayText !important;
+  }
+
+  .msh-radio__control[data-disabled] .msh-radio__circle::after {
+    background: GrayText !important;
+  }
+}

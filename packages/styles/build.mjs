@@ -24,7 +24,7 @@ for (const name of ["button", "text-input", "alert", "link"]) {
 }
 // These reuse the field label and message rules, so each file carries them and works without text-input.css.
 const field = wrap("msh.components", await source("text-input"));
-for (const name of ["textarea", "checkbox"]) {
+for (const name of ["textarea", "checkbox", "radio"]) {
   const css = wrap("msh.components", await source(name));
   await writeFile(at(`./dist/${name}.css`), layers + field + css);
   all += css;

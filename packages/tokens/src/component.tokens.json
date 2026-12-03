@@ -314,5 +314,55 @@
       "$value": "{color.neutral.700}",
       "$type": "color"
     }
+  },
+  "radio": {
+    "size": {
+      "$value": "1.5rem",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.4}",
+      "$type": "dimension"
+    },
+    "background": {
+      "$value": "{semantic.surface.default}",
+      "$type": "color"
+    },
+    "border": {
+      "$value": "{color.neutral.500}",
+      "$type": "color"
+    },
+    "halo": {
+      "$value": "{color.neutral.100}",
+      "$type": "color"
+    },
+    "pressed": {
+      "$value": "{color.neutral.300}",
+      "$type": "color"
+    },
+    "primary": {
+      "$value": "{color.green.600}",
+      "$type": "color"
+    },
+    "primary-hover": {
+      "$value": "{color.green.800}",
+      "$type": "color"
+    },
+    "primary-pressed": {
+      "$value": "{color.green.900}",
+      "$type": "color"
+    },
+    "neutral": {
+      "$value": "{color.neutral.950}",
+      "$type": "color"
+    },
+    "neutral-hover": {
+      "$value": "{color.neutral.800}",
+      "$type": "color"
+    },
+    "neutral-pressed": {
+      "$value": "{color.neutral.700}",
+      "$type": "color"
+    }
   }
 }

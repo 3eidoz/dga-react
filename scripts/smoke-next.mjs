@@ -43,9 +43,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 // A Server Component importing both a server-safe and two client components.
 writeFileSync(
   join(app, "app/page.tsx"),
-  `import { Alert, Button, Checkbox, CheckboxGroup, Link, Textarea, TextInput } from "@mashrabiya-ui/components";
+  `import { Alert, Button, Checkbox, CheckboxGroup, Link, Radio, RadioGroup, Textarea, TextInput } from "@mashrabiya-ui/components";
 export default function Page() {
-  return <main><Alert title="تنبيه من الخادم">محتوى</Alert><TextInput label="الاسم" /><Textarea label="الوصف" /><CheckboxGroup label="القنوات"><Checkbox value="sms">رسالة</Checkbox></CheckboxGroup><Link href="/terms">الشروط</Link><Button type="submit">إرسال</Button></main>;
+  return <main><Alert title="تنبيه من الخادم">محتوى</Alert><TextInput label="الاسم" /><Textarea label="الوصف" /><RadioGroup label="الاستلام"><Radio value="sms">رسالة</Radio></RadioGroup><CheckboxGroup label="القنوات"><Checkbox value="sms">رسالة</Checkbox></CheckboxGroup><Link href="/terms">الشروط</Link><Button type="submit">إرسال</Button></main>;
 }
 `,
 );
@@ -61,6 +61,7 @@ for (const expected of [
   "msh-link",
   "msh-checkbox__control",
   "msh-checkbox-group",
+  "msh-radio-group",
   "msh-button",
   "تنبيه من الخادم",
 ]) {

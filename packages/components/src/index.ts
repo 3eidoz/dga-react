@@ -3,5 +3,6 @@ export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from ".
 export { Checkbox, CheckboxGroup, type CheckboxGroupProps, type CheckboxProps } from "./checkbox.js";
 export { Link, type LinkProps, type LinkVariant } from "./link.js";
 export { safeUrl } from "./safe-url.js";
+export { Radio, RadioGroup, type RadioGroupProps, type RadioProps } from "./radio.js";
 export { Textarea, type TextareaProps } from "./textarea.js";
 export { TextInput, type TextInputProps } from "./text-input.js";

@@ -43,6 +43,21 @@ shared field rules.
 - non-React consumers must maintain the state attributes themselves
 - `checkbox.css` includes the shared field rules
 
+## Radio
+
+`.msh-radio-group[data-orientation]` containing a `.msh-field__label`, `.msh-radio-group__items` and the group
+messages. Each item is `.msh-radio[data-variant]` containing `label.msh-radio__control` (a visually hidden
+`input`, `.msh-radio__circle`, `.msh-radio__label`) and `.msh-field__description?`.
+
+- `data-variant`: `primary` (default), `neutral`
+- state attributes on the control: `data-selected`, `data-hovered`, `data-pressed`, `data-focus-visible`,
+  `data-invalid`, `data-readonly`, `data-disabled`
+- non-React consumers must maintain the state attributes themselves
+- `radio.css` includes the shared field rules
+- `value={null}` means no selection. The React component keeps the group reachable with Tab when the value is
+  empty or matches no option, after clearing and after form reset. WebKit still skips a group whose selected
+  option is disabled, so do not select a disabled option
+
 ## Link
 
 `a.msh-link[data-variant][data-size?][data-standalone?][data-blocked?]`

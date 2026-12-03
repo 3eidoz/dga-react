@@ -11,6 +11,9 @@ const stories = [
   "components-textarea--states",
   "components-checkbox--states",
   "components-checkbox--group",
+  "components-radio--states",
+  "components-radio--unmatched-values",
+  "components-radio--clearing-the-value",
 ];
 const locales = [
   { id: "ar-SA", dir: "rtl" },
@@ -20,7 +23,7 @@ const locales = [
 async function open(page: Page, story: string, locale: string) {
   await page.goto(`/iframe.html?id=${story}&viewMode=story&globals=locale:${locale};a11y.manual:!true`);
   await page
-    .locator("#storybook-root :is(.msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox)")
+    .locator("#storybook-root :is(.msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio)")
     .first()
     .waitFor();
 }
@@ -189,4 +192,107 @@ test("forced colours ignore authored hover and pressed colours", async ({ page, 
     for (const state of ["data-hovered", "data-pressed"])
       expect(await styles(`${base} ${state}`)).toEqual(rest);
   }
+});
+
+test("radio arrow keys follow the right-to-left row", async ({ page, isMobile }) => {
+  test.skip(isMobile, "keyboard behaviour is covered on desktop engines");
+  await open(page, "components-radio--states", "ar-SA");
+  const row = page.locator('.msh-radio-group[data-orientation="horizontal"]');
+  await row.locator('input[value="email"]').focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(row.locator('input[value="sms"]')).toBeChecked();
+  const first = await row.locator(".msh-radio").nth(0).boundingBox();
+  const second = await row.locator(".msh-radio").nth(1).boundingBox();
+  expect(first!.x).toBeGreaterThan(second!.x);
+});
+
+const radioMarkup = (attrs: string) =>
+  `<div class="msh-radio" data-variant="primary"><label class="msh-radio__control" ${attrs}><span class="msh-radio__circle"></span>x</label><span class="msh-field__description">d</span></div>`;
+const dot = (page: Page) =>
+  page.locator(".msh-radio__circle").evaluate((el) => getComputedStyle(el, "::after").backgroundColor);
+
+test("radio.css works with base.css alone and invalid stays red on hover and press", async ({ page }) => {
+  for (const state of ["", "data-hovered", "data-pressed"]) {
+    await page.setContent(radioMarkup(`data-selected data-invalid ${state}`));
+    for (const name of ["base", "radio"])
+      await page.addStyleTag({ content: readFileSync(`packages/styles/dist/${name}.css`, "utf8") });
+    expect(await dot(page)).toBe("rgb(180, 35, 24)");
+    await expect(page.locator(".msh-field__description")).toHaveCSS("padding-left", "40px");
+  }
+});
+
+test("radio keeps a visible dot in forced colours", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "forced colours emulation");
+  await page.emulateMedia({ forcedColors: "active" });
+  const seen = new Set<string>();
+  for (const state of ["", "data-hovered", "data-pressed"]) {
+    await page.setContent(radioMarkup(`data-selected ${state}`));
+    await page.addStyleTag({ content: readFileSync("packages/styles/dist/index.css", "utf8") });
+    const background = await page
+      .locator(".msh-radio__circle")
+      .evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(await dot(page)).not.toBe(background);
+    seen.add(await dot(page));
+  }
+  expect(seen.size).toBe(1);
+});
+
+for (const [name, index] of [
+  ["an empty value", 0],
+  ["a disabled selected option", 1],
+] as const) {
+  test(`Tab reaches a radio group with ${name}`, async ({ page, browserName, isMobile }) => {
+    test.skip(isMobile, "keyboard behaviour is covered on desktop engines");
+    // Known limitation: WebKit skips every other radio while the checked one is disabled, even with a tabindex.
+    test.fail(browserName === "webkit" && index === 1, "WebKit native radio behaviour");
+    const tab = browserName === "webkit" && process.platform === "darwin" ? "Alt+Tab" : "Tab";
+    await open(page, "components-radio--unmatched-values", "en");
+    const first = page.locator(".msh-radio-group").nth(index).locator('input[value="sms"]');
+    // Start from the element just before the group under test.
+    if (index === 0) await page.getByRole("button").focus();
+    else await page.locator(".msh-radio-group").nth(0).locator('input[value="sms"]').focus();
+    await page.keyboard.press(tab);
+    await expect(first).toBeFocused({ timeout: 2000 });
+    await page.keyboard.press("Space");
+    await expect(first).toBeChecked();
+  });
+}
+
+test("a radio group stays one tab stop after clearing and after form reset", async ({
+  page,
+  browserName,
+  isMobile,
+}) => {
+  test.skip(isMobile, "keyboard behaviour is covered on desktop engines");
+  const tab = browserName === "webkit" && process.platform === "darwin" ? "Alt+Tab" : "Tab";
+  await open(page, "components-radio--clearing-the-value", "en");
+  const groups = page.locator(".msh-radio-group");
+  const clear = page.locator("#clear");
+  const inFirst = () => groups.nth(0).locator("input:focus");
+  const expectOneStop = async () => {
+    await clear.focus();
+    await page.keyboard.press(tab);
+    await expect(inFirst()).toHaveCount(1);
+    await page.keyboard.press(tab);
+    await expect(inFirst()).toHaveCount(0);
+  };
+
+  await expectOneStop(); // empty string
+  await clear.click();
+  await expectOneStop(); // back to null
+  await groups.nth(0).getByText("Post").click();
+  await expectOneStop(); // selected
+  await clear.click();
+  await expectOneStop(); // cleared after a selection
+
+  const second = groups.nth(1);
+  await second.getByText("Post").click();
+  const reset = page.locator('button[type="reset"]');
+  await reset.click();
+  await expect(second.locator("input:checked")).toHaveCount(0);
+  await reset.focus();
+  await page.keyboard.press(tab);
+  await expect(second.locator("input:focus")).toHaveCount(1);
+  await page.keyboard.press(tab);
+  await expect(second.locator("input:focus")).toHaveCount(0);
 });

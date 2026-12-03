@@ -21,6 +21,7 @@
     "./link.css": "./dist/link.css",
     "./textarea.css": "./dist/textarea.css",
     "./checkbox.css": "./dist/checkbox.css",
+    "./radio.css": "./dist/radio.css",
     "./package.json": "./package.json"
   },
   "scripts": {
