@@ -10,11 +10,11 @@ Arabic: [README.ar.md](README.ar.md)
 
 ## Packages
 
-| Package | Contents |
-|---|---|
-| `@dga-react/tokens` | DTCG tokens, built to CSS custom properties, JS/TypeScript and JSON |
-| `@dga-react/styles` | Framework-independent CSS with a documented class and attribute contract |
-| `@dga-react/components` | React components (peer: React 18.3 or 19) |
+| Package                 | Contents                                                                 |
+| ----------------------- | ------------------------------------------------------------------------ |
+| `@dga-react/tokens`     | DTCG tokens, built to CSS custom properties, JS/TypeScript and JSON      |
+| `@dga-react/styles`     | Framework-independent CSS with a documented class and attribute contract |
+| `@dga-react/components` | React components (peer: React 18.3 or 19)                                |
 
 All three are marked `private` so they cannot be published by accident.
 

@@ -1,0 +1,43 @@
+# React for experienced engineers (learned through this repository)
+
+## Mental model
+
+A component is a function from props and state to a description of UI. React calls it again when state changes and applies the difference to the DOM.
+Compared with server templates (Twig): rendering happens repeatedly and can run on both server and client, so render code must be pure.
+
+## Milestone 1: concepts in the code
+
+| Concept                                          | Where                             | Point                                                                                                           |
+| ------------------------------------------------ | --------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Props typed as an extension of native attributes | `button.tsx`                      | consumers keep every HTML attribute                                                                             |
+| Discriminated union                              | `alert.tsx` `Dismiss`             | the compiler rejects a close button without a name                                                              |
+| `forwardRef`                                     | all three                         | a ref is an escape hatch to the DOM node; React 19 allows `ref` as a prop, 18 does not                          |
+| Controlled and uncontrolled                      | `TextInput` tests                 | controlled: your state is the source of truth, like server-validated form state. Uncontrolled: the DOM holds it |
+| Composition                                      | `TextInput`                       | React Aria's `TextField` shares ids through context so label, input and error link themselves                   |
+| Server and client components                     | `alert.tsx` vs `button.tsx`       | "use client" marks a boundary. Props crossing it must be serializable, so a server page cannot pass `onClick`   |
+| Local state                                      | `alert.stories.tsx` `Dismissible` | state lives in the lowest component that needs it                                                               |
+| No effects in the library                        | whole package                     | derive during render; effects synchronize with outside systems (the Storybook decorator sets `dir` on `<html>`) |
+| Hydration                                        | `ssr.test.tsx`                    | server and client markup must match; avoid `Date.now()`, random ids (use `useId`) and `window` in render        |
+
+## Pitfalls
+
+Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).
+
+## Exercises (implement yourself, then ask for review)
+
+1. Add `secondary-solid` and `transparent` Button variants from Figma. Practise tokens, union types, one test each.
+2. Build `Textarea` from `TextInput`. Decide what to share and what to duplicate; justify it.
+3. Build `Checkbox` with React Aria, including indeterminate. Predict the keyboard behaviour before testing.
+4. Add `Link` with URL sanitising and tests for `javascript:` and protocol-relative URLs.
+5. In the Next.js smoke page, add a client form with state; then move submission to a Server Action and explain what moved across the boundary.
+
+Review criteria: public API, accessible name, RTL, tests that assert behaviour, no unnecessary state or effects.
+
+## Roadmap
+
+| Stage          | React and TypeScript                                              | Next.js and platform                               |
+| -------------- | ----------------------------------------------------------------- | -------------------------------------------------- |
+| Phase 2        | rendering, state, events, composition, generics                   | server vs client components                        |
+| Phase 3        | context, refs and focus, `useId`, portals, `useSyncExternalStore` | hydration debugging, streaming                     |
+| Phase 5        | performance profiling                                             | App Router, forms and Server Actions, i18n routing |
+| Phase 6 onward | API review and deprecation                                        | release engineering                                |

@@ -1,0 +1,16 @@
+# Component standards
+
+- Native element first; React Aria when behaviour is non-trivial.
+- Style only through `dga-` classes and `data-*` attributes listed in styles/CONTRACT.md.
+- No built-in user-facing text. Labels are props, and TypeScript requires them where an accessible name depends on them.
+- Add "use client" only to files that use hooks, context or attach their own event handlers.
+- `forwardRef` while React 18.3 is supported.
+- Controlled and uncontrolled forms for inputs.
+- Logical CSS properties only.
+- No `dangerouslySetInnerHTML` or HTML sinks (lint rule). Components that accept URLs must use one shared sanitizer, to be written with the first such component (Link).
+
+## Definition of done
+
+Classification and sources recorded; states implemented; types documented; Arabic and English; RTL and LTR; keyboard;
+unit, SSR and browser axe tests; Storybook story with limitations; 320px reflow; manual screen reader pass; matrix updated.
+None of the three proof of concept components meets this yet: manual screen reader testing is outstanding.

@@ -1,0 +1,111 @@
+# DGA traceability matrix
+
+Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. Do not edit by hand. Alignment tracking only. This is not DGA certification.
+
+| id | name | classification | status | priority | designFidelity | rtl | accessibility | tests | lastVerified |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| DGA-ACT-001 | Button | official-component | Partially aligned | P0 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
+| DGA-FRM-001 | Text Input | official-component | Partially aligned | P0 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
+| DGA-FDB-001 | Inline Alert | official-component | Partially aligned | P0 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
+| DGA-ACT-002 | Floating Button | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-ACT-003 | Dropdown Menu | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-ACT-004 | Link | official-component | Not started | P1 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-ACT-005 | Chip | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FRM-002 | Textarea | official-component | Not started | P1 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FRM-003 | Checkbox | official-component | Not started | P1 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FRM-004 | Radio | official-component | Not started | P1 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FRM-005 | Switch | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FRM-006 | Number Input | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FRM-007 | Dropdown Input | official-component | Not started | P1 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FRM-008 | Date Picker | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FRM-009 | File Upload | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FRM-010 | Slider | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FRM-011 | Progress Indicator (Steps) | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FRM-012 | Search Box | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FRM-013 | Tags | official-component | Not started | P1 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FRM-014 | Filtration | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-DSP-001 | Accordion | official-component | Not started | P1 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-DSP-002 | Card | official-component | Not started | P1 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-DSP-003 | Carousel | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-DSP-004 | List | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-DSP-005 | Code Snippet | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-DSP-006 | Quote | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-DSP-007 | Divider | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-DSP-008 | Digital Stamp | official-component | Blocked | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-DSP-009 | Avatar | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-DSP-010 | Metric | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-DSP-011 | Table | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-DSP-012 | Content Switcher | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-DSP-013 | Charts | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-DSP-014 | Structured List | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FDB-002 | Notification | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FDB-003 | Notification Toast | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FDB-004 | Modal | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FDB-005 | Tooltip | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FDB-006 | Rating | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-STS-001 | Loading | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-STS-002 | Progress Bar | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-STS-003 | Radial Stepper | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-STS-004 | Skeleton | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-NAV-001 | Breadcrumb | official-component | Not started | P1 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-NAV-002 | Menu | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-NAV-003 | Pagination | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-NAV-004 | Tabs | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-NAV-005 | Slideout Menu | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-SHL-001 | Navigation Header | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-SHL-002 | Navigation Drawer | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-SHL-003 | Table of Contents | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-SHL-004 | Second Navigation Header | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-SHL-005 | Footer | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-PAT-001 | Home template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-PAT-002 | Contact Us template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-PAT-003 | Form template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-PAT-004 | Help and Support template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-PAT-005 | Feedback Section template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-PAT-006 | Service Page template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-PAT-007 | FAQ template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-PAT-008 | Site Map template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-PAT-009 | Page Not Found template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-PAT-010 | Search template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-PAT-011 | e-Participation template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-PAT-012 | About the Entity template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-PAT-013 | Content Page template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-PAT-014 | Cookies Banner template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-PAT-015 | Rating Section template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-PAT-016 | Life Journeys template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-PAT-017 | Chatbot template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| COM-001 | Password Input | specification-unavailable | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| COM-002 | Combobox | specification-unavailable | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| COM-003 | Multi-select | specification-unavailable | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| COM-004 | Time Picker | specification-unavailable | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| COM-005 | Phone Input | specification-unavailable | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| COM-006 | OTP Input | specification-unavailable | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| COM-007 | Empty State | specification-unavailable | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| COM-008 | Timeline | specification-unavailable | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| COM-009 | Popover | specification-unavailable | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| COM-010 | Skip Link | specification-unavailable | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| COM-011 | Language Switcher | specification-unavailable | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| COM-012 | Accessibility Controls | specification-unavailable | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+
+## Deviations and issues
+
+- DGA-ACT-001 Button: secondary-solid, transparent, on-color and icon-only variants not implemented
+- DGA-ACT-001 Button: selected state not implemented
+- DGA-FRM-001 Text Input: resting border neutral-500 instead of neutral-400 for WCAG 1.4.11
+- DGA-FRM-001 Text Input: prefix, suffix and filled styles not implemented
+- DGA-FDB-001 Inline Alert: placeholder icons, not the DGA icon set
+- DGA-FDB-001 Inline Alert: action row and white background style not implemented
+- DGA-FDB-001 Inline Alert: accent drawn as border
+- DGA-DSP-008 Digital Stamp: Reserved identity element; no asset may be shipped
+- COM-001 Password Input: No standalone component found in the Figma library; would ship as a labelled community extension
+- COM-002 Combobox: No standalone component found in the Figma library; would ship as a labelled community extension
+- COM-003 Multi-select: No standalone component found in the Figma library; would ship as a labelled community extension
+- COM-004 Time Picker: No standalone component found in the Figma library; would ship as a labelled community extension
+- COM-005 Phone Input: No standalone component found in the Figma library; would ship as a labelled community extension
+- COM-006 OTP Input: No standalone component found in the Figma library; would ship as a labelled community extension
+- COM-007 Empty State: No standalone component found in the Figma library; would ship as a labelled community extension
+- COM-008 Timeline: No standalone component found in the Figma library; would ship as a labelled community extension
+- COM-009 Popover: No standalone component found in the Figma library; would ship as a labelled community extension
+- COM-010 Skip Link: No standalone component found in the Figma library; would ship as a labelled community extension
+- COM-011 Language Switcher: No standalone component found in the Figma library; would ship as a labelled community extension
+- COM-012 Accessibility Controls: No standalone component found in the Figma library; would ship as a labelled community extension
