@@ -1,0 +1,15 @@
+node_modules/
+dist/
+storybook-static/
+test-results/
+playwright-report/
+coverage/
+*.tgz
+*.tsbuildinfo
+.DS_Store
+.env*
+.omc/
+.claude/
+.playwright-mcp/
+# Third-party design sources are never committed
+*.fig

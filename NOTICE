@@ -1,0 +1,14 @@
+DGA React (working name)
+
+Independent community implementation. Not affiliated with, endorsed by or
+maintained by the Saudi Digital Government Authority (DGA).
+
+The MIT license covers the source code written for this project. It grants no
+rights to the DGA Platforms Code design system, its design values, names,
+logos, the Digital Stamp, national emblems or any third-party asset.
+Reuse terms for DGA design values are unresolved; see
+docs/research/licensing-assessment.md. Do not publish before they are.
+
+No DGA artwork, icon set or font file is distributed in this repository.
+Development-only dependency: IBM Plex Sans Arabic via @fontsource
+(SIL Open Font License 1.1), used by the local Storybook.

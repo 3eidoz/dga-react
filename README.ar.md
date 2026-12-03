@@ -1,0 +1,31 @@
+# DGA React (اسم مبدئي)
+
+مكوّنات React غير رسمية متوافقة مع نظام التصميم «كود المنصات» الصادر عن هيئة الحكومة الرقمية.
+
+**هذا المشروع غير تابع لهيئة الحكومة الرقمية، ولا معتمد منها، ولا تتولى صيانته.**
+**لم يُنشر بعد، ولا يُنشر قبل حسم القرارات المفتوحة في [docs/implementation-status.md](docs/implementation-status.md).**
+
+الحالة: نموذج أولي للتحقق من البنية، ويشمل رموز التصميم ومكوّنات الزر وحقل الإدخال والتنبيه.
+
+## التشغيل
+
+```bash
+corepack pnpm install
+corepack pnpm build
+corepack pnpm check
+corepack pnpm storybook
+```
+
+## الاستخدام
+
+```tsx
+import "@dga-react/styles/index.css";
+import { Alert, Button, TextInput } from "@dga-react/components";
+```
+
+حدّد `lang` و`dir` في المستند. لا توجد نصوص مدمجة داخل المكوّنات، وكل نص يُمرَّر خاصية.
+خط IBM Plex Sans Arabic غير مضمّن، ويحمّله تطبيقك.
+
+## الترخيص
+
+رخصة MIT تغطي الشيفرة فقط. اقرأ ملف [NOTICE](NOTICE).
