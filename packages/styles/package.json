@@ -1,0 +1,29 @@
+{
+  "name": "@dga-react/styles",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Unofficial framework-independent CSS aligned with the DGA Platforms Code. Not affiliated with the Saudi Digital Government Authority.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "CONTRACT.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    "./index.css": "./dist/index.css",
+    "./base.css": "./dist/base.css",
+    "./button.css": "./dist/button.css",
+    "./text-input.css": "./dist/text-input.css",
+    "./alert.css": "./dist/alert.css",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@dga-react/tokens": "workspace:*"
+  }
+}

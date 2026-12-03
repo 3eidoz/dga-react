@@ -1,0 +1,81 @@
+.dga-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dga-field-gap);
+  color: var(--dga-semantic-text-default);
+  text-align: start;
+}
+
+.dga-field__label {
+  font-size: var(--dga-font-size-sm);
+  font-weight: var(--dga-font-weight-medium);
+  line-height: var(--dga-font-line-height-sm);
+}
+
+.dga-field__required {
+  color: var(--dga-semantic-text-error);
+  margin-inline-start: var(--dga-space-1);
+}
+
+.dga-field__input {
+  inline-size: 100%;
+  min-block-size: var(--dga-field-height-lg);
+  padding-inline: var(--dga-field-padding-inline);
+  border: var(--dga-border-width-thin) solid var(--dga-field-border);
+  border-radius: var(--dga-field-radius);
+  background: var(--dga-field-background);
+  color: inherit;
+  font: inherit;
+  font-size: var(--dga-font-size-md);
+  line-height: var(--dga-font-line-height-md);
+  text-align: start;
+}
+
+.dga-field[data-size="md"] .dga-field__input {
+  min-block-size: var(--dga-field-height-md);
+}
+
+.dga-field__input::placeholder {
+  color: var(--dga-semantic-text-secondary);
+}
+
+.dga-field__input:hover {
+  border-color: var(--dga-field-border-hover);
+}
+
+.dga-field__input:focus {
+  border-color: var(--dga-field-border-focus);
+  outline: var(--dga-border-width-thick) solid transparent;
+  /* Underline from the Figma "Focused" state, plus its medium shadow. */
+  box-shadow:
+    inset 0 calc(-1 * var(--dga-border-width-thick)) 0 var(--dga-field-border-focus),
+    var(--dga-shadow-md);
+}
+
+.dga-field[data-invalid] .dga-field__input {
+  border-color: var(--dga-field-border-error);
+}
+
+.dga-field[data-disabled] .dga-field__input {
+  background: var(--dga-semantic-surface-default);
+  border-color: var(--dga-semantic-border-disabled);
+  color: var(--dga-semantic-text-disabled);
+  cursor: not-allowed;
+}
+
+.dga-field__description,
+.dga-field__error {
+  font-size: var(--dga-font-size-sm);
+  line-height: var(--dga-font-line-height-sm);
+  color: var(--dga-semantic-text-secondary);
+}
+
+.dga-field__error {
+  color: var(--dga-semantic-text-error);
+}
+
+@media (forced-colors: active) {
+  .dga-field__input:focus {
+    outline-color: Highlight;
+  }
+}
