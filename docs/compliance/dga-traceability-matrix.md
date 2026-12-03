@@ -12,7 +12,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-ACT-004 | Link | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
 | DGA-ACT-005 | Chip | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-002 | Textarea | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
-| DGA-FRM-003 | Checkbox | official-component | Not started | P1 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FRM-003 | Checkbox | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
 | DGA-FRM-004 | Radio | official-component | Not started | P1 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-005 | Switch | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-006 | Number Input | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
@@ -103,6 +103,11 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-FRM-002 Textarea: resting border neutral-500 instead of neutral-400 for WCAG 1.4.11
 - DGA-FRM-002 Textarea: read-only and filled styles not implemented
 - DGA-FRM-002 Textarea: custom scrollbar and resize handle replaced by native ones
+- DGA-FRM-003 Checkbox: invalid style is a project decision, not copied from Figma
+- DGA-FRM-003 Checkbox: no distinct read-only style (cursor and hover only)
+- DGA-FRM-003 Checkbox: in a required group every item is announced as required until one is selected (React Aria behaviour)
+- DGA-FRM-003 Checkbox: check mark and indeterminate mark drawn in CSS
+- DGA-FRM-003 Checkbox: circle style (CheckboxBase) not implemented
 - DGA-DSP-008 Digital Stamp: Reserved identity element; no asset may be shipped
 - COM-001 Password Input: No standalone component found in the Figma library; would ship as a labelled community extension
 - COM-002 Combobox: No standalone component found in the Figma library; would ship as a labelled community extension
