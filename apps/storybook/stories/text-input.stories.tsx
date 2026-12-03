@@ -1,4 +1,4 @@
-import { TextInput } from "@dga-react/components";
+import { TextInput } from "@mashrabiya-ui/components";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { t } from "./content";
 

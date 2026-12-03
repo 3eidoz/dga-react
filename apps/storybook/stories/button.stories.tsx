@@ -1,4 +1,4 @@
-import { Button } from "@dga-react/components";
+import { Button } from "@mashrabiya-ui/components";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { t } from "./content";
 

@@ -74,10 +74,10 @@ importers:
 
   apps/storybook:
     dependencies:
-      '@dga-react/components':
+      '@mashrabiya-ui/components':
         specifier: workspace:*
         version: link:../../packages/components
-      '@dga-react/styles':
+      '@mashrabiya-ui/styles':
         specifier: workspace:*
         version: link:../../packages/styles
     devDependencies:
@@ -123,7 +123,7 @@ importers:
 
   packages/styles:
     dependencies:
-      '@dga-react/tokens':
+      '@mashrabiya-ui/tokens':
         specifier: workspace:*
         version: link:../tokens
 

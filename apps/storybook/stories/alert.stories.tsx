@@ -1,4 +1,4 @@
-import { Alert, Button } from "@dga-react/components";
+import { Alert, Button } from "@mashrabiya-ui/components";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { t } from "./content";

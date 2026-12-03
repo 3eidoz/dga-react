@@ -14,7 +14,7 @@ describe("server rendering", () => {
     );
     expect(typeof window).toBe("undefined");
     const html = renderToString(page());
-    expect(html).toContain("dga-field__input");
+    expect(html).toContain("msh-field__input");
     expect(renderToString(page())).toBe(html);
   });
 });

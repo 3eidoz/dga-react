@@ -1,4 +1,4 @@
-# DGA React (اسم مبدئي)
+# Mashrabiya UI (مشربية)
 
 مكوّنات React غير رسمية متوافقة مع نظام التصميم «كود المنصات» الصادر عن هيئة الحكومة الرقمية.
 
@@ -19,8 +19,8 @@ corepack pnpm storybook
 ## الاستخدام
 
 ```tsx
-import "@dga-react/styles/index.css";
-import { Alert, Button, TextInput } from "@dga-react/components";
+import "@mashrabiya-ui/styles/index.css";
+import { Alert, Button, TextInput } from "@mashrabiya-ui/components";
 ```
 
 حدّد `lang` و`dir` في المستند. لا توجد نصوص مدمجة داخل المكوّنات، وكل نص يُمرَّر خاصية.

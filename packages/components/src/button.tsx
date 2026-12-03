@@ -49,19 +49,19 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         {...props}
         ref={ref}
         type={type}
-        className={cx("dga-button", className)}
+        className={cx("msh-button", className)}
         data-variant={variant}
         data-size={size}
         data-pending={isPending ? "" : undefined}
         aria-disabled={isBlocked || undefined}
         onClickCapture={handleClickCapture}
       >
-        {isPending && <span className="dga-button__spinner" aria-hidden="true" />}
+        {isPending && <span className="msh-button__spinner" aria-hidden="true" />}
         {children}
       </button>
       {pendingLabel !== undefined && (
         // The live region must exist before its text changes, or it is not announced.
-        <span role="status" className="dga-visually-hidden">
+        <span role="status" className="msh-visually-hidden">
           {isPending ? pendingLabel : ""}
         </span>
       )}

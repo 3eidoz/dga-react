@@ -15,7 +15,7 @@ const locales = [
 async function open(page: Page, story: string, locale: string) {
   await page.goto(`/iframe.html?id=${story}&viewMode=story&globals=locale:${locale};a11y.manual:!true`);
   await page
-    .locator("#storybook-root .dga-button, #storybook-root .dga-field, #storybook-root .dga-alert")
+    .locator("#storybook-root .msh-button, #storybook-root .msh-field, #storybook-root .msh-alert")
     .first()
     .waitFor();
 }
@@ -44,7 +44,7 @@ test("alert accent bar follows the reading direction", async ({ page }) => {
   ] as const) {
     await open(page, "components-alert--tones", locale);
     const width = await page
-      .locator(".dga-alert")
+      .locator(".msh-alert")
       .first()
       .evaluate((el, s) => getComputedStyle(el)[`border${s}Width` as "borderLeftWidth"], side);
     expect(width).toBe("8px");
@@ -53,7 +53,7 @@ test("alert accent bar follows the reading direction", async ({ page }) => {
 
 test("keyboard focus is visible and sizes match the specification", async ({ page, browserName }) => {
   await open(page, "components-button--variants", "en");
-  const first = page.locator(".dga-button").first();
+  const first = page.locator(".msh-button").first();
   // WebKit follows the macOS setting that excludes buttons from Tab, so use Alt+Tab there.
   await page.keyboard.press(browserName === "webkit" && process.platform === "darwin" ? "Alt+Tab" : "Tab");
   await expect(first).toBeFocused();
@@ -64,7 +64,7 @@ test("keyboard focus is visible and sizes match the specification", async ({ pag
     ["md", 32],
     ["sm", 24],
   ] as const) {
-    expect((await page.locator(`.dga-button[data-size="${size}"]`).first().boundingBox())?.height).toBe(
+    expect((await page.locator(`.msh-button[data-size="${size}"]`).first().boundingBox())?.height).toBe(
       height,
     );
   }
@@ -73,13 +73,13 @@ test("keyboard focus is visible and sizes match the specification", async ({ pag
 
 test("consumer overrides work on the root and on a subtree", async ({ page }) => {
   await open(page, "components-button--variants", "en");
-  const first = page.locator(".dga-button").first();
-  await page.addStyleTag({ content: ":root { --dga-color-green-600: rgb(1, 2, 3); }" });
+  const first = page.locator(".msh-button").first();
+  await page.addStyleTag({ content: ":root { --msh-color-green-600: rgb(1, 2, 3); }" });
   await expect(first).toHaveCSS("background-color", "rgb(1, 2, 3)");
   await page.evaluate(() => {
     document
       .querySelector<HTMLElement>("#storybook-root")!
-      .style.setProperty("--dga-semantic-action-primary", "rgb(4, 5, 6)");
+      .style.setProperty("--msh-semantic-action-primary", "rgb(4, 5, 6)");
   });
   await expect(first).toHaveCSS("background-color", "rgb(4, 5, 6)");
 });
@@ -87,7 +87,7 @@ test("consumer overrides work on the root and on a subtree", async ({ page }) =>
 test("a pending button does not react to hover", async ({ page, isMobile }) => {
   test.skip(isMobile, "no hover on touch devices");
   await open(page, "components-button--variants", "en");
-  const pending = page.locator(".dga-button[data-pending]");
+  const pending = page.locator(".msh-button[data-pending]");
   await pending.hover();
   await expect(pending).toHaveCSS("background-color", "rgb(27, 131, 84)");
 });

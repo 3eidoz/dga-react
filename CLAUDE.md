@@ -1,4 +1,4 @@
-# DGA React
+# Mashrabiya UI
 
 - Unofficial library. Never claim DGA affiliation, endorsement or certification. Never publish or push without the owner's approval.
 - Employer-neutral: no private organisational code, data, identities or accounts.

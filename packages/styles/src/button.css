@@ -1,124 +1,124 @@
-.dga-button {
-  --_bg: var(--dga-semantic-action-primary);
-  --_bg-hover: var(--dga-semantic-action-primary-hover);
-  --_bg-pressed: var(--dga-semantic-action-primary-pressed);
-  --_fg: var(--dga-semantic-text-on-color);
+.msh-button {
+  --_bg: var(--msh-semantic-action-primary);
+  --_bg-hover: var(--msh-semantic-action-primary-hover);
+  --_bg-pressed: var(--msh-semantic-action-primary-pressed);
+  --_fg: var(--msh-semantic-text-on-color);
   --_border: transparent;
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--dga-button-gap);
-  min-block-size: var(--dga-button-height-lg);
+  gap: var(--msh-button-gap);
+  min-block-size: var(--msh-button-height-lg);
   /* Keeps wrapped text off the edges without changing the specified heights. */
-  padding-block: var(--dga-space-0-5);
+  padding-block: var(--msh-space-0-5);
   overflow-wrap: anywhere;
-  padding-inline: var(--dga-button-padding-inline-lg);
-  border: var(--dga-border-width-thin) solid var(--_border);
-  border-radius: var(--dga-button-radius);
+  padding-inline: var(--msh-button-padding-inline-lg);
+  border: var(--msh-border-width-thin) solid var(--_border);
+  border-radius: var(--msh-button-radius);
   background: var(--_bg);
   color: var(--_fg);
-  font-size: var(--dga-font-size-md);
-  font-weight: var(--dga-font-weight-medium);
-  line-height: var(--dga-font-line-height-md);
+  font-size: var(--msh-font-size-md);
+  font-weight: var(--msh-font-weight-medium);
+  line-height: var(--msh-font-line-height-md);
   cursor: pointer;
 }
 
-.dga-button[data-size="md"] {
-  min-block-size: var(--dga-button-height-md);
-  padding-inline: var(--dga-button-padding-inline-md);
-  font-size: var(--dga-font-size-sm);
-  line-height: var(--dga-font-line-height-sm);
+.msh-button[data-size="md"] {
+  min-block-size: var(--msh-button-height-md);
+  padding-inline: var(--msh-button-padding-inline-md);
+  font-size: var(--msh-font-size-sm);
+  line-height: var(--msh-font-line-height-sm);
 }
 
-.dga-button[data-size="sm"] {
-  min-block-size: var(--dga-button-height-sm);
-  padding-inline: var(--dga-button-padding-inline-sm);
-  font-size: var(--dga-font-size-xs);
-  line-height: var(--dga-font-line-height-xs);
+.msh-button[data-size="sm"] {
+  min-block-size: var(--msh-button-height-sm);
+  padding-inline: var(--msh-button-padding-inline-sm);
+  font-size: var(--msh-font-size-xs);
+  line-height: var(--msh-font-line-height-xs);
 }
 
-.dga-button[data-variant="neutral"] {
-  --_bg: var(--dga-semantic-action-neutral);
-  --_bg-hover: var(--dga-semantic-action-neutral-hover);
-  --_bg-pressed: var(--dga-semantic-action-neutral-pressed);
+.msh-button[data-variant="neutral"] {
+  --_bg: var(--msh-semantic-action-neutral);
+  --_bg-hover: var(--msh-semantic-action-neutral-hover);
+  --_bg-pressed: var(--msh-semantic-action-neutral-pressed);
 }
 
-.dga-button[data-variant="danger"] {
-  --_bg: var(--dga-semantic-action-danger);
-  --_bg-hover: var(--dga-semantic-action-danger-hover);
-  --_bg-pressed: var(--dga-semantic-action-danger-pressed);
+.msh-button[data-variant="danger"] {
+  --_bg: var(--msh-semantic-action-danger);
+  --_bg-hover: var(--msh-semantic-action-danger-hover);
+  --_bg-pressed: var(--msh-semantic-action-danger-pressed);
 }
 
-.dga-button[data-variant="secondary-outline"],
-.dga-button[data-variant="subtle"] {
+.msh-button[data-variant="secondary-outline"],
+.msh-button[data-variant="subtle"] {
   --_bg: transparent;
-  --_bg-hover: var(--dga-semantic-surface-hover);
-  --_bg-pressed: var(--dga-semantic-surface-pressed);
-  --_fg: var(--dga-semantic-text-default);
+  --_bg-hover: var(--msh-semantic-surface-hover);
+  --_bg-pressed: var(--msh-semantic-surface-pressed);
+  --_fg: var(--msh-semantic-text-default);
 }
 
-.dga-button[data-variant="secondary-outline"] {
-  --_border: var(--dga-semantic-border-default);
+.msh-button[data-variant="secondary-outline"] {
+  --_border: var(--msh-semantic-border-default);
 }
 
-.dga-button:where(:not([aria-disabled="true"])):hover {
+.msh-button:where(:not([aria-disabled="true"])):hover {
   background: var(--_bg-hover);
 }
 
-.dga-button:where(:not([aria-disabled="true"])):active {
+.msh-button:where(:not([aria-disabled="true"])):active {
   background: var(--_bg-pressed);
 }
 
-.dga-button:focus-visible {
+.msh-button:focus-visible {
   /* Double ring from the Figma "Focused" state. The outline survives forced-colors mode. */
-  outline: var(--dga-border-width-thick) solid var(--dga-semantic-focus-ring);
+  outline: var(--msh-border-width-thick) solid var(--msh-semantic-focus-ring);
   outline-offset: 0;
-  box-shadow: inset 0 0 0 var(--dga-border-width-thick) var(--dga-semantic-focus-ring-inner);
+  box-shadow: inset 0 0 0 var(--msh-border-width-thick) var(--msh-semantic-focus-ring-inner);
 }
 
-.dga-button:disabled {
-  background: var(--dga-semantic-surface-disabled);
+.msh-button:disabled {
+  background: var(--msh-semantic-surface-disabled);
   border-color: transparent;
-  color: var(--dga-semantic-text-disabled);
+  color: var(--msh-semantic-text-disabled);
   cursor: not-allowed;
 }
 
-.dga-button[aria-disabled="true"] {
+.msh-button[aria-disabled="true"] {
   cursor: not-allowed;
 }
 
-.dga-button[data-pending] {
+.msh-button[data-pending] {
   cursor: progress;
 }
 
-.dga-button__spinner {
+.msh-button__spinner {
   inline-size: 1em;
   block-size: 1em;
-  border: var(--dga-border-width-thick) solid currentColor;
+  border: var(--msh-border-width-thick) solid currentColor;
   border-block-start-color: transparent;
-  border-radius: var(--dga-radius-full);
-  animation: dga-spin 0.8s linear infinite;
+  border-radius: var(--msh-radius-full);
+  animation: msh-spin 0.8s linear infinite;
 }
 
-@keyframes dga-spin {
+@keyframes msh-spin {
   to {
     transform: rotate(360deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dga-button__spinner {
+  .msh-button__spinner {
     animation: none;
   }
 }
 
 @media (forced-colors: active) {
-  .dga-button {
+  .msh-button {
     border-color: ButtonBorder;
   }
 
-  .dga-button__spinner {
+  .msh-button__spinner {
     border-color: ButtonText;
     border-block-start-color: ButtonFace;
   }

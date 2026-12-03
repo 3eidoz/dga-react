@@ -1,81 +1,81 @@
-.dga-field {
+.msh-field {
   display: flex;
   flex-direction: column;
-  gap: var(--dga-field-gap);
-  color: var(--dga-semantic-text-default);
+  gap: var(--msh-field-gap);
+  color: var(--msh-semantic-text-default);
   text-align: start;
 }
 
-.dga-field__label {
-  font-size: var(--dga-font-size-sm);
-  font-weight: var(--dga-font-weight-medium);
-  line-height: var(--dga-font-line-height-sm);
+.msh-field__label {
+  font-size: var(--msh-font-size-sm);
+  font-weight: var(--msh-font-weight-medium);
+  line-height: var(--msh-font-line-height-sm);
 }
 
-.dga-field__required {
-  color: var(--dga-semantic-text-error);
-  margin-inline-start: var(--dga-space-1);
+.msh-field__required {
+  color: var(--msh-semantic-text-error);
+  margin-inline-start: var(--msh-space-1);
 }
 
-.dga-field__input {
+.msh-field__input {
   inline-size: 100%;
-  min-block-size: var(--dga-field-height-lg);
-  padding-inline: var(--dga-field-padding-inline);
-  border: var(--dga-border-width-thin) solid var(--dga-field-border);
-  border-radius: var(--dga-field-radius);
-  background: var(--dga-field-background);
+  min-block-size: var(--msh-field-height-lg);
+  padding-inline: var(--msh-field-padding-inline);
+  border: var(--msh-border-width-thin) solid var(--msh-field-border);
+  border-radius: var(--msh-field-radius);
+  background: var(--msh-field-background);
   color: inherit;
   font: inherit;
-  font-size: var(--dga-font-size-md);
-  line-height: var(--dga-font-line-height-md);
+  font-size: var(--msh-font-size-md);
+  line-height: var(--msh-font-line-height-md);
   text-align: start;
 }
 
-.dga-field[data-size="md"] .dga-field__input {
-  min-block-size: var(--dga-field-height-md);
+.msh-field[data-size="md"] .msh-field__input {
+  min-block-size: var(--msh-field-height-md);
 }
 
-.dga-field__input::placeholder {
-  color: var(--dga-semantic-text-secondary);
+.msh-field__input::placeholder {
+  color: var(--msh-semantic-text-secondary);
 }
 
-.dga-field__input:hover {
-  border-color: var(--dga-field-border-hover);
+.msh-field__input:hover {
+  border-color: var(--msh-field-border-hover);
 }
 
-.dga-field__input:focus {
-  border-color: var(--dga-field-border-focus);
-  outline: var(--dga-border-width-thick) solid transparent;
+.msh-field__input:focus {
+  border-color: var(--msh-field-border-focus);
+  outline: var(--msh-border-width-thick) solid transparent;
   /* Underline from the Figma "Focused" state, plus its medium shadow. */
   box-shadow:
-    inset 0 calc(-1 * var(--dga-border-width-thick)) 0 var(--dga-field-border-focus),
-    var(--dga-shadow-md);
+    inset 0 calc(-1 * var(--msh-border-width-thick)) 0 var(--msh-field-border-focus),
+    var(--msh-shadow-md);
 }
 
-.dga-field[data-invalid] .dga-field__input {
-  border-color: var(--dga-field-border-error);
+.msh-field[data-invalid] .msh-field__input {
+  border-color: var(--msh-field-border-error);
 }
 
-.dga-field[data-disabled] .dga-field__input {
-  background: var(--dga-semantic-surface-default);
-  border-color: var(--dga-semantic-border-disabled);
-  color: var(--dga-semantic-text-disabled);
+.msh-field[data-disabled] .msh-field__input {
+  background: var(--msh-semantic-surface-default);
+  border-color: var(--msh-semantic-border-disabled);
+  color: var(--msh-semantic-text-disabled);
   cursor: not-allowed;
 }
 
-.dga-field__description,
-.dga-field__error {
-  font-size: var(--dga-font-size-sm);
-  line-height: var(--dga-font-line-height-sm);
-  color: var(--dga-semantic-text-secondary);
+.msh-field__description,
+.msh-field__error {
+  font-size: var(--msh-font-size-sm);
+  line-height: var(--msh-font-line-height-sm);
+  color: var(--msh-semantic-text-secondary);
 }
 
-.dga-field__error {
-  color: var(--dga-semantic-text-error);
+.msh-field__error {
+  color: var(--msh-semantic-text-error);
 }
 
 @media (forced-colors: active) {
-  .dga-field__input:focus {
+  .msh-field__input:focus {
     outline-color: Highlight;
   }
 }

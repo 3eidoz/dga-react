@@ -10,7 +10,7 @@ const sd = new StyleDictionary({
   platforms: {
     css: {
       transforms: ["attribute/cti", "name/kebab"],
-      prefix: "dga",
+      prefix: "msh",
       buildPath: "dist/",
       files: [
         {

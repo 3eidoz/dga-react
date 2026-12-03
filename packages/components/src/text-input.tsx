@@ -44,24 +44,24 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(function T
     <TextField
       {...props}
       validationBehavior={validationBehavior}
-      className={cx("dga-field", className)}
+      className={cx("msh-field", className)}
       data-size={size}
     >
-      <Label className="dga-field__label">
+      <Label className="msh-field__label">
         {label}
         {props.isRequired && (
-          <span className="dga-field__required" aria-hidden="true">
+          <span className="msh-field__required" aria-hidden="true">
             *
           </span>
         )}
       </Label>
-      <Input ref={ref} className="dga-field__input" placeholder={placeholder} dir={inputDirection} />
+      <Input ref={ref} className="msh-field__input" placeholder={placeholder} dir={inputDirection} />
       {description && (
-        <Text slot="description" className="dga-field__description">
+        <Text slot="description" className="msh-field__description">
           {description}
         </Text>
       )}
-      <FieldError className="dga-field__error">{errorMessage}</FieldError>
+      <FieldError className="msh-field__error">{errorMessage}</FieldError>
     </TextField>
   );
 });

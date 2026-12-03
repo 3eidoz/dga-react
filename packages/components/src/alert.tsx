@@ -70,21 +70,21 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
       {...props}
       ref={ref}
       role={role ?? props.role}
-      className={cx("dga-alert", className)}
+      className={cx("msh-alert", className)}
       data-tone={tone}
     >
-      <span className="dga-alert__icon">
+      <span className="msh-alert__icon">
         <Glyph d={glyphs[tone]} />
-        {toneLabel && <span className="dga-visually-hidden">{toneLabel}</span>}
+        {toneLabel && <span className="msh-visually-hidden">{toneLabel}</span>}
       </span>
-      <div className="dga-alert__content">
-        <p className="dga-alert__title">{title}</p>
+      <div className="msh-alert__content">
+        <p className="msh-alert__title">{title}</p>
         {children != null && children !== false && children !== "" && (
-          <div className="dga-alert__body">{children}</div>
+          <div className="msh-alert__body">{children}</div>
         )}
       </div>
       {onDismiss && (
-        <button type="button" className="dga-alert__dismiss" aria-label={dismissLabel} onClick={onDismiss}>
+        <button type="button" className="msh-alert__dismiss" aria-label={dismissLabel} onClick={onDismiss}>
           <Glyph d="M7 7l10 10M17 7L7 17" />
         </button>
       )}

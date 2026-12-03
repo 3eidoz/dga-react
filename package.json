@@ -1,5 +1,5 @@
 {
-  "name": "dga-react-monorepo",
+  "name": "mashrabiya-ui-monorepo",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -15,8 +15,8 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm matrix:check",
-    "storybook": "pnpm build && pnpm --filter @dga-react/storybook dev",
-    "build:storybook": "pnpm build && pnpm --filter @dga-react/storybook build",
+    "storybook": "pnpm build && pnpm --filter @mashrabiya-ui/storybook dev",
+    "build:storybook": "pnpm build && pnpm --filter @mashrabiya-ui/storybook build",
     "test:e2e": "pnpm build:storybook && playwright test",
     "smoke:next": "pnpm build && node scripts/smoke-next.mjs",
     "matrix": "node scripts/matrix.mjs",

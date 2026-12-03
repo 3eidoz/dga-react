@@ -20,7 +20,7 @@ describe("Button", () => {
     render(<Button>إرسال</Button>);
     const button = screen.getByRole("button", { name: "إرسال" });
     expect(button).toHaveProperty("type", "button");
-    expect(button.className).toBe("dga-button");
+    expect(button.className).toBe("msh-button");
     expect(button.getAttribute("data-variant")).toBe("primary");
     expect(button.getAttribute("data-size")).toBe("lg");
   });
@@ -166,8 +166,8 @@ describe("Alert", () => {
         {0}
       </Alert>,
     );
-    expect(container.querySelector(".dga-alert__body")?.textContent).toBe("0");
-    expect(ref.current?.className).toBe("dga-alert");
+    expect(container.querySelector(".msh-alert__body")?.textContent).toBe("0");
+    expect(ref.current?.className).toBe("msh-alert");
   });
 
   it("renders user content as text, not markup", () => {

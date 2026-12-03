@@ -1,5 +1,5 @@
 {
-  "name": "@dga-react/storybook",
+  "name": "@mashrabiya-ui/storybook",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -8,8 +8,8 @@
     "build": "storybook build -o ../../storybook-static"
   },
   "dependencies": {
-    "@dga-react/components": "workspace:*",
-    "@dga-react/styles": "workspace:*"
+    "@mashrabiya-ui/components": "workspace:*",
+    "@mashrabiya-ui/styles": "workspace:*"
   },
   "devDependencies": {
     "@fontsource/ibm-plex-sans-arabic": "^5.0.0",

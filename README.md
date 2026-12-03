@@ -1,6 +1,7 @@
-# DGA React (working name)
+# Mashrabiya UI
 
 Unofficial React components aligned with the Saudi DGA Platforms Code design system.
+Mashrabiya UI is a working name that has not been through a trademark search.
 
 **Not affiliated with, endorsed by or maintained by the Saudi Digital Government Authority.**
 **Not published. Do not publish until the open decisions in [docs/implementation-status.md](docs/implementation-status.md) are closed.**
@@ -10,11 +11,11 @@ Arabic: [README.ar.md](README.ar.md)
 
 ## Packages
 
-| Package                 | Contents                                                                 |
-| ----------------------- | ------------------------------------------------------------------------ |
-| `@dga-react/tokens`     | DTCG tokens, built to CSS custom properties, JS/TypeScript and JSON      |
-| `@dga-react/styles`     | Framework-independent CSS with a documented class and attribute contract |
-| `@dga-react/components` | React components (peer: React 18.3 or 19)                                |
+| Package                     | Contents                                                                 |
+| --------------------------- | ------------------------------------------------------------------------ |
+| `@mashrabiya-ui/tokens`     | DTCG tokens, built to CSS custom properties, JS/TypeScript and JSON      |
+| `@mashrabiya-ui/styles`     | Framework-independent CSS with a documented class and attribute contract |
+| `@mashrabiya-ui/components` | React components (peer: React 18.3 or 19)                                |
 
 All three are marked `private` so they cannot be published by accident.
 
@@ -34,8 +35,8 @@ corepack pnpm smoke:next   # installs packed tarballs into a temporary Next.js a
 ## Use
 
 ```tsx
-import "@dga-react/styles/index.css";
-import { Alert, Button, TextInput } from "@dga-react/components";
+import "@mashrabiya-ui/styles/index.css";
+import { Alert, Button, TextInput } from "@mashrabiya-ui/components";
 ```
 
 Set `lang` and `dir` on your document. Wrap the app in React Aria's `I18nProvider` if the

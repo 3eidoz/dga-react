@@ -1,5 +1,5 @@
 {
-  "name": "@dga-react/styles",
+  "name": "@mashrabiya-ui/styles",
   "version": "0.0.0",
   "private": true,
   "description": "Unofficial framework-independent CSS aligned with the DGA Platforms Code. Not affiliated with the Saudi Digital Government Authority.",
@@ -24,6 +24,6 @@
     "build": "node build.mjs"
   },
   "dependencies": {
-    "@dga-react/tokens": "workspace:*"
+    "@mashrabiya-ui/tokens": "workspace:*"
   }
 }

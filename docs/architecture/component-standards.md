@@ -1,7 +1,7 @@
 # Component standards
 
 - Native element first; React Aria when behaviour is non-trivial.
-- Style only through `dga-` classes and `data-*` attributes listed in styles/CONTRACT.md.
+- Style only through `msh-` classes and `data-*` attributes listed in styles/CONTRACT.md.
 - No built-in user-facing text. Labels are props, and TypeScript requires them where an accessible name depends on them.
 - Add "use client" only to files that use hooks, context or attach their own event handlers.
 - `forwardRef` while React 18.3 is supported.
