@@ -1,0 +1,434 @@
+{
+  "color": {
+    "white": {
+      "$value": "#ffffff",
+      "$type": "color"
+    },
+    "black": {
+      "$value": "#161616",
+      "$type": "color"
+    },
+    "green": {
+      "25": {
+        "$value": "#f7fdf9",
+        "$type": "color"
+      },
+      "50": {
+        "$value": "#f3fcf6",
+        "$type": "color"
+      },
+      "100": {
+        "$value": "#dff6e7",
+        "$type": "color"
+      },
+      "200": {
+        "$value": "#b8eacb",
+        "$type": "color"
+      },
+      "300": {
+        "$value": "#88d8ad",
+        "$type": "color"
+      },
+      "400": {
+        "$value": "#54c08a",
+        "$type": "color"
+      },
+      "500": {
+        "$value": "#25935f",
+        "$type": "color"
+      },
+      "600": {
+        "$value": "#1b8354",
+        "$type": "color"
+      },
+      "700": {
+        "$value": "#166a45",
+        "$type": "color"
+      },
+      "800": {
+        "$value": "#14573a",
+        "$type": "color"
+      },
+      "900": {
+        "$value": "#104631",
+        "$type": "color"
+      },
+      "950": {
+        "$value": "#092a1e",
+        "$type": "color"
+      }
+    },
+    "neutral": {
+      "25": {
+        "$value": "#fcfcfd",
+        "$type": "color"
+      },
+      "50": {
+        "$value": "#f9fafb",
+        "$type": "color"
+      },
+      "100": {
+        "$value": "#f3f4f6",
+        "$type": "color"
+      },
+      "200": {
+        "$value": "#e5e7eb",
+        "$type": "color"
+      },
+      "300": {
+        "$value": "#d2d6db",
+        "$type": "color"
+      },
+      "400": {
+        "$value": "#9da4ae",
+        "$type": "color"
+      },
+      "500": {
+        "$value": "#6c737f",
+        "$type": "color"
+      },
+      "700": {
+        "$value": "#384250",
+        "$type": "color"
+      },
+      "800": {
+        "$value": "#1f2a37",
+        "$type": "color"
+      },
+      "950": {
+        "$value": "#0d121c",
+        "$type": "color"
+      }
+    },
+    "red": {
+      "25": {
+        "$value": "#fffbfa",
+        "$type": "color"
+      },
+      "50": {
+        "$value": "#fef3f2",
+        "$type": "color"
+      },
+      "100": {
+        "$value": "#fee4e2",
+        "$type": "color"
+      },
+      "200": {
+        "$value": "#fecdca",
+        "$type": "color"
+      },
+      "600": {
+        "$value": "#d92d20",
+        "$type": "color"
+      },
+      "700": {
+        "$value": "#b42318",
+        "$type": "color"
+      },
+      "900": {
+        "$value": "#7a271a",
+        "$type": "color"
+      }
+    },
+    "blue": {
+      "25": {
+        "$value": "#f5faff",
+        "$type": "color"
+      },
+      "50": {
+        "$value": "#eff8ff",
+        "$type": "color"
+      },
+      "200": {
+        "$value": "#b2ddff",
+        "$type": "color"
+      },
+      "600": {
+        "$value": "#1570ef",
+        "$type": "color"
+      },
+      "700": {
+        "$value": "#175cd3",
+        "$type": "color"
+      }
+    },
+    "warning": {
+      "25": {
+        "$value": "#fffcf5",
+        "$type": "color"
+      },
+      "50": {
+        "$value": "#fffaeb",
+        "$type": "color"
+      },
+      "200": {
+        "$value": "#fedf89",
+        "$type": "color"
+      },
+      "600": {
+        "$value": "#dc6803",
+        "$type": "color"
+      },
+      "700": {
+        "$value": "#b54708",
+        "$type": "color"
+      }
+    },
+    "success": {
+      "25": {
+        "$value": "#f6fef9",
+        "$type": "color"
+      },
+      "50": {
+        "$value": "#ecfdf3",
+        "$type": "color"
+      },
+      "200": {
+        "$value": "#abefc6",
+        "$type": "color"
+      },
+      "600": {
+        "$value": "#079455",
+        "$type": "color"
+      },
+      "700": {
+        "$value": "#067647",
+        "$type": "color"
+      }
+    }
+  },
+  "space": {
+    "0": {
+      "$value": "0",
+      "$type": "dimension"
+    },
+    "0-5": {
+      "$value": "0.125rem",
+      "$type": "dimension"
+    },
+    "1": {
+      "$value": "0.25rem",
+      "$type": "dimension"
+    },
+    "2": {
+      "$value": "0.5rem",
+      "$type": "dimension"
+    },
+    "3": {
+      "$value": "0.75rem",
+      "$type": "dimension"
+    },
+    "4": {
+      "$value": "1rem",
+      "$type": "dimension"
+    },
+    "5": {
+      "$value": "1.25rem",
+      "$type": "dimension"
+    },
+    "6": {
+      "$value": "1.5rem",
+      "$type": "dimension"
+    },
+    "8": {
+      "$value": "2rem",
+      "$type": "dimension"
+    },
+    "10": {
+      "$value": "2.5rem",
+      "$type": "dimension"
+    },
+    "12": {
+      "$value": "3rem",
+      "$type": "dimension"
+    },
+    "16": {
+      "$value": "4rem",
+      "$type": "dimension"
+    }
+  },
+  "radius": {
+    "none": {
+      "$value": "0",
+      "$type": "dimension"
+    },
+    "xs": {
+      "$value": "2px",
+      "$type": "dimension"
+    },
+    "sm": {
+      "$value": "4px",
+      "$type": "dimension"
+    },
+    "md": {
+      "$value": "8px",
+      "$type": "dimension"
+    },
+    "lg": {
+      "$value": "16px",
+      "$type": "dimension"
+    },
+    "xl": {
+      "$value": "24px",
+      "$type": "dimension"
+    },
+    "full": {
+      "$value": "9999px",
+      "$type": "dimension"
+    }
+  },
+  "border-width": {
+    "thin": {
+      "$value": "1px",
+      "$type": "dimension"
+    },
+    "thick": {
+      "$value": "2px",
+      "$type": "dimension"
+    }
+  },
+  "font": {
+    "family": {
+      "sans": {
+        "$type": "fontFamily",
+        "$value": "'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, sans-serif"
+      }
+    },
+    "weight": {
+      "regular": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "medium": {
+        "$type": "fontWeight",
+        "$value": 500
+      },
+      "semibold": {
+        "$type": "fontWeight",
+        "$value": 600
+      },
+      "bold": {
+        "$type": "fontWeight",
+        "$value": 700
+      }
+    },
+    "size": {
+      "2xs": {
+        "$value": "0.625rem",
+        "$type": "dimension"
+      },
+      "xs": {
+        "$value": "0.75rem",
+        "$type": "dimension"
+      },
+      "sm": {
+        "$value": "0.875rem",
+        "$type": "dimension"
+      },
+      "md": {
+        "$value": "1rem",
+        "$type": "dimension"
+      },
+      "lg": {
+        "$value": "1.125rem",
+        "$type": "dimension"
+      },
+      "xl": {
+        "$value": "1.25rem",
+        "$type": "dimension"
+      },
+      "display-xs": {
+        "$value": "1.5rem",
+        "$type": "dimension"
+      },
+      "display-sm": {
+        "$value": "1.875rem",
+        "$type": "dimension"
+      },
+      "display-md": {
+        "$value": "2.25rem",
+        "$type": "dimension"
+      },
+      "display-lg": {
+        "$value": "3rem",
+        "$type": "dimension"
+      },
+      "display-xl": {
+        "$value": "3.75rem",
+        "$type": "dimension"
+      },
+      "display-2xl": {
+        "$value": "4.5rem",
+        "$type": "dimension"
+      }
+    },
+    "line-height": {
+      "2xs": {
+        "$value": "0.875rem",
+        "$type": "dimension"
+      },
+      "xs": {
+        "$value": "1.125rem",
+        "$type": "dimension"
+      },
+      "sm": {
+        "$value": "1.25rem",
+        "$type": "dimension"
+      },
+      "md": {
+        "$value": "1.5rem",
+        "$type": "dimension"
+      },
+      "lg": {
+        "$value": "1.75rem",
+        "$type": "dimension"
+      },
+      "xl": {
+        "$value": "1.875rem",
+        "$type": "dimension"
+      },
+      "display-xs": {
+        "$value": "2rem",
+        "$type": "dimension"
+      },
+      "display-sm": {
+        "$value": "2.375rem",
+        "$type": "dimension"
+      },
+      "display-md": {
+        "$value": "2.75rem",
+        "$type": "dimension"
+      },
+      "display-lg": {
+        "$value": "3.75rem",
+        "$type": "dimension"
+      },
+      "display-xl": {
+        "$value": "4.5rem",
+        "$type": "dimension"
+      },
+      "display-2xl": {
+        "$value": "5.625rem",
+        "$type": "dimension"
+      }
+    }
+  },
+  "shadow": {
+    "xs": {
+      "$type": "other",
+      "$value": "0 1px 2px 0 #1018280d"
+    },
+    "sm": {
+      "$type": "other",
+      "$value": "0 1px 2px 0 #1018280d, 0 1px 3px 0 #1018280d"
+    },
+    "md": {
+      "$type": "other",
+      "$value": "0 2px 4px -2px #1018280f, 0 4px 8px -2px #1018281a"
+    },
+    "lg": {
+      "$type": "other",
+      "$value": "0 4px 6px -2px #10182808, 0 12px 16px -4px #10182814"
+    }
+  }
+}

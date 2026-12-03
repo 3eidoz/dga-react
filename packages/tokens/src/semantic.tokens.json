@@ -1,0 +1,114 @@
+{
+  "semantic": {
+    "text": {
+      "default": {
+        "$value": "{color.black}",
+        "$type": "color"
+      },
+      "display": {
+        "$value": "{color.neutral.800}",
+        "$type": "color"
+      },
+      "paragraph": {
+        "$value": "{color.neutral.700}",
+        "$type": "color"
+      },
+      "secondary": {
+        "$value": "{color.neutral.500}",
+        "$type": "color"
+      },
+      "on-color": {
+        "$value": "{color.white}",
+        "$type": "color"
+      },
+      "disabled": {
+        "$value": "{color.neutral.400}",
+        "$type": "color"
+      },
+      "error": {
+        "$value": "{color.red.700}",
+        "$type": "color"
+      }
+    },
+    "surface": {
+      "default": {
+        "$value": "{color.white}",
+        "$type": "color"
+      },
+      "disabled": {
+        "$value": "{color.neutral.200}",
+        "$type": "color"
+      },
+      "hover": {
+        "$value": "{color.neutral.100}",
+        "$type": "color"
+      },
+      "pressed": {
+        "$value": "{color.neutral.200}",
+        "$type": "color"
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{color.neutral.300}",
+        "$type": "color"
+      },
+      "subtle": {
+        "$value": "{color.neutral.200}",
+        "$type": "color"
+      },
+      "disabled": {
+        "$value": "{color.neutral.300}",
+        "$type": "color"
+      }
+    },
+    "action": {
+      "primary": {
+        "$value": "{color.green.600}",
+        "$type": "color"
+      },
+      "primary-hover": {
+        "$value": "{color.green.700}",
+        "$type": "color"
+      },
+      "primary-pressed": {
+        "$value": "{color.green.900}",
+        "$type": "color"
+      },
+      "neutral": {
+        "$value": "{color.neutral.950}",
+        "$type": "color"
+      },
+      "neutral-hover": {
+        "$value": "{color.neutral.800}",
+        "$type": "color"
+      },
+      "neutral-pressed": {
+        "$value": "{color.neutral.700}",
+        "$type": "color"
+      },
+      "danger": {
+        "$value": "{color.red.600}",
+        "$type": "color"
+      },
+      "danger-hover": {
+        "$value": "{color.red.700}",
+        "$type": "color"
+      },
+      "danger-pressed": {
+        "$value": "{color.red.900}",
+        "$type": "color"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "{color.black}",
+        "$type": "color"
+      },
+      "ring-inner": {
+        "$value": "{color.white}",
+        "$type": "color"
+      }
+    }
+  }
+}

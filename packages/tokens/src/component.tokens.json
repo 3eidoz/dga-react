@@ -1,0 +1,212 @@
+{
+  "button": {
+    "radius": {
+      "$value": "{radius.sm}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.1}",
+      "$type": "dimension"
+    },
+    "height": {
+      "lg": {
+        "$value": "2.5rem",
+        "$type": "dimension"
+      },
+      "md": {
+        "$value": "2rem",
+        "$type": "dimension"
+      },
+      "sm": {
+        "$value": "1.5rem",
+        "$type": "dimension"
+      }
+    },
+    "padding-inline": {
+      "lg": {
+        "$value": "{space.4}",
+        "$type": "dimension"
+      },
+      "md": {
+        "$value": "{space.3}",
+        "$type": "dimension"
+      },
+      "sm": {
+        "$value": "{space.2}",
+        "$type": "dimension"
+      }
+    }
+  },
+  "field": {
+    "radius": {
+      "$value": "{radius.sm}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.2}",
+      "$type": "dimension"
+    },
+    "padding-inline": {
+      "$value": "{space.4}",
+      "$type": "dimension"
+    },
+    "height": {
+      "lg": {
+        "$value": "2.5rem",
+        "$type": "dimension"
+      },
+      "md": {
+        "$value": "2rem",
+        "$type": "dimension"
+      }
+    },
+    "background": {
+      "$value": "{semantic.surface.default}",
+      "$type": "color"
+    },
+    "border": {
+      "$value": "{color.neutral.500}",
+      "$type": "color"
+    },
+    "border-hover": {
+      "$value": "{color.neutral.700}",
+      "$type": "color"
+    },
+    "border-focus": {
+      "$value": "{color.neutral.950}",
+      "$type": "color"
+    },
+    "border-error": {
+      "$value": "{color.red.700}",
+      "$type": "color"
+    }
+  },
+  "alert": {
+    "radius": {
+      "$value": "{radius.md}",
+      "$type": "dimension"
+    },
+    "padding-block": {
+      "$value": "{space.4}",
+      "$type": "dimension"
+    },
+    "padding-inline": {
+      "$value": "{space.6}",
+      "$type": "dimension"
+    },
+    "accent-width": {
+      "$value": "{space.2}",
+      "$type": "dimension"
+    },
+    "info": {
+      "background": {
+        "$value": "{color.blue.25}",
+        "$type": "color"
+      },
+      "border": {
+        "$value": "{color.blue.200}",
+        "$type": "color"
+      },
+      "accent": {
+        "$value": "{color.blue.600}",
+        "$type": "color"
+      },
+      "title": {
+        "$value": "{color.blue.700}",
+        "$type": "color"
+      },
+      "icon-background": {
+        "$value": "{color.blue.50}",
+        "$type": "color"
+      }
+    },
+    "success": {
+      "background": {
+        "$value": "{color.success.25}",
+        "$type": "color"
+      },
+      "border": {
+        "$value": "{color.success.200}",
+        "$type": "color"
+      },
+      "accent": {
+        "$value": "{color.success.600}",
+        "$type": "color"
+      },
+      "title": {
+        "$value": "{color.success.700}",
+        "$type": "color"
+      },
+      "icon-background": {
+        "$value": "{color.success.50}",
+        "$type": "color"
+      }
+    },
+    "warning": {
+      "background": {
+        "$value": "{color.warning.25}",
+        "$type": "color"
+      },
+      "border": {
+        "$value": "{color.warning.200}",
+        "$type": "color"
+      },
+      "accent": {
+        "$value": "{color.warning.600}",
+        "$type": "color"
+      },
+      "title": {
+        "$value": "{color.warning.700}",
+        "$type": "color"
+      },
+      "icon-background": {
+        "$value": "{color.warning.50}",
+        "$type": "color"
+      }
+    },
+    "danger": {
+      "background": {
+        "$value": "{color.red.25}",
+        "$type": "color"
+      },
+      "border": {
+        "$value": "{color.red.200}",
+        "$type": "color"
+      },
+      "accent": {
+        "$value": "{color.red.600}",
+        "$type": "color"
+      },
+      "title": {
+        "$value": "{color.red.700}",
+        "$type": "color"
+      },
+      "icon-background": {
+        "$value": "{color.red.50}",
+        "$type": "color"
+      }
+    },
+    "neutral": {
+      "background": {
+        "$value": "{color.neutral.25}",
+        "$type": "color"
+      },
+      "border": {
+        "$value": "{color.neutral.300}",
+        "$type": "color"
+      },
+      "accent": {
+        "$value": "{color.neutral.200}",
+        "$type": "color"
+      },
+      "title": {
+        "$value": "{semantic.text.display}",
+        "$type": "color"
+      },
+      "icon-background": {
+        "$value": "{color.neutral.50}",
+        "$type": "color"
+      }
+    }
+  }
+}
