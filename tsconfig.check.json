@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "noEmit": true, "module": "ESNext", "moduleResolution": "Bundler", "types": ["node"] },
+  "include": [
+    "packages/components/src",
+    "packages/components/tests",
+    "apps/storybook/stories",
+    "apps/storybook/.storybook",
+    "tests",
+    "*.config.ts"
+  ]
+}

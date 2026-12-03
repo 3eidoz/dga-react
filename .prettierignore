@@ -1,0 +1,7 @@
+dist
+storybook-static
+pnpm-lock.yaml
+test-results
+playwright-report
+docs/compliance/dga-traceability-matrix.md
+.omc

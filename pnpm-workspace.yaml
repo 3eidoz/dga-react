@@ -1,0 +1,7 @@
+packages:
+  - packages/*
+  - apps/*
+# Quarantine new releases for a week. Do not add exclusions without a reviewed reason.
+minimumReleaseAge: 10080
+allowBuilds:
+  esbuild: true # postinstall selects the platform binary used by Storybook
