@@ -15,11 +15,16 @@ Recorded in the milestone report and reproducible with the commands in README.md
 No manual screen reader testing; no visual regression; component variants listed in the matrix are missing; placeholder icons; no Changesets, SBOM, secret or code scanning; no Arabic Storybook documentation prose.
 Development dependency advisories on 2026-12-03: cross-spawn 7.0.6 through ESLint (critical, Windows batch files; fix 7.1.0 is inside the seven day quarantine, update after 2026-12-05) and three moderate glob or minimatch findings through Storybook. Production dependencies: none reported.
 
-## Decisions needed
+## Decisions (owner, 2026-12-03)
 
-1. Continue as a new project, or evaluate contributing to Hawiyah first.
-2. Name: keep DGA React as a private working name, or adopt a neutral one (suggested mashrabiya-ui).
-3. Send DGA a written permission request, and whether publication waits for the answer.
-4. Approve the accessibility deviation (ADR 0004).
-5. React 18.3 support (kept; Next.js 16 marks React 18 deprecated).
-6. Package name `components` (as proposed) or `react` (leaves room for other frameworks).
+| Topic                                 | Decision                                                             |
+| ------------------------------------- | -------------------------------------------------------------------- |
+| Direction                             | new project                                                          |
+| Name                                  | neutral: Mashrabiya UI (ADR 0005); local folder is still `dga-react` |
+| DGA permission                        | draft prepared in governance/dga-permission-request.md, **not sent** |
+| Input border deviation                | approved (ADR 0004)                                                  |
+| React 18.3, package name `components` | keep both                                                            |
+
+## Still open
+
+Send the DGA request; reserve the npm scope and GitHub name; trademark search; manual screen reader pass; start of Phase 2.

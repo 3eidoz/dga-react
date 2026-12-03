@@ -18,7 +18,7 @@ Checked 2026-12-03. This is not legal advice.
 
 Selected color, spacing, radius, type and shadow values, component dimensions and state behaviour,
 entered by hand from the Figma exports. No artwork, icons, fonts, documentation text, `.fig` files or DGA code.
-Whether even these values may be redistributed is unresolved. Ask DS-DGA@dga.gov.sa (not sent).
+Whether even these values may be redistributed is unresolved. A request to DS-DGA@dga.gov.sa is drafted in ../governance/dga-permission-request.md (not sent).
 
 ## Naming
 
@@ -31,4 +31,5 @@ Whether even these values may be redistributed is unresolved. Ask DS-DGA@dga.gov
 
 "DGA" is the authority's acronym and can read as official; a disclaimer reduces but does not remove that risk.
 Neutral candidates with no npm package, GitHub name or .com/.dev record found: `mashrabiya-ui` (preferred), `sarh-ui` (domains not checked), `najd-ui`, `sadu-ui`, `nakhla-ui`.
+Mashrabiya UI was chosen on 2026-12-03 and rechecked the same day: npm package and `@mashrabiya-ui/components`, GitHub user and .com/.dev records returned not found.
 No trademark search (SAIP, WIPO) was done. Suggested description: "Unofficial React components aligned with the DGA Platforms Code".
