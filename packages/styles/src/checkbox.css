@@ -1,0 +1,210 @@
+.msh-checkbox {
+  --_size: var(--msh-checkbox-size-md);
+  --_checked: var(--msh-checkbox-primary);
+  --_checked-hover: var(--msh-checkbox-primary-hover);
+  --_checked-pressed: var(--msh-checkbox-primary-pressed);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--msh-space-1);
+  text-align: start;
+}
+
+.msh-checkbox[data-size="sm"] {
+  --_size: var(--msh-checkbox-size-sm);
+}
+
+.msh-checkbox[data-size="xs"] {
+  --_size: var(--msh-checkbox-size-xs);
+}
+
+.msh-checkbox[data-variant="neutral"] {
+  --_checked: var(--msh-checkbox-neutral);
+  --_checked-hover: var(--msh-checkbox-neutral-hover);
+  --_checked-pressed: var(--msh-checkbox-neutral-pressed);
+}
+
+.msh-checkbox__control {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--msh-checkbox-gap);
+  /* Keeps the target at least 24px high for the smaller sizes (WCAG 2.5.8). */
+  min-block-size: var(--msh-checkbox-size-md);
+  color: var(--msh-semantic-text-display);
+  font-size: var(--msh-font-size-md);
+  font-weight: var(--msh-font-weight-medium);
+  line-height: var(--msh-font-line-height-md);
+  cursor: pointer;
+}
+
+.msh-checkbox:not([data-size="md"]) .msh-checkbox__control {
+  font-size: var(--msh-font-size-sm);
+  line-height: var(--msh-font-line-height-md);
+}
+
+.msh-checkbox__label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.msh-checkbox__box {
+  position: relative;
+  flex: none;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  /* Centres the box on the first line of the label. */
+  margin-block-start: calc((var(--msh-font-line-height-md) - var(--_size)) / 2);
+  border: var(--msh-border-width-thin) solid var(--msh-checkbox-border);
+  border-radius: var(--msh-checkbox-radius);
+  background: var(--msh-checkbox-background);
+}
+
+.msh-checkbox__box::after {
+  position: absolute;
+  inset: 0;
+  background: var(--msh-semantic-text-on-color);
+  content: "";
+  visibility: hidden;
+}
+
+.msh-checkbox__control:is([data-selected], [data-indeterminate]) .msh-checkbox__box {
+  border-color: var(--_checked);
+  background: var(--_checked);
+}
+
+.msh-checkbox__control:is([data-selected], [data-indeterminate]) .msh-checkbox__box::after {
+  visibility: visible;
+}
+
+/* A check mark does not mirror in right-to-left layouts. */
+.msh-checkbox__control[data-selected] .msh-checkbox__box::after {
+  clip-path: polygon(18% 50%, 28% 40%, 42% 54%, 72% 24%, 82% 34%, 42% 74%);
+}
+
+.msh-checkbox__control[data-indeterminate] .msh-checkbox__box::after {
+  clip-path: inset(44% 22%);
+}
+
+.msh-checkbox__control:is([data-hovered], [data-pressed]):not([data-readonly]) .msh-checkbox__box {
+  box-shadow: 0 0 0 var(--msh-space-1) var(--msh-checkbox-halo);
+}
+
+.msh-checkbox__control[data-pressed]:not([data-readonly]) .msh-checkbox__box {
+  background: var(--msh-checkbox-pressed);
+}
+
+.msh-checkbox__control:is([data-selected], [data-indeterminate])[data-hovered]:not([data-readonly])
+  .msh-checkbox__box {
+  border-color: var(--_checked-hover);
+  background: var(--_checked-hover);
+}
+
+.msh-checkbox__control:is([data-selected], [data-indeterminate])[data-pressed]:not([data-readonly])
+  .msh-checkbox__box {
+  border-color: var(--_checked-pressed);
+  background: var(--_checked-pressed);
+}
+
+.msh-checkbox__control[data-invalid] .msh-checkbox__box {
+  border-color: var(--msh-field-border-error);
+}
+
+.msh-checkbox__control[data-invalid]:is([data-selected], [data-indeterminate]) .msh-checkbox__box {
+  background: var(--msh-field-border-error);
+}
+
+/* Invalid stays visible through hover and press. */
+.msh-checkbox__control[data-invalid]:is([data-selected], [data-indeterminate]):is(
+    [data-hovered],
+    [data-pressed]
+  )
+  .msh-checkbox__box {
+  border-color: var(--msh-field-border-error);
+  background: var(--msh-field-border-error);
+}
+
+.msh-checkbox__control[data-focus-visible] .msh-checkbox__box {
+  outline: var(--msh-border-width-thick) solid var(--msh-semantic-text-default);
+  outline-offset: var(--msh-space-0-5);
+}
+
+.msh-checkbox__control[data-readonly] {
+  cursor: default;
+}
+
+.msh-checkbox__control[data-disabled] {
+  color: var(--msh-semantic-text-disabled);
+  cursor: not-allowed;
+}
+
+.msh-checkbox__control[data-disabled] .msh-checkbox__box {
+  border-color: var(--msh-semantic-border-disabled);
+  background: var(--msh-checkbox-background);
+}
+
+.msh-checkbox__control[data-disabled]:is([data-selected], [data-indeterminate]) .msh-checkbox__box {
+  background: var(--msh-semantic-border-disabled);
+}
+
+.msh-checkbox > :is(.msh-field__description, .msh-field__error) {
+  padding-inline-start: calc(var(--_size) + var(--msh-checkbox-gap));
+}
+
+.msh-checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--msh-field-gap);
+  color: var(--msh-semantic-text-default);
+  text-align: start;
+}
+
+.msh-checkbox-group__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--msh-space-3);
+}
+
+.msh-checkbox-group[data-orientation="horizontal"] .msh-checkbox-group__items {
+  flex-flow: row wrap;
+  column-gap: var(--msh-space-6);
+}
+
+/*
+ * Forced colours replace backgrounds, which would hide the mark. Opting the box out of adjustment lets
+ * every authored state colour through, so these declarations have to win over all of them.
+ */
+@media (forced-colors: active) {
+  .msh-checkbox__box {
+    forced-color-adjust: none;
+    border-color: ButtonText !important;
+    background: Canvas !important;
+    box-shadow: none !important;
+  }
+
+  .msh-checkbox__control:is([data-selected], [data-indeterminate]) .msh-checkbox__box {
+    border-color: Highlight !important;
+    background: Highlight !important;
+  }
+
+  .msh-checkbox__box::after {
+    background: HighlightText;
+  }
+
+  .msh-checkbox__control[data-focus-visible] .msh-checkbox__box {
+    outline-color: Highlight;
+  }
+
+  .msh-checkbox__control[data-disabled] {
+    color: GrayText;
+  }
+
+  .msh-checkbox__control[data-disabled] .msh-checkbox__box {
+    border-color: GrayText !important;
+    background: Canvas !important;
+  }
+
+  .msh-checkbox__control[data-disabled]:is([data-selected], [data-indeterminate]) .msh-checkbox__box {
+    border-color: GrayText !important;
+    background: GrayText !important;
+  }
+}

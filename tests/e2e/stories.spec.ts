@@ -9,6 +9,8 @@ const stories = [
   "components-alert--dismiss",
   "components-link--variants",
   "components-textarea--states",
+  "components-checkbox--states",
+  "components-checkbox--group",
 ];
 const locales = [
   { id: "ar-SA", dir: "rtl" },
@@ -17,7 +19,10 @@ const locales = [
 
 async function open(page: Page, story: string, locale: string) {
   await page.goto(`/iframe.html?id=${story}&viewMode=story&globals=locale:${locale};a11y.manual:!true`);
-  await page.locator("#storybook-root :is(.msh-button, .msh-field, .msh-alert, .msh-link)").first().waitFor();
+  await page
+    .locator("#storybook-root :is(.msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox)")
+    .first()
+    .waitFor();
 }
 
 for (const story of stories) {
@@ -119,4 +124,69 @@ test("textarea keeps its height when text-input.css loads after textarea.css", a
   );
   for (const name of ["base", "textarea", "text-input"]) await page.addStyleTag({ content: css(name) });
   await expect(page.locator("textarea")).toHaveCSS("min-height", "96px");
+});
+
+test("checkbox sizes, mixed state and select all work in the browser", async ({ page }) => {
+  await open(page, "components-checkbox--states", "ar-SA");
+  for (const [size, px] of [
+    ["md", 24],
+    ["sm", 20],
+    ["xs", 16],
+  ] as const) {
+    const box = await page
+      .locator(`.msh-checkbox[data-size="${size}"] .msh-checkbox__box`)
+      .first()
+      .boundingBox();
+    expect([box?.width, box?.height]).toEqual([px, px]);
+    const row = await page
+      .locator(`.msh-checkbox[data-size="${size}"] .msh-checkbox__control`)
+      .first()
+      .boundingBox();
+    expect(row?.height).toBeGreaterThanOrEqual(24);
+  }
+  await open(page, "components-checkbox--group", "en");
+  const all = page.getByRole("checkbox", { name: "All channels" });
+  await expect(all).toHaveJSProperty("indeterminate", true);
+  await page.getByText("All channels").click();
+  await expect(all).toBeChecked();
+  await expect(page.getByRole("checkbox", { name: "Post" })).toBeChecked();
+});
+
+test("checkbox.css works with base.css alone", async ({ page }) => {
+  const css = (name: string) => readFileSync(`packages/styles/dist/${name}.css`, "utf8");
+  await page.setContent(
+    '<div class="msh-checkbox" data-size="md"><label class="msh-checkbox__control" data-selected><span class="msh-checkbox__box"></span>x</label><span class="msh-field__error">e</span></div>',
+  );
+  for (const name of ["base", "checkbox"]) await page.addStyleTag({ content: css(name) });
+  await expect(page.locator(".msh-checkbox__box")).toHaveCSS("background-color", "rgb(27, 131, 84)");
+  await expect(page.locator(".msh-field__error")).toHaveCSS("color", "rgb(180, 35, 24)");
+});
+
+const checkboxMarkup = (attrs: string) =>
+  `<div class="msh-checkbox" data-size="md" data-variant="primary"><label class="msh-checkbox__control" ${attrs}><span class="msh-checkbox__box"></span>x</label></div>`;
+
+for (const state of ["data-hovered", "data-pressed"]) {
+  test(`invalid checked box stays red with ${state}`, async ({ page }) => {
+    await page.setContent(checkboxMarkup(`data-selected data-invalid ${state}`));
+    await page.addStyleTag({ content: readFileSync("packages/styles/dist/index.css", "utf8") });
+    await expect(page.locator(".msh-checkbox__box")).toHaveCSS("background-color", "rgb(180, 35, 24)");
+  });
+}
+
+test("forced colours ignore authored hover and pressed colours", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "forced colours emulation");
+  await page.emulateMedia({ forcedColors: "active" });
+  const styles = async (attrs: string) => {
+    await page.setContent(checkboxMarkup(attrs));
+    await page.addStyleTag({ content: readFileSync("packages/styles/dist/index.css", "utf8") });
+    return page.locator(".msh-checkbox__box").evaluate((el) => {
+      const s = getComputedStyle(el);
+      return [s.backgroundColor, s.borderTopColor, s.boxShadow];
+    });
+  };
+  for (const base of ["", "data-selected", "data-selected data-invalid"]) {
+    const rest = await styles(base);
+    for (const state of ["data-hovered", "data-pressed"])
+      expect(await styles(`${base} ${state}`)).toEqual(rest);
+  }
 });

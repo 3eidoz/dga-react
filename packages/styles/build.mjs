@@ -22,11 +22,11 @@ for (const name of ["button", "text-input", "alert", "link"]) {
   await writeFile(at(`./dist/${name}.css`), layers + css);
   all += css;
 }
-const textarea = wrap("msh.components", await source("textarea"));
-// textarea.css carries the shared field rules so that it works without text-input.css.
-await writeFile(
-  at("./dist/textarea.css"),
-  layers + wrap("msh.components", await source("text-input")) + textarea,
-);
-all += textarea;
+// These reuse the field label and message rules, so each file carries them and works without text-input.css.
+const field = wrap("msh.components", await source("text-input"));
+for (const name of ["textarea", "checkbox"]) {
+  const css = wrap("msh.components", await source(name));
+  await writeFile(at(`./dist/${name}.css`), layers + field + css);
+  all += css;
+}
 await writeFile(at("./dist/index.css"), all);

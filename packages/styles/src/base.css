@@ -1,5 +1,7 @@
 .msh-button,
 .msh-field,
+.msh-checkbox,
+.msh-checkbox-group,
 .msh-alert {
   box-sizing: border-box;
   font-family: var(--msh-font-family-sans);
@@ -7,6 +9,8 @@
 
 .msh-button *,
 .msh-field *,
+.msh-checkbox *,
+.msh-checkbox-group *,
 .msh-alert * {
   box-sizing: border-box;
 }

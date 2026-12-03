@@ -1,5 +1,6 @@
 export { Alert, type AlertProps, type AlertTone } from "./alert.js";
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from "./button.js";
+export { Checkbox, CheckboxGroup, type CheckboxGroupProps, type CheckboxProps } from "./checkbox.js";
 export { Link, type LinkProps, type LinkVariant } from "./link.js";
 export { safeUrl } from "./safe-url.js";
 export { Textarea, type TextareaProps } from "./textarea.js";

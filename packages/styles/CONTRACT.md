@@ -26,6 +26,23 @@ Load `index.css`, or `base.css` followed by per-component files.
 Same structure as Text input (without `data-size`), with `textarea.msh-field__input.msh-field__textarea`. `textarea.css` includes the
 shared field rules.
 
+## Checkbox
+
+`.msh-checkbox[data-size][data-variant]` containing `label.msh-checkbox__control` (a visually hidden
+`input`, `.msh-checkbox__box`, `.msh-checkbox__label`), `.msh-field__description?`, `.msh-field__error?`
+
+- `data-size`: `md` (default), `sm`, `xs`; `data-variant`: `primary` (default), `neutral`
+- state attributes on the control: `data-selected`, `data-indeterminate`, `data-hovered`, `data-pressed`,
+  `data-focused`, `data-focus-visible`, `data-invalid`, `data-required`, `data-readonly`, `data-disabled`
+- required checkboxes add `.msh-field__required` inside the label; an invalid item in a group may add its own
+  `.msh-field__error`
+- the group carries `data-invalid`, `data-required`, `data-readonly` and `data-disabled`
+- read-only has no distinct resting style
+- `.msh-checkbox-group[data-orientation]` containing a `.msh-field__label`, `.msh-checkbox-group__items`
+  and the group messages
+- non-React consumers must maintain the state attributes themselves
+- `checkbox.css` includes the shared field rules
+
 ## Link
 
 `a.msh-link[data-variant][data-size?][data-standalone?][data-blocked?]`

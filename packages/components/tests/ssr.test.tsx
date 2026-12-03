@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { Alert, Button, Link, Textarea, TextInput } from "../src/index.js";
+import { Alert, Button, Checkbox, CheckboxGroup, Link, Textarea, TextInput } from "../src/index.js";
 
 describe("server rendering", () => {
   it("renders without a DOM and produces stable markup", () => {
@@ -11,6 +11,9 @@ describe("server rendering", () => {
         <TextInput label="الاسم" description="كما في الهوية" />
         <Button>متابعة</Button>
         <Textarea label="الوصف" />
+        <CheckboxGroup label="القنوات">
+          <Checkbox value="sms">رسالة</Checkbox>
+        </CheckboxGroup>
         <Link href="/terms">الشروط</Link>
       </div>
     );
@@ -18,6 +21,7 @@ describe("server rendering", () => {
     const html = renderToString(page());
     expect(html).toContain("msh-field__input");
     expect(html).toContain("msh-field__textarea");
+    expect(html).toContain("msh-checkbox__control");
     expect(html).toContain('href="/terms"');
     expect(renderToString(page())).toBe(html);
   });
