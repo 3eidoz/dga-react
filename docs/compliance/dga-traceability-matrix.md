@@ -9,9 +9,9 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-FDB-001 | Inline Alert | official-component | Partially aligned | P0 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
 | DGA-ACT-002 | Floating Button | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-ACT-003 | Dropdown Menu | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-ACT-004 | Link | official-component | Not started | P1 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-ACT-004 | Link | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
 | DGA-ACT-005 | Chip | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-FRM-002 | Textarea | official-component | Not started | P1 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FRM-002 | Textarea | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
 | DGA-FRM-003 | Checkbox | official-component | Not started | P1 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-004 | Radio | official-component | Not started | P1 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-005 | Switch | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
@@ -96,6 +96,13 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-FDB-001 Inline Alert: placeholder icons, not the DGA icon set
 - DGA-FDB-001 Inline Alert: action row and white background style not implemented
 - DGA-FDB-001 Inline Alert: accent drawn as border
+- DGA-ACT-004 Link: hover and pressed colours darker than Figma (primary hover #54c08a, pressed #88d8ad, neutral pressed #9da4ae) for WCAG 1.4.3
+- DGA-ACT-004 Link: on-color states stay opaque white instead of 60 to 90 percent
+- DGA-ACT-004 Link: standalone links underline on hover; links are underlined by default
+- DGA-ACT-004 Link: disabled state and icons not implemented
+- DGA-FRM-002 Textarea: resting border neutral-500 instead of neutral-400 for WCAG 1.4.11
+- DGA-FRM-002 Textarea: read-only and filled styles not implemented
+- DGA-FRM-002 Textarea: custom scrollbar and resize handle replaced by native ones
 - DGA-DSP-008 Digital Stamp: Reserved identity element; no asset may be shipped
 - COM-001 Password Input: No standalone component found in the Figma library; would ship as a labelled community extension
 - COM-002 Combobox: No standalone component found in the Figma library; would ship as a labelled community extension

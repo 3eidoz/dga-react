@@ -2,4 +2,5 @@
 
 ## Unreleased
 
+- Link and Textarea components, and the `safeUrl` URL sanitiser.
 - Proof of concept: design tokens, framework-independent styles, Button, TextInput, Alert, Storybook, tests.

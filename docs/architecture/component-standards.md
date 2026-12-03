@@ -7,10 +7,10 @@
 - `forwardRef` while React 18.3 is supported.
 - Controlled and uncontrolled forms for inputs.
 - Logical CSS properties only.
-- No `dangerouslySetInnerHTML` or HTML sinks (lint rule). Components that accept URLs must use one shared sanitizer, to be written with the first such component (Link).
+- No `dangerouslySetInnerHTML` or HTML sinks (lint rule). Components that accept URLs must pass them through `safeUrl`.
 
 ## Definition of done
 
 Classification and sources recorded; states implemented; types documented; Arabic and English; RTL and LTR; keyboard;
 unit, SSR and browser axe tests; Storybook story with limitations; 320px reflow; manual screen reader pass; matrix updated.
-None of the three proof of concept components meets this yet: manual screen reader testing is outstanding.
+None of the implemented components meets this yet: manual screen reader testing is outstanding.

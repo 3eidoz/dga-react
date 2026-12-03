@@ -16,10 +16,10 @@ Effort figures are assumptions for one part-time maintainer with AI assistance, 
 
 ## Prioritized backlog
 
-1. Owner decisions (see implementation-status.md). 2. DGA permission request. 3. Manual accessibility pass on the three components.
-2. Link and URL sanitiser. 5. Remaining Phase 2 components. 6. Icon decision. 7. Dark mode and responsive type tokens. 8. Visual regression against Figma. 9. Performance budgets enforced in CI.
+1. Owner decisions (see implementation-status.md). 2. DGA permission request. 3. Manual accessibility pass on the implemented components.
+2. Link and URL sanitiser (done). 5. Remaining Phase 2 components. 6. Icon decision. 7. Dark mode and responsive type tokens. 8. Visual regression against Figma. 9. Performance budgets enforced in CI.
 
 ## Proposed budgets (from first measurements, gzip)
 
-styles/index.css 3.2 kB now, budget 25 kB at 60 components. Native component import under 1.5 kB. React Aria based component under 20 kB, shared code counted once.
+styles/index.css 3.8 kB now, budget 25 kB at 60 components. Native component import under 1.5 kB. React Aria based component under 20 kB, shared code counted once.
 Documentation site Core Web Vitals: LCP under 2.5 s, INP under 200 ms, CLS under 0.1 (no site yet).

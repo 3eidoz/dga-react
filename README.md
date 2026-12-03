@@ -6,7 +6,7 @@ Mashrabiya UI is a working name that has not been through a trademark search.
 **Not affiliated with, endorsed by or maintained by the Saudi Digital Government Authority.**
 **Not published. Do not publish until the open decisions in [docs/implementation-status.md](docs/implementation-status.md) are closed.**
 
-Status: architecture proof of concept (design tokens, Button, TextInput, Alert).
+Status: architecture proof of concept (design tokens, Button, TextInput, Textarea, Link, Alert).
 Arabic: [README.ar.md](README.ar.md)
 
 ## Packages

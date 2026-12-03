@@ -26,9 +26,9 @@ Mutating state; keys from array indexes; effects used to compute values; prematu
 ## Exercises (implement yourself, then ask for review)
 
 1. Add `secondary-solid` and `transparent` Button variants from Figma. Practise tokens, union types, one test each.
-2. Build `Textarea` from `TextInput`. Decide what to share and what to duplicate; justify it.
+2. Read `textarea.tsx`, `text-input.tsx` and `field-parts.tsx`. Argue for or against merging the two components behind a `multiline` prop.
 3. Build `Checkbox` with React Aria, including indeterminate. Predict the keyboard behaviour before testing.
-4. Add `Link` with URL sanitising and tests for `javascript:` and protocol-relative URLs.
+4. Try to get a script URL past `safeUrl`. Add each attempt to `safe-url.test.ts`.
 5. In the Next.js smoke page, add a client form with state; then move submission to a Server Action and explain what moved across the boundary.
 
 Review criteria: public API, accessible name, RTL, tests that assert behaviour, no unnecessary state or effects.

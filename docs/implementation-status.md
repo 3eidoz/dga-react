@@ -1,10 +1,10 @@
 # Implementation status (2026-12-03)
 
-Checkpoint: architecture validation. Do not proceed to the full inventory without owner review.
+Architecture checkpoint passed on 2026-12-03.
 
 ## Done
 
-Tokens, styles with contract, Button, TextInput, Alert, bilingual Storybook, unit, SSR and browser tests, Next.js consumer test, initial CI definition (never run on GitHub; no remote exists).
+Tokens, styles with contract, Button, TextInput, Textarea, Link, Alert, bilingual Storybook, unit, SSR and browser tests, Next.js consumer test, initial CI definition (never run on GitHub; no remote exists).
 
 ## Results on the development machine (macOS, Node 22.19)
 
@@ -27,4 +27,8 @@ Development dependency advisories on 2026-12-03: cross-spawn 7.0.6 through ESLin
 
 ## Still open
 
-Send the DGA request; reserve the npm scope and GitHub name; trademark search; manual screen reader pass; start of Phase 2.
+Send the DGA request; reserve the npm scope and GitHub name; trademark search; manual screen reader pass.
+
+## Phase 2
+
+Started 2026-12-03 (owner request). Done: Link with the `safeUrl` sanitiser, Textarea. Remaining: Checkbox, Radio, Dropdown Input, Tags, Card, Accordion, Breadcrumb, and the missing Button, Input and Alert variants.
