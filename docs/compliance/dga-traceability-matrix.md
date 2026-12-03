@@ -13,7 +13,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-ACT-005 | Chip | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-002 | Textarea | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
 | DGA-FRM-003 | Checkbox | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
-| DGA-FRM-004 | Radio | official-component | Not started | P1 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FRM-004 | Radio | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
 | DGA-FRM-005 | Switch | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-006 | Number Input | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-007 | Dropdown Input | official-component | Not started | P1 | not assessed | no | not assessed | none | 2026-12-03 |
@@ -108,6 +108,12 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-FRM-003 Checkbox: in a required group every item is announced as required until one is selected (React Aria behaviour)
 - DGA-FRM-003 Checkbox: check mark and indeterminate mark drawn in CSS
 - DGA-FRM-003 Checkbox: circle style (CheckboxBase) not implemented
+- DGA-FRM-004 Radio: invalid style is a project decision, not copied from Figma
+- DGA-FRM-004 Radio: no distinct read-only style (cursor and hover only)
+- DGA-FRM-004 Radio: inner dot drawn in CSS
+- DGA-FRM-004 Radio: horizontal arrow key direction follows the React Aria locale, not the DOM dir attribute
+- DGA-FRM-004 Radio: in forced colours an invalid group has no distinct border; the error message is the visible cue
+- DGA-FRM-004 Radio: WebKit: Tab cannot enter a group whose selected option is disabled (native radio behaviour)
 - DGA-DSP-008 Digital Stamp: Reserved identity element; no asset may be shipped
 - COM-001 Password Input: No standalone component found in the Figma library; would ship as a labelled community extension
 - COM-002 Combobox: No standalone component found in the Figma library; would ship as a labelled community extension

@@ -27,7 +27,7 @@ Mutating state; keys from array indexes; effects used to compute values; prematu
 
 1. Add `secondary-solid` and `transparent` Button variants from Figma. Practise tokens, union types, one test each.
 2. Read `textarea.tsx`, `text-input.tsx` and `field-parts.tsx`. Argue for or against merging the two components behind a `multiline` prop.
-3. Build `Radio` with React Aria, using `checkbox.tsx` as reference. Predict how its keyboard behaviour differs from a checkbox group before testing.
+3. Explain why `checkbox.tsx` needs its own context for validation and `radio.tsx` does not. Then predict how their keyboard behaviour differs and check it in Storybook.
 4. Try to get a script URL past `safeUrl`. Add each attempt to `safe-url.test.ts`.
 5. In the Next.js smoke page, add a client form with state; then move submission to a Server Action and explain what moved across the boundary.
 
