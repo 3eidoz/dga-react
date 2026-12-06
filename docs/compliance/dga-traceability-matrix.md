@@ -101,8 +101,10 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-FRM-001 Text Input: prefix, suffix and icon text is aria-hidden, so it is not announced; the label must carry the unit
 - DGA-FRM-001 Text Input: end icon not built
 - DGA-FDB-001 Inline Alert: placeholder icons, not the DGA icon set
-- DGA-FDB-001 Inline Alert: action row and white background style not implemented
 - DGA-FDB-001 Inline Alert: accent drawn as border
+- DGA-FDB-001 Inline Alert: the action row takes the consumer's Buttons; Figma shows secondary-solid and transparent at md, which the component does not enforce
+- DGA-FDB-001 Inline Alert: stacking of actions under 40rem is my breakpoint, not read from Figma
+- DGA-FDB-001 Inline Alert: white style: icon glyph colour assumed to stay the tone colour (Figma export shows only the disc fill)
 - DGA-ACT-004 Link: hover and pressed colours darker than Figma (primary hover #54c08a, pressed #88d8ad, neutral pressed #9da4ae) for WCAG 1.4.3
 - DGA-ACT-004 Link: on-color states stay opaque white instead of 60 to 90 percent
 - DGA-ACT-004 Link: standalone links underline on hover; links are underlined by default

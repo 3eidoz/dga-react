@@ -128,6 +128,19 @@ Pitfall: a test that passes in one engine says little about layout. The 320px re
 
 Exercise 12: add an `endIcon` to TextInput (for example a clear button). Decide whether it is decorative or interactive, and what that does to `aria-hidden`, focus order and the control's `:focus-within` styling.
 
+## Milestone: Alert variants
+
+| Concept                        | Where                              | Point                                                                                                                                                  |
+| ------------------------------ | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| A slot instead of a prop list  | `actions?: ReactNode`              | the Alert does not know about Buttons. The caller passes them, so any variant, count or link works and the Alert stays free of Button's types          |
+| Order of children is behaviour | actions after the dismiss button   | Tab follows DOM order, so the close button comes before the message actions. A visual reorder with CSS would not change that, which is the point       |
+| One variable, two jobs         | `--_title` and the new `--_text`   | the title colour and the icon colour used to share one variable. The white style needs them different, so the variable was split instead of overridden |
+| Layout that wraps by itself    | `flex-wrap` with `flex-basis:100%` | the actions row drops under the message without a grid or a wrapper element, and the Alert without actions renders as before                           |
+
+Pitfall: a string with an apostrophe inside a single-quoted literal is a syntax error, and Prettier reports it before TypeScript does. Reword the text or use a template literal.
+
+Exercise 13: make the actions row accept a primary `Button` and check what happens to Tab order and to the stacked layout under 40rem. Then decide whether the Alert should clamp the number of actions in its type, and what it costs a caller who needs three.
+
 ## Pitfalls
 
 A timer after an event is a window in which the page is wrong: `useTabStop` fixed the tab stops in a `setTimeout` after focus, and a fast second Tab ran inside that window (an intermittent Chromium failure, fixed on `fix/radio-tab-stop-flake`). Do the work in the event itself when the state it needs is already settled; defer only when it is not (form reset). A flaky test is usually a real race the test happens to be fast enough to hit, so reproduce it before you retry it. Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).

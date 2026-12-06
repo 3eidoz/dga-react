@@ -77,8 +77,10 @@
       "docs": "Storybook",
       "deviations": [
         "placeholder icons, not the DGA icon set",
-        "action row and white background style not implemented",
-        "accent drawn as border"
+        "accent drawn as border",
+        "the action row takes the consumer's Buttons; Figma shows secondary-solid and transparent at md, which the component does not enforce",
+        "stacking of actions under 40rem is my breakpoint, not read from Figma",
+        "white style: icon glyph colour assumed to stay the tone colour (Figma export shows only the disc fill)"
       ],
       "issues": [],
       "version": "PC 4.0.0 (site), Figma community export 2026-11-08",

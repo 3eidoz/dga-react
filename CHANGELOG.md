@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Alert: `appearance="white"` and an `actions` row (stacks full width on narrow screens).
 - TextInput: `appearance` (outline, filled-darker, filled-lighter), `addonStart`, `addonEnd` and `startIcon`.
 - Fixed: a quick second Tab could move to the next radio instead of leaving a radio group with nothing checked, in Chromium. The tab stop is now corrected on focus, not in a timer after it.
 - Button: `secondary-solid` and `transparent` styles, `onColor`, `isSelected` (toggle), `startIcon`, `endIcon` and icon-only (`icon` with `label`).
