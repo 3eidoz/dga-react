@@ -47,7 +47,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-STS-002 | Progress Bar | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-STS-003 | Radial Stepper | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-STS-004 | Skeleton | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-NAV-001 | Breadcrumb | official-component | Not started | P1 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-NAV-001 | Breadcrumb | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-06 |
 | DGA-NAV-002 | Menu | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-NAV-003 | Pagination | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-NAV-004 | Tabs | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
@@ -136,6 +136,12 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-DSP-002 Card: featured icon and image are consumer supplied placeholders, no DGA icon set or imagery
 - DGA-DSP-002 Card: rating and custom-element slots are plain children, no dedicated parts
 - DGA-DSP-008 Digital Stamp: Reserved identity element; no asset may be shipped
+- DGA-NAV-001 Breadcrumb: the current page uses the secondary text colour (#6c737f); Figma uses the Link disabled colour (#9da4ae), which measures about 2.6:1 on white
+- DGA-NAV-001 Breadcrumb: folding reveals the whole trail in place, as the website describes; Figma shows a menu of the folded items, which needs a Menu component that does not exist yet
+- DGA-NAV-001 Breadcrumb: the compact mobile form (back link only) is not built; the trail wraps instead
+- DGA-NAV-001 Breadcrumb: hover and pressed use the existing Link colours, not Figma's lighter ones (the Link component already deviates, see its entry)
+- DGA-NAV-001 Breadcrumb: the separator is a CSS chevron mirrored with :dir(rtl), not the DGA arrow icon
+- DGA-NAV-001 Breadcrumb: the fold is opt-in: it needs expandLabel, so a trail never folds without an accessible name for the button; the fold limit is a prop (default 5)
 - COM-001 Password Input: No standalone component found in the Figma library; would ship as a labelled community extension
 - COM-002 Combobox: No standalone component found in the Figma library; would ship as a labelled community extension
 - COM-003 Multi-select: No standalone component found in the Figma library; would ship as a labelled community extension

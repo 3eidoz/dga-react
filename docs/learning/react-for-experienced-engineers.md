@@ -81,6 +81,24 @@ Finding to discuss: the website's accessibility text for the Card was copied fro
 
 Exercise 9: add an arrow-key behaviour that moves focus between accordion headers (Up, Down, Home, End). Decide whether it belongs in `Accordion` or should stay out, given that the spec asks only for Tab, Enter and Space.
 
+## Milestone: Breadcrumbs
+
+| Concept                      | Where                           | Point                                                                                                                              |
+| ---------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Context for a derived fact   | `CurrentContext`                | "this is the last item" is known to the parent, not the item. A context passes it down without `cloneElement`                      |
+| Working with `children`      | `Children.toArray`              | it gives a stable array with keys, so the parent can fold, slice and wrap items. Prefer it to `children.map`                       |
+| Composition over reuse       | `BreadcrumbItem` renders `Link` | URL sanitising stays in one place. A new component gets safe URLs by composing the old one                                         |
+| Callback refs                | focus after expanding           | the folded button is removed from the DOM, so focus would drop to the page. A ref callback focuses the first revealed link         |
+| Why not `useEffect` for that | the same                        | an effect would run after paint and need state to say "focus now". A ref callback runs when the element mounts, which is the event |
+| Logical CSS for direction    | `:dir(rtl)` on the separator    | the chevron points at the end of the line. One rule mirrors it, with no `dir` prop passed into React                               |
+| Opt-in behaviour             | folding needs `expandLabel`     | without an accessible name the button would be unusable, so the type makes the feature impossible to enable by accident            |
+
+Pitfall: `aria-label` on a landmark is the only name a screen reader gives the navigation. A page with several `nav` elements and no names gives a list of identical "navigation" entries, so `label` is required.
+
+Finding to discuss: Figma shows a menu for the folded items, and the website says the trail expands. Without a Menu component, the second is the smaller and safer choice, and the matrix records the gap.
+
+Exercise 10: build the compact mobile form (a link to the previous page with an arrow). Decide whether it is a second component, a `Breadcrumbs` prop, or a CSS container query on the same markup, and what a screen reader hears in each.
+
 ## Pitfalls
 
 Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).

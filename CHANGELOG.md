@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Breadcrumbs and BreadcrumbItem (nav, ordered list, current page, optional fold).
 - Accordion and AccordionItem (React Aria disclosure group, three sizes, flush, leading or trailing icon).
 - Card, CardMedia, CardIcon, CardContent, CardTitle, CardTags, CardActions (default type only).
 - Tag (static, six tones, outline, rounded, three sizes, icon slots).
