@@ -126,7 +126,9 @@ stacked with the card gap, so any other element can be a child too.
 - `.msh-card__title` is a heading element chosen by the page (`h2` to `h6`); the class sets the look only
 - `.msh-card__media` styles a direct `img`, `picture` or `svg` child (full width, 8px radius); the image needs its own `alt`
 - `.msh-card__icon` is a 48px circle and is decorative: set `aria-hidden="true"` yourself outside React
-- not interactive: no role, hover, focus or disabled styling. DGA's expandable and selectable cards are not implemented
+- `Card` itself is not interactive: no role, hover, focus or disabled styling
+- `.msh-card--expandable` (`ExpandableCard`, a React Aria `Disclosure`): `.msh-card__actions` ends with `button.msh-card__toggle` (icon button, `aria-expanded`, needs an accessible name) and `.msh-card__panel` follows it. `data-expanded` and `data-disabled` come from React Aria
+- `.msh-card--selectable` (`SelectableCard`): the card contains one `.msh-checkbox.msh-card__select`. The checkbox control stretches over the whole card with a pseudo-element, so interactive content inside the card would sit under it and must be avoided. Selected, hover, focus and disabled are read from the input with `:has()`
 - a whole-card link needs its own pattern (one real link inside, stretched with CSS) and is not provided
 
 ## Accordion

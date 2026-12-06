@@ -87,3 +87,85 @@
     border-color: CanvasText;
   }
 }
+
+/* Expandable: the toggle sits at the end of the actions row, the panel opens below it. */
+.msh-card__toggle {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  margin-inline-start: auto;
+  inline-size: var(--msh-space-10);
+  block-size: var(--msh-space-10);
+  padding: 0;
+  border: var(--msh-border-width-thin) solid var(--msh-card-border);
+  border-radius: var(--msh-radius-sm);
+  background: transparent;
+  color: var(--msh-card-text);
+  cursor: pointer;
+}
+.msh-card__toggle:hover {
+  background: var(--msh-card-hover-background);
+}
+.msh-card__toggle[data-focus-visible] {
+  outline: var(--msh-border-width-thick) solid var(--msh-semantic-focus-ring);
+  outline-offset: 2px;
+}
+.msh-card__toggle[data-disabled] {
+  border-color: var(--msh-card-disabled-border);
+  cursor: not-allowed;
+}
+.msh-card__chevron {
+  transition: transform 150ms ease;
+}
+.msh-card__toggle[aria-expanded="true"] .msh-card__chevron {
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .msh-card__chevron {
+    transition: none;
+  }
+}
+.msh-card--expandable[data-disabled] {
+  background: var(--msh-card-disabled-background);
+  --_border: var(--msh-card-disabled-border);
+}
+.msh-card__panel {
+  font-size: var(--msh-font-size-md);
+  line-height: var(--msh-font-line-height-md);
+}
+
+/* Selectable: one checkbox whose label is stretched over the whole card. */
+.msh-card--selectable {
+  position: relative;
+}
+.msh-card--selectable:hover:not(:has(input:disabled)) {
+  background: var(--msh-card-hover-background);
+}
+.msh-card--selectable:has(input:focus-visible) {
+  outline: var(--msh-border-width-thick) solid var(--msh-semantic-focus-ring);
+  outline-offset: 2px;
+}
+.msh-card--selectable:has(input:disabled) {
+  background: var(--msh-card-disabled-background);
+  --_border: var(--msh-card-disabled-border);
+  cursor: not-allowed;
+}
+/* Box at the end edge, as in Figma; the label text leads. */
+.msh-card__select .msh-checkbox__control {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  inline-size: 100%;
+  font-size: var(--msh-font-size-lg);
+  font-weight: var(--msh-font-weight-bold);
+  color: var(--msh-card-title);
+}
+.msh-card__select .msh-checkbox__control::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.msh-card__select .msh-field__description {
+  color: var(--msh-card-text);
+  font-size: var(--msh-font-size-md);
+}

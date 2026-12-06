@@ -27,6 +27,8 @@ const stories = [
   "components-accordion--variations",
   "components-card--effects",
   "components-card--composition",
+  "components-card--expandable",
+  "components-card--selectable",
   "components-tag--tones",
   "components-tag--sizes-and-shapes",
   "components-radio--unmatched-values",
@@ -464,4 +466,34 @@ test("input addons sit at the start edge, keep the specified heights and focus d
     expect(shadow).not.toBe("none");
     expect(await control.locator("input").evaluate((el) => getComputedStyle(el).boxShadow)).toBe("none");
   }
+});
+
+test("a selectable card is selected by clicking anywhere on it and by keyboard", async ({ page }) => {
+  await open(page, "components-card--selectable", "en");
+  const card = page.locator(".msh-card--selectable").first();
+  const box = card.getByRole("checkbox");
+  await expect(box).not.toBeChecked();
+  // Away from the box and the title: this lands on the stretched label.
+  const size = (await card.boundingBox())!;
+  await card.click({ position: { x: 8, y: size.height - 8 } });
+  await expect(box).toBeChecked();
+  await box.focus();
+  await page.keyboard.press("Space");
+  await expect(box).not.toBeChecked();
+  await expect(page.locator(".msh-card--selectable").nth(2).getByRole("checkbox")).toBeDisabled();
+});
+
+test("an expandable card opens its panel from the toggle, keyboard included", async ({ page }) => {
+  await open(page, "components-card--expandable", "en");
+  const card = page.locator(".msh-card--expandable").first();
+  const toggle = card.getByRole("button", { name: "Show details" });
+  const panel = card.locator(".msh-card__panel");
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(panel).toBeHidden();
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(panel).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(panel).toBeHidden();
 });

@@ -694,6 +694,9 @@
     }
   },
   "card": {
+    "hover-background": { "$value": "{color.neutral.50}", "$type": "color" },
+    "disabled-background": { "$value": "{color.neutral.200}", "$type": "color" },
+    "disabled-border": { "$value": "{color.neutral.400}", "$type": "color" },
     "radius": {
       "$value": "{radius.lg}",
       "$type": "dimension"

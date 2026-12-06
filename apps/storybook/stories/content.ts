@@ -97,6 +97,10 @@ export const content = {
       imageAlt: "واجهة مبنى حكومي",
       start: "ابدأ الطلب",
       effects: { shadow: "ظل", stroke: "إطار", none: "بلا ظل" },
+      toggle: "عرض التفاصيل",
+      details: "المستندات المطلوبة: السجل التجاري وهوية المنشأة وآخر إيصال سداد.",
+      pick: "تجديد التصريح",
+      pickBody: "يستغرق التجديد ثلاثة أيام عمل.",
     },
   },
   en: {
@@ -197,6 +201,11 @@ export const content = {
       imageAlt: "A government building front",
       start: "Start the request",
       effects: { shadow: "Shadow", stroke: "Stroke", none: "No shadow" },
+      toggle: "Show details",
+      details:
+        "Required documents: the commercial register, the establishment ID and the latest payment receipt.",
+      pick: "Permit renewal",
+      pickBody: "Renewal takes three working days.",
     },
   },
 };

@@ -20,6 +20,12 @@ export {
   type CardTitleProps,
 } from "./card.js";
 export {
+  ExpandableCard,
+  SelectableCard,
+  type ExpandableCardProps,
+  type SelectableCardProps,
+} from "./card-interactive.js";
+export {
   BreadcrumbItem,
   Breadcrumbs,
   type BreadcrumbItemProps,

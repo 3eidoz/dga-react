@@ -2,6 +2,8 @@ import {
   Button,
   Card,
   CardActions,
+  ExpandableCard,
+  SelectableCard,
   CardContent,
   CardIcon,
   CardMedia,
@@ -20,7 +22,7 @@ const meta: Meta<typeof Card> = {
     docs: {
       description: {
         component:
-          'Maps to the Figma "Card", type Default only. Expandable cards belong with the Accordion work and selectable cards embed a Checkbox; neither is implemented, and so the hover, focus and disabled states (which exist only on those types) are not either. The title level is a required prop because only the page knows the outline. Icons and images are placeholders, not DGA artwork.',
+          'Maps to the Figma "Card". `Card` is the Default type. `ExpandableCard` and `SelectableCard` are separate client components so that `Card` stays a server component. Deviations: in the expandable card the toggle row comes before the revealed panel (Figma draws the panel above the toggle), so reading and Tab order follow the visual order; the selectable card shows its state only through the checkbox, as the Figma export does; its title is plain label text, not a heading. The title level is a required prop because only the page knows the outline. Icons and images are placeholders, not DGA artwork.',
       },
     },
   },
@@ -107,6 +109,47 @@ export const Composition: Story = {
             <CardTitle level={2}>{c.long}</CardTitle>
           </CardContent>
         </Card>
+      </div>
+    );
+  },
+};
+
+export const Expandable: Story = {
+  render: (_, { globals }) => {
+    const c = t(globals.locale).card;
+    return (
+      <div style={grid}>
+        <ExpandableCard toggleLabel={c.toggle} details={<p>{c.details}</p>}>
+          <CardContent>
+            <CardTitle level={3}>{c.title}</CardTitle>
+            <p>{c.body}</p>
+          </CardContent>
+        </ExpandableCard>
+        <ExpandableCard effect="stroke" toggleLabel={c.toggle} details={<p>{c.details}</p>} defaultExpanded>
+          <CardContent>
+            <CardTitle level={3}>{c.title}</CardTitle>
+            <p>{c.body}</p>
+          </CardContent>
+        </ExpandableCard>
+        <ExpandableCard effect="stroke" toggleLabel={c.toggle} details={<p>{c.details}</p>} isDisabled>
+          <CardContent>
+            <CardTitle level={3}>{c.title}</CardTitle>
+            <p>{c.body}</p>
+          </CardContent>
+        </ExpandableCard>
+      </div>
+    );
+  },
+};
+
+export const Selectable: Story = {
+  render: (_, { globals }) => {
+    const c = t(globals.locale).card;
+    return (
+      <div style={grid}>
+        <SelectableCard title={c.pick} description={c.pickBody} />
+        <SelectableCard effect="stroke" title={c.pick} description={c.pickBody} defaultSelected />
+        <SelectableCard effect="stroke" title={c.pick} description={c.pickBody} isDisabled />
       </div>
     );
   },
