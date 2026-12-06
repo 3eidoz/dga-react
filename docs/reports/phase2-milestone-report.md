@@ -66,7 +66,9 @@ Measured with `pnpm size`, gzip, including dependencies. Proposed budgets are in
 | RadioGroup                                  | 20.5 kB       | marginally over                     |
 | DropdownInput                               | 61.9 kB       | over by 3x; owner decision pending  |
 
-`ExpandableCard`, `SelectableCard` and the Button destructive change are not in the size script's list and have not been measured. The stylesheet (`styles/index.css`) is 10.5 kB gzip with 12 components in the matrix; the proposed budget is 25 kB at 60 components, so it is on a trajectory to exceed it and needs watching.
+`ExpandableCard`, `SelectableCard` and the Button destructive change were not in the size script's list when this report was written.
+
+Correction, 2026-12-06: the Accordion row understates the cost. `Accordion` alone is 2.2 kB, but it holds no sections; a usable accordion needs `AccordionItem`, which is 15.8 kB. Once `pnpm size` measured every export, `ExpandableCard` came to 15.9 kB and `SelectableCard` to 18.8 kB, both within the 20 kB React Aria budget. The stylesheet (`styles/index.css`) is 10.5 kB gzip with 12 components in the matrix; the proposed budget is 25 kB at 60 components, so it is on a trajectory to exceed it and needs watching.
 
 ## Decisions that need you
 

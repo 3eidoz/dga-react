@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `pnpm size` measures every export (the list comes from `dist/index.js`), reports the increment over DropdownInput, and fails CI when a budget in `scripts/size-budgets.json` is exceeded, an export has no budget, or a budget is stale. Options: `--suggest`, `--json`, `--compare`.
 - Button: `destructive` modifier on primary, secondary-solid, secondary-outline, subtle and transparent (not on neutral). Red 300 and 400 added to the primitive colours.
 - ExpandableCard and SelectableCard (the other two Figma Card types), with hover, focus and disabled states.
 - Textarea and DropdownInput: `appearance` (outline, filled-darker, filled-lighter). On filled-darker the placeholder is darker, because the default grey measured 4.34:1.
