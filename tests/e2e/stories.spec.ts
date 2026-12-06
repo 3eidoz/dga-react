@@ -9,6 +9,8 @@ const stories = [
   "components-button--icons-and-sizes",
   "components-textinput--states",
   "components-textinput--appearances",
+  "components-textarea--appearances",
+  "components-dropdowninput--appearances",
   "components-textinput--addons",
   "components-alert--tones",
   "components-alert--dismiss",

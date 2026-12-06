@@ -33,3 +33,9 @@ export function FieldMessages({
     </>
   );
 }
+
+/** Fill style shared by the text fields. Outline is the default and renders no attribute. */
+export type FieldAppearance = "outline" | "filled-darker" | "filled-lighter";
+
+export const appearanceAttribute = (appearance: FieldAppearance) =>
+  appearance === "outline" ? undefined : appearance;

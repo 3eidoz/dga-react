@@ -3,7 +3,7 @@
 import { forwardRef, type ReactNode } from "react";
 import { Input, TextField, type InputProps, type TextFieldProps } from "react-aria-components";
 import { cx } from "./cx.js";
-import { FieldLabel, FieldMessages } from "./field-parts.js";
+import { appearanceAttribute, FieldLabel, FieldMessages, type FieldAppearance } from "./field-parts.js";
 
 export interface TextInputProps extends Omit<TextFieldProps, "children" | "className" | "style"> {
   label: ReactNode;
@@ -13,7 +13,7 @@ export interface TextInputProps extends Omit<TextFieldProps, "children" | "class
   placeholder?: InputProps["placeholder"];
   size?: "lg" | "md";
   /** `outline` (default) or a tinted fill. Filled fields keep a border so the field edge stays visible. */
-  appearance?: "outline" | "filled-darker" | "filled-lighter";
+  appearance?: FieldAppearance;
   /**
    * Text or a symbol before the value, such as "+966" or "https://". Placed at the start of the line in both
    * directions. Hidden from assistive technology: say the same thing in the label or description.
@@ -54,7 +54,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(function T
       validationBehavior={validationBehavior}
       className={cx("msh-field", className)}
       data-size={size}
-      data-appearance={appearance === "outline" ? undefined : appearance}
+      data-appearance={appearanceAttribute(appearance)}
     >
       <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel>
       {addonStart != null || addonEnd != null || startIcon != null ? (

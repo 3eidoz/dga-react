@@ -9,7 +9,7 @@ const meta: Meta<typeof DropdownInput> = {
     docs: {
       description: {
         component:
-          "Single selection, built on React Aria `Select`. The list is rendered at the end of the document, so theme variables set on a subtree do not reach it. Deviation: the resting border is darker than Figma. Not yet implemented: multiple selection, group labels, search, icons and read-only.",
+          "Single selection, built on React Aria `Select`. The list is rendered at the end of the document, so theme variables set on a subtree do not reach it. Deviation: the resting border is darker than Figma. `appearance` offers the Figma filled-darker and filled-lighter fills. Not yet implemented: multiple selection, group labels, search, icons and read-only.",
       },
     },
   },
@@ -38,6 +38,35 @@ export const States: Story = {
           {options}
         </DropdownInput>
         <DropdownInput {...shared} isDisabled>
+          {options}
+        </DropdownInput>
+      </>
+    );
+  },
+};
+
+export const Appearances: Story = {
+  render: (_, { globals }) => {
+    const c = t(globals.locale);
+    const options = c.cities.map((city, index) => (
+      <DropdownItem key={city} id={`city-${index}`}>
+        {city}
+      </DropdownItem>
+    ));
+    const shared = { label: c.city, placeholder: c.cityPlaceholder };
+    return (
+      <>
+        <DropdownInput {...shared}>{options}</DropdownInput>
+        <DropdownInput {...shared} appearance="filled-darker">
+          {options}
+        </DropdownInput>
+        <DropdownInput {...shared} appearance="filled-lighter" defaultValue="city-1">
+          {options}
+        </DropdownInput>
+        <DropdownInput {...shared} appearance="filled-darker" errorMessage={c.cityError} isInvalid>
+          {options}
+        </DropdownInput>
+        <DropdownInput {...shared} appearance="filled-darker" isDisabled>
           {options}
         </DropdownInput>
       </>

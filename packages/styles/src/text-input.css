@@ -39,13 +39,15 @@
 /* Tinted fills. The border stays: a #f3f4f6 fill on white is about 1.1:1, below the 3:1 of WCAG 1.4.11. */
 .msh-field[data-appearance="filled-darker"] {
   --_fill: var(--msh-field-filled-darker);
+  /* The default placeholder grey measures 4.34:1 on this fill, under the 4.5:1 AA threshold. */
+  --_placeholder: var(--msh-field-placeholder-on-filled);
 }
 .msh-field[data-appearance="filled-lighter"] {
   --_fill: var(--msh-field-filled-lighter);
 }
 
 .msh-field__input::placeholder {
-  color: var(--msh-semantic-text-secondary);
+  color: var(--_placeholder, var(--msh-semantic-text-secondary));
 }
 
 .msh-field__input:hover {

@@ -3,7 +3,7 @@
 import { forwardRef, type ReactNode } from "react";
 import { TextArea, TextField, type TextAreaProps, type TextFieldProps } from "react-aria-components";
 import { cx } from "./cx.js";
-import { FieldLabel, FieldMessages } from "./field-parts.js";
+import { appearanceAttribute, FieldLabel, FieldMessages, type FieldAppearance } from "./field-parts.js";
 
 export interface TextareaProps extends Omit<TextFieldProps, "children" | "className" | "style" | "type"> {
   label: ReactNode;
@@ -14,6 +14,7 @@ export interface TextareaProps extends Omit<TextFieldProps, "children" | "classN
   /** Visible lines. The control is never shorter than the specified minimum height. */
   rows?: number;
   inputDirection?: "ltr" | "rtl" | "auto";
+  appearance?: FieldAppearance;
   className?: string;
 }
 
@@ -25,6 +26,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
     placeholder,
     rows,
     inputDirection,
+    appearance = "outline",
     className,
     validationBehavior = "aria",
     ...props
@@ -32,7 +34,12 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
   ref,
 ) {
   return (
-    <TextField {...props} validationBehavior={validationBehavior} className={cx("msh-field", className)}>
+    <TextField
+      {...props}
+      validationBehavior={validationBehavior}
+      className={cx("msh-field", className)}
+      data-appearance={appearanceAttribute(appearance)}
+    >
       <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel>
       <TextArea
         ref={ref}

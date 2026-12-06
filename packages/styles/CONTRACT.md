@@ -24,7 +24,7 @@ Load `index.css`, or `base.css` followed by per-component files.
 (optional `.msh-field__required`), `input.msh-field__input`, `.msh-field__description?`, `.msh-field__error?`
 
 - `data-size`: `lg` (default), `md`
-- `data-appearance` on `.msh-field`: absent (outline), `filled-darker`, `filled-lighter`.
+- `data-appearance` on `.msh-field`: absent (outline), `filled-darker`, `filled-lighter`. Textarea and Dropdown input use the same attribute and rules. On `filled-darker` the placeholder uses a darker grey (`--msh-field-placeholder-on-filled`) to keep 4.5:1.
 - With a prefix, suffix or icon the input is wrapped: `.msh-field__control` containing `.msh-field__icon?` (decorative),
   `.msh-field__addon[data-position="start"|"end"]` (decorative, `aria-hidden`) and the unchanged `input.msh-field__input`.
   The control draws the border, fill and focus indicator. A plain field keeps the single-element structure.

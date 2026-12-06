@@ -24,7 +24,7 @@
 }
 
 .msh-dropdown__value[data-placeholder] {
-  color: var(--msh-semantic-text-secondary);
+  color: var(--_placeholder, var(--msh-semantic-text-secondary));
 }
 
 .msh-field[data-disabled] .msh-dropdown__value {

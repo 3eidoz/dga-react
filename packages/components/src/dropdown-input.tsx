@@ -12,7 +12,7 @@ import {
   type SelectProps,
 } from "react-aria-components";
 import { cx } from "./cx.js";
-import { FieldLabel, FieldMessages } from "./field-parts.js";
+import { appearanceAttribute, FieldLabel, FieldMessages, type FieldAppearance } from "./field-parts.js";
 
 export interface DropdownInputProps extends Omit<
   SelectProps,
@@ -25,6 +25,7 @@ export interface DropdownInputProps extends Omit<
   /** Shown when the field is invalid. Supply it in the page language. */
   errorMessage?: ReactNode;
   size?: "lg" | "md";
+  appearance?: FieldAppearance;
   /** `DropdownItem` elements. */
   children: ReactNode;
   className?: string;
@@ -36,6 +37,7 @@ export const DropdownInput = forwardRef(function DropdownInput(
     description,
     errorMessage,
     size = "lg",
+    appearance = "outline",
     children,
     className,
     validationBehavior = "aria",
@@ -49,6 +51,7 @@ export const DropdownInput = forwardRef(function DropdownInput(
       validationBehavior={validationBehavior}
       className={cx("msh-field", "msh-dropdown", className)}
       data-size={size}
+      data-appearance={appearanceAttribute(appearance)}
     >
       <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel>
       <Button ref={ref} className="msh-field__input msh-dropdown__trigger">

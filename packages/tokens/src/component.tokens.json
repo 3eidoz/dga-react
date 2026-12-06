@@ -182,6 +182,7 @@
       "$value": "{space.3}",
       "$type": "dimension"
     },
+    "placeholder-on-filled": { "$value": "{color.neutral.600}", "$type": "color" },
     "filled-darker": {
       "$value": "{color.neutral.100}",
       "$type": "color"
