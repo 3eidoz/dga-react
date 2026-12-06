@@ -1,0 +1,115 @@
+{
+  "$comment": "Initial ratchet, 2026-12-06: each number is the measured gzip size plus 5% headroom, so a regression fails CI. These are not an approved budget policy (owner decision D9 in docs/plans/phase3-plan.md is open). indexMaxGzip is the roadmap cap of 25 kB at 60 components. Lower a number when a component shrinks; raise one only with a reason in the commit.",
+  "baseline": "DropdownInput",
+  "css": {
+    "indexMaxGzip": 25000,
+    "baseMaxGzip": 3200,
+    "perFileMaxGzip": 2700
+  },
+  "components": {
+    "Accordion": {
+      "maxGzip": 2300,
+      "maxIncrement": 400
+    },
+    "AccordionItem": {
+      "maxGzip": 16700,
+      "maxIncrement": 1200
+    },
+    "Alert": {
+      "maxGzip": 1000,
+      "maxIncrement": 700
+    },
+    "BreadcrumbItem": {
+      "maxGzip": 900,
+      "maxIncrement": 600
+    },
+    "Breadcrumbs": {
+      "maxGzip": 900,
+      "maxIncrement": 600
+    },
+    "Button": {
+      "maxGzip": 800,
+      "maxIncrement": 600
+    },
+    "Card": {
+      "maxGzip": 500,
+      "maxIncrement": 300
+    },
+    "CardActions": {
+      "maxGzip": 500,
+      "maxIncrement": 300
+    },
+    "CardContent": {
+      "maxGzip": 500,
+      "maxIncrement": 300
+    },
+    "CardIcon": {
+      "maxGzip": 500,
+      "maxIncrement": 300
+    },
+    "CardMedia": {
+      "maxGzip": 500,
+      "maxIncrement": 300
+    },
+    "CardTags": {
+      "maxGzip": 500,
+      "maxIncrement": 300
+    },
+    "CardTitle": {
+      "maxGzip": 500,
+      "maxIncrement": 300
+    },
+    "Checkbox": {
+      "maxGzip": 19700,
+      "maxIncrement": 3200
+    },
+    "CheckboxGroup": {
+      "maxGzip": 19700,
+      "maxIncrement": 3200
+    },
+    "DropdownInput": {
+      "maxGzip": 65000,
+      "maxIncrement": 100
+    },
+    "DropdownItem": {
+      "maxGzip": 67700,
+      "maxIncrement": 2800
+    },
+    "ExpandableCard": {
+      "maxGzip": 16700,
+      "maxIncrement": 1300
+    },
+    "Link": {
+      "maxGzip": 700,
+      "maxIncrement": 500
+    },
+    "Radio": {
+      "maxGzip": 21600,
+      "maxIncrement": 2900
+    },
+    "RadioGroup": {
+      "maxGzip": 21600,
+      "maxIncrement": 2900
+    },
+    "SelectableCard": {
+      "maxGzip": 19800,
+      "maxIncrement": 3300
+    },
+    "Tag": {
+      "maxGzip": 600,
+      "maxIncrement": 300
+    },
+    "TextInput": {
+      "maxGzip": 13700,
+      "maxIncrement": 1400
+    },
+    "Textarea": {
+      "maxGzip": 13500,
+      "maxIncrement": 1300
+    },
+    "safeUrl": {
+      "maxGzip": 400,
+      "maxIncrement": 200
+    }
+  }
+}
