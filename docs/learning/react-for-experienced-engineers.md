@@ -99,6 +99,21 @@ Finding to discuss: Figma shows a menu for the folded items, and the website say
 
 Exercise 10: build the compact mobile form (a link to the previous page with an arrow). Decide whether it is a second component, a `Breadcrumbs` prop, or a CSS container query on the same markup, and what a screen reader hears in each.
 
+## Milestone: Button variants
+
+| Concept                           | Where                                | Point                                                                                                                                             |
+| --------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Evolving a public type            | `ButtonProps` interface to type      | an `interface` cannot extend a union, so adding the icon-only form meant changing it to a `type`. Exports kept the same name                      |
+| The cost of a discriminated union | the Storybook `Playground` story     | Storybook's `args` are all optional and do not fit the union, so the story passes props one by one. Consumers writing a wrapper hit the same wall |
+| Optional prop as a mode switch    | `isSelected` undefined, true, false  | undefined is "not a toggle", false is "toggle, off". `aria-pressed={undefined}` renders nothing, `false` renders "false". Three states, not two   |
+| Backward compatible additions     | `startIcon`, `onColor`, new variants | every addition is optional with the old behaviour as the default, so existing callers compile and render the same                                 |
+| CSS custom property fallbacks     | `var(--_fg-hover, var(--_fg))`       | one hover rule serves every style. Only `transparent` defines `--_fg-hover`; the others fall back to their normal colour                          |
+| Specificity and order             | selected, hover and disabled rules   | equal specificity is decided by source order, so disabled is written last. `:not(:disabled)` stops a later colour rule overriding it              |
+
+Pitfall: `aria-pressed` and a state that changes the meaning are not the same thing. A button that opens a menu or marks the current page is not a toggle. Setting `isSelected` on it would tell a screen reader something false.
+
+Exercise 11: add the Figma `Destructive` modifier to `secondary-outline`. Decide whether it is a new variant name, a `destructive` prop that combines with `variant`, or a different mechanism, and what each choice does to the type and the CSS.
+
 ## Pitfalls
 
 Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).

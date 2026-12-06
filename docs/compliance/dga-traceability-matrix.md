@@ -4,7 +4,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 
 | id | name | classification | status | priority | designFidelity | rtl | accessibility | tests | lastVerified |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| DGA-ACT-001 | Button | official-component | Partially aligned | P0 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
+| DGA-ACT-001 | Button | official-component | Partially aligned | P0 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-06 |
 | DGA-FRM-001 | Text Input | official-component | Partially aligned | P0 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
 | DGA-FDB-001 | Inline Alert | official-component | Partially aligned | P0 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
 | DGA-ACT-002 | Floating Button | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
@@ -89,8 +89,12 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 
 ## Deviations and issues
 
-- DGA-ACT-001 Button: secondary-solid, transparent, on-color and icon-only variants not implemented
-- DGA-ACT-001 Button: selected state not implemented
+- DGA-ACT-001 Button: the Figma Destructive modifier exists on every style; only the primary one is built, as the danger variant
+- DGA-ACT-001 Button: on-color hover and pressed share one value, because the export gives only the hover state; on-color outline, subtle and transparent show no fill when disabled
+- DGA-ACT-001 Button: selected is exposed as isSelected, which makes the button a toggle (aria-pressed); the Figma export does not say which controls use it
+- DGA-ACT-001 Button: icons are consumer supplied and sized by the contract, no DGA icon set
+- DGA-ACT-001 Button: the Figma export is inconsistent about label sizes in a few Selected variants (12/18 on one primary), so the regular scale is used
+- DGA-ACT-001 Button: icon-only buttons are a square the height of the button (40, 32, 24px)
 - DGA-FRM-001 Text Input: resting border neutral-500 instead of neutral-400 for WCAG 1.4.11
 - DGA-FRM-001 Text Input: prefix, suffix and filled styles not implemented
 - DGA-FDB-001 Inline Alert: placeholder icons, not the DGA icon set

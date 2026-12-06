@@ -33,4 +33,4 @@ Send the DGA request; reserve the npm scope and GitHub name; trademark search; m
 
 ## Phase 2
 
-Started 2026-12-03 (owner request). Done: Link with the `safeUrl` sanitiser, Textarea, Checkbox, Radio, Dropdown Input (single selection), Tag (static; removable tags are a separate DGA component, not built). Card (default type only; expandable and selectable are not built), Accordion, Breadcrumbs. Remaining: the missing Button, Input and Alert variants.
+Started 2026-12-03 (owner request). Done: Link with the `safeUrl` sanitiser, Textarea, Checkbox, Radio, Dropdown Input (single selection), Tag (static; removable tags are a separate DGA component, not built). Card (default type only; expandable and selectable are not built), Accordion, Breadcrumbs. Button variants: secondary-solid, transparent, on-color, selected and icons (the Destructive modifier on other styles is not built). Remaining: the missing Input and Alert variants, the expandable and selectable Card types.

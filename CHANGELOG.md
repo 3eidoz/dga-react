@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Button: `secondary-solid` and `transparent` styles, `onColor`, `isSelected` (toggle), `startIcon`, `endIcon` and icon-only (`icon` with `label`).
 - Breadcrumbs and BreadcrumbItem (nav, ordered list, current page, optional fold).
 - Accordion and AccordionItem (React Aria disclosure group, three sizes, flush, leading or trailing icon).
 - Card, CardMedia, CardIcon, CardContent, CardTitle, CardTags, CardActions (default type only).

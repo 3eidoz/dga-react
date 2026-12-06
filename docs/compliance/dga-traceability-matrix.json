@@ -19,12 +19,16 @@
       "tests": "unit, SSR, browser",
       "docs": "Storybook",
       "deviations": [
-        "secondary-solid, transparent, on-color and icon-only variants not implemented",
-        "selected state not implemented"
+        "the Figma Destructive modifier exists on every style; only the primary one is built, as the danger variant",
+        "on-color hover and pressed share one value, because the export gives only the hover state; on-color outline, subtle and transparent show no fill when disabled",
+        "selected is exposed as isSelected, which makes the button a toggle (aria-pressed); the Figma export does not say which controls use it",
+        "icons are consumer supplied and sized by the contract, no DGA icon set",
+        "the Figma export is inconsistent about label sizes in a few Selected variants (12/18 on one primary), so the regular scale is used",
+        "icon-only buttons are a square the height of the button (40, 32, 24px)"
       ],
       "issues": [],
       "version": "PC 4.0.0 (site), Figma community export 2026-11-08",
-      "lastVerified": "2026-12-03"
+      "lastVerified": "2026-12-06"
     },
     {
       "id": "DGA-FRM-001",
