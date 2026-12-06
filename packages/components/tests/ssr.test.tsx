@@ -2,6 +2,8 @@
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import {
+  Accordion,
+  AccordionItem,
   Card,
   CardContent,
   CardTitle,
@@ -38,6 +40,11 @@ describe("server rendering", () => {
         </CheckboxGroup>
         <Link href="/terms">الشروط</Link>
         <Tag tone="success">مقبول</Tag>
+        <Accordion defaultExpandedKeys={["a"]}>
+          <AccordionItem id="a" level={3} title="كيف أجدد التصريح؟">
+            من صفحة الخدمة.
+          </AccordionItem>
+        </Accordion>
         <Card effect="stroke">
           <CardContent>
             <CardTitle level={3}>تجديد التصريح</CardTitle>
@@ -53,6 +60,8 @@ describe("server rendering", () => {
     expect(html).toContain("msh-radio__control");
     expect(html).toContain('data-tone="success"');
     expect(html).toContain("<h3");
+    expect(html).toContain("msh-accordion__trigger");
+    expect(html).toContain('aria-expanded="true"');
     expect(html).toContain('data-effect="stroke"');
     expect(html).toContain("msh-checkbox__control");
     expect(html).toContain('href="/terms"');

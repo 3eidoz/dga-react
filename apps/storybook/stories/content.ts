@@ -57,6 +57,24 @@ export const content = {
     },
     tagLong: "طلب تجديد تصريح مزاولة النشاط التجاري لدى الجهة المختصة بانتظار استكمال المرفقات",
     tagIconOnly: "مقبول",
+    accordion: {
+      items: [
+        {
+          q: "كيف أجدد تصريح مزاولة النشاط؟",
+          a: "ادخل إلى صفحة الخدمة، وراجع بيانات المنشأة، ثم سدّد الرسوم. يصدر التصريح المجدد خلال ثلاثة أيام عمل.",
+        },
+        {
+          q: "ما المستندات المطلوبة؟",
+          a: "السجل التجاري ساري المفعول، وعقد إيجار المقر، وصورة من هوية المفوّض.",
+        },
+        {
+          q: "هل يمكن إلغاء الطلب بعد إرساله؟",
+          a: "يمكن الإلغاء قبل بدء المعالجة فقط. بعد ذلك تواصل مع مركز المساعدة.",
+        },
+        { q: "خدمة غير متاحة حاليًا", a: "تتوقف هذه الخدمة مؤقتًا للصيانة." },
+      ],
+      long: "طلب تجديد تصريح مزاولة النشاط التجاري لدى الجهة المختصة بانتظار استكمال المرفقات المطلوبة والتحقق منها",
+    },
     card: {
       title: "تجديد تصريح مزاولة النشاط",
       body: "قدّم طلب التجديد إلكترونيًا وتابع حالته دون زيارة الفرع. مدة المعالجة المتوقعة ثلاثة أيام عمل.",
@@ -124,6 +142,24 @@ export const content = {
     tagLong:
       "Commercial activity permit renewal request waiting for the remaining attachments to be uploaded",
     tagIconOnly: "Approved",
+    accordion: {
+      items: [
+        {
+          q: "How do I renew a business activity permit?",
+          a: "Open the service page, review the establishment details, then pay the fee. The renewed permit is issued within three working days.",
+        },
+        {
+          q: "Which documents are required?",
+          a: "A valid commercial registration, the premises lease contract, and a copy of the authorised signatory's ID.",
+        },
+        {
+          q: "Can I cancel a request after sending it?",
+          a: "You can cancel before processing starts. After that, contact the help centre.",
+        },
+        { q: "A service that is unavailable", a: "This service is paused for maintenance." },
+      ],
+      long: "Commercial activity permit renewal request waiting for the remaining required attachments to be uploaded and checked",
+    },
     card: {
       title: "Renew a business activity permit",
       body: "Submit the renewal online and follow its status without visiting a branch. Expected processing time is three working days.",

@@ -1,0 +1,129 @@
+.msh-accordion {
+  --_h: var(--msh-accordion-height-md);
+  --_py: var(--msh-accordion-padding-block-md);
+  --_px: var(--msh-accordion-padding-inline);
+  --_fs: var(--msh-accordion-font-size-md);
+  --_lh: var(--msh-accordion-line-height-md);
+  --_weight: var(--msh-font-weight-semibold);
+  --_end: var(--msh-accordion-content-padding-end);
+
+  display: block;
+  font-family: var(--msh-font-family-sans);
+  text-align: start;
+}
+
+.msh-accordion[data-size="sm"] {
+  --_h: var(--msh-accordion-height-sm);
+  --_py: var(--msh-accordion-padding-block-sm);
+  --_fs: var(--msh-accordion-font-size-sm);
+  --_lh: var(--msh-accordion-line-height-sm);
+}
+.msh-accordion[data-size="lg"] {
+  --_h: var(--msh-accordion-height-lg);
+  --_py: var(--msh-accordion-padding-block-lg);
+  --_fs: var(--msh-accordion-font-size-lg);
+  --_lh: var(--msh-accordion-line-height-lg);
+  --_weight: var(--msh-font-weight-medium);
+}
+.msh-accordion[data-flush] {
+  --_px: 0;
+}
+/* With the chevron first, the content only needs the normal inline padding at its end. */
+.msh-accordion[data-icon="start"] {
+  --_end: var(--msh-accordion-padding-inline);
+}
+
+.msh-accordion__item {
+  border-block-start: var(--msh-border-width-thin) solid var(--msh-accordion-border);
+}
+
+.msh-accordion__heading {
+  margin: 0;
+  font: inherit;
+}
+
+.msh-accordion__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--msh-accordion-gap);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--_h);
+  margin: 0;
+  padding-block: var(--_py);
+  padding-inline: var(--_px);
+  border: 0;
+  background: none;
+  color: var(--msh-accordion-title);
+  font: inherit;
+  font-size: var(--_fs);
+  font-weight: var(--_weight);
+  line-height: var(--_lh);
+  text-align: start;
+  cursor: pointer;
+}
+
+.msh-accordion__title {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.msh-accordion__chevron {
+  flex: none;
+  inline-size: var(--msh-accordion-icon-size);
+  block-size: var(--msh-accordion-icon-size);
+  background: currentcolor;
+  clip-path: polygon(22% 36%, 30% 28%, 50% 48%, 70% 28%, 78% 36%, 50% 64%);
+}
+.msh-accordion[data-icon="start"] .msh-accordion__chevron {
+  order: -1;
+}
+.msh-accordion__trigger[aria-expanded="true"] .msh-accordion__chevron {
+  transform: rotate(180deg);
+}
+
+/* Focus ring from the Figma "Focused" state: 2px, drawn inside the header. */
+.msh-accordion__trigger:focus-visible {
+  outline: var(--msh-border-width-thick) solid var(--msh-semantic-focus-ring);
+  outline-offset: calc(-1 * var(--msh-border-width-thick));
+}
+
+.msh-accordion__trigger:disabled {
+  color: var(--msh-accordion-disabled);
+  cursor: not-allowed;
+}
+
+.msh-accordion__content {
+  padding-block-start: var(--msh-accordion-content-padding-top);
+  padding-block-end: var(--msh-accordion-content-padding-bottom);
+  padding-inline-start: var(--_px);
+  padding-inline-end: var(--_end);
+  color: var(--msh-accordion-text);
+  font-size: var(--_fs);
+  line-height: var(--_lh);
+  font-weight: var(--msh-font-weight-regular);
+  overflow-wrap: anywhere;
+}
+.msh-accordion__content > :first-child {
+  margin-block-start: 0;
+}
+.msh-accordion__content > :last-child {
+  margin-block-end: 0;
+}
+
+@media (forced-colors: active) {
+  .msh-accordion__item {
+    border-block-start-color: CanvasText;
+  }
+  .msh-accordion__chevron {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  .msh-accordion__trigger:disabled {
+    color: GrayText;
+  }
+  .msh-accordion__trigger:disabled .msh-accordion__chevron {
+    background: GrayText;
+  }
+}

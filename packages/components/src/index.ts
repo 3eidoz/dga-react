@@ -1,6 +1,13 @@
 export { Alert, type AlertProps, type AlertTone } from "./alert.js";
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from "./button.js";
 export {
+  Accordion,
+  AccordionItem,
+  type AccordionItemProps,
+  type AccordionProps,
+  type AccordionSize,
+} from "./accordion.js";
+export {
   Card,
   CardActions,
   CardContent,

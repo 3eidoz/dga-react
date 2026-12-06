@@ -636,5 +636,103 @@
       "$value": "{shadow.md}",
       "$type": "other"
     }
+  },
+  "accordion": {
+    "border": {
+      "$value": "{semantic.border.default}",
+      "$type": "color"
+    },
+    "title": {
+      "$value": "{semantic.text.default}",
+      "$type": "color"
+    },
+    "text": {
+      "$value": "{semantic.text.paragraph}",
+      "$type": "color"
+    },
+    "disabled": {
+      "$value": "{semantic.text.disabled}",
+      "$type": "color"
+    },
+    "padding-inline": {
+      "$value": "{space.4}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.4}",
+      "$type": "dimension"
+    },
+    "icon-size": {
+      "$value": "{space.4}",
+      "$type": "dimension"
+    },
+    "height": {
+      "sm": {
+        "$value": "2.5rem",
+        "$type": "dimension"
+      },
+      "md": {
+        "$value": "3rem",
+        "$type": "dimension"
+      },
+      "lg": {
+        "$value": "3.5rem",
+        "$type": "dimension"
+      }
+    },
+    "padding-block": {
+      "sm": {
+        "$value": "{space.2}",
+        "$type": "dimension"
+      },
+      "md": {
+        "$value": "{space.3}",
+        "$type": "dimension"
+      },
+      "lg": {
+        "$value": "{space.4}",
+        "$type": "dimension"
+      }
+    },
+    "font-size": {
+      "sm": {
+        "$value": "{font.size.sm}",
+        "$type": "dimension"
+      },
+      "md": {
+        "$value": "{font.size.sm}",
+        "$type": "dimension"
+      },
+      "lg": {
+        "$value": "{font.size.md}",
+        "$type": "dimension"
+      }
+    },
+    "line-height": {
+      "sm": {
+        "$value": "{font.line-height.sm}",
+        "$type": "dimension"
+      },
+      "md": {
+        "$value": "{font.line-height.sm}",
+        "$type": "dimension"
+      },
+      "lg": {
+        "$value": "{font.line-height.md}",
+        "$type": "dimension"
+      }
+    },
+    "content-padding-top": {
+      "$value": "{space.2}",
+      "$type": "dimension"
+    },
+    "content-padding-bottom": {
+      "$value": "{space.6}",
+      "$type": "dimension"
+    },
+    "content-padding-end": {
+      "$value": "3rem",
+      "$type": "dimension"
+    }
   }
 }

@@ -14,6 +14,7 @@ for (const name of readdirSync("packages/components/dist").filter((f) => f.endsW
 // Real consumer cost, including dependencies but excluding React.
 const dir = mkdtempSync(join(tmpdir(), "msh-size-"));
 for (const name of [
+  "Accordion",
   "Alert",
   "Card",
   "Button",

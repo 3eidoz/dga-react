@@ -13,6 +13,8 @@ const stories = [
   "components-checkbox--group",
   "components-radio--states",
   "components-dropdowninput--states",
+  "components-accordion--sizes",
+  "components-accordion--variations",
   "components-card--effects",
   "components-card--composition",
   "components-tag--tones",
@@ -29,7 +31,7 @@ async function open(page: Page, story: string, locale: string) {
   await page.goto(`/iframe.html?id=${story}&viewMode=story&globals=locale:${locale};a11y.manual:!true`);
   await page
     .locator(
-      "#storybook-root :is(.msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card)",
+      "#storybook-root :is(.msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion)",
     )
     .first()
     .waitFor();
@@ -372,4 +374,23 @@ test("card layout matches the Figma values and the stroke effect draws a border"
   expect(stroke.shadow).toBe("none");
   expect(stroke.border).toBe("1px rgb(210, 214, 219)");
   expect((await read("none")).shadow).toBe("none");
+});
+
+test("accordion opens with the keyboard and the chevron flips", async ({ page }) => {
+  await open(page, "components-accordion--sizes", "ar-SA");
+  const first = page.locator(".msh-accordion").nth(1).locator(".msh-accordion__trigger").first();
+  await first.focus();
+  await expect(first).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Space");
+  await expect(first).toHaveAttribute("aria-expanded", "false");
+  await page.keyboard.press("Enter");
+  await expect(first).toHaveAttribute("aria-expanded", "true");
+  const panel = page.locator(`#${await first.getAttribute("aria-controls")}`);
+  await expect(panel).toBeVisible();
+  const heights = await page
+    .locator(".msh-accordion")
+    .evaluateAll((roots) =>
+      roots.map((r) => r.querySelector(".msh-accordion__trigger")!.getBoundingClientRect().height),
+    );
+  expect(heights).toEqual([40, 48, 56]);
 });

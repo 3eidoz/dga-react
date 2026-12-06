@@ -117,6 +117,19 @@ stacked with the card gap, so any other element can be a child too.
 - not interactive: no role, hover, focus or disabled styling. DGA's expandable and selectable cards are not implemented
 - a whole-card link needs its own pattern (one real link inside, stretched with CSS) and is not provided
 
+## Accordion
+
+`.msh-accordion[data-size][data-flush?][data-icon]` containing `.msh-accordion__item` elements. Each item is a
+heading `.msh-accordion__heading` with a `button.msh-accordion__trigger` (`.msh-accordion__title`,
+`.msh-accordion__chevron`) followed by a `.msh-accordion__panel` that holds `.msh-accordion__content`.
+
+- `data-size`: `md` (default, 48px header), `sm` (40px), `lg` (56px)
+- `data-flush`: no inline padding; `data-icon`: `end` (default) or `start`, the side of the chevron
+- the trigger takes `aria-expanded` and `aria-controls`; `aria-expanded="true"` flips the chevron; a disabled item uses `disabled` on the button
+- the heading level is chosen by the page (`h2` to `h6`); the panel is hidden when collapsed (React Aria uses the `hidden` attribute)
+- each item draws a top border only; there is no hover or pressed style (none in the Figma export)
+- non-React consumers must maintain `aria-expanded`, `aria-controls` and panel visibility themselves
+
 ## Theming
 
 Override `--msh-*` variables on `:root` for a brand theme. To theme one subtree, override the variables the

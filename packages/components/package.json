@@ -26,6 +26,10 @@
       "types": "./dist/alert.d.ts",
       "default": "./dist/alert.js"
     },
+    "./accordion": {
+      "types": "./dist/accordion.d.ts",
+      "default": "./dist/accordion.js"
+    },
     "./card": {
       "types": "./dist/card.d.ts",
       "default": "./dist/card.js"
