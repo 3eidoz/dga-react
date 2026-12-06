@@ -116,7 +116,7 @@ Exercise 11: add the Figma `Destructive` modifier to `secondary-outline`. Decide
 
 ## Pitfalls
 
-Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).
+A timer after an event is a window in which the page is wrong: `useTabStop` fixed the tab stops in a `setTimeout` after focus, and a fast second Tab ran inside that window (an intermittent Chromium failure, fixed on `fix/radio-tab-stop-flake`). Do the work in the event itself when the state it needs is already settled; defer only when it is not (form reset). A flaky test is usually a real race the test happens to be fast enough to hit, so reproduce it before you retry it. Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).
 
 ## Exercises (implement yourself, then ask for review)
 

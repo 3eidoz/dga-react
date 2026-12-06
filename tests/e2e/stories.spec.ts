@@ -416,3 +416,22 @@ test("breadcrumb separators follow the reading direction and the fold keeps focu
     await expect(page.locator(".msh-breadcrumbs__item a:focus")).toHaveCount(1);
   }
 });
+
+test("a quick second Tab leaves a radio group that has nothing checked", async ({
+  page,
+  browserName,
+  isMobile,
+}) => {
+  test.skip(isMobile, "keyboard behaviour is covered on desktop engines");
+  // Press Tab twice with no wait between them. The old fix ran in a timer after focus, so a fast second Tab
+  // landed on the next radio, in Chromium. WebKit uses Alt+Tab here, as in the tests above.
+  const tab = browserName === "webkit" && process.platform === "darwin" ? "Alt+Tab" : "Tab";
+  await open(page, "components-radio--clearing-the-value", "en");
+  const first = page.locator(".msh-radio-group").nth(0);
+  for (let i = 0; i < 10; i++) {
+    await page.locator("#clear").focus();
+    await page.keyboard.press(tab);
+    await page.keyboard.press(tab);
+    expect(await first.locator("input:focus").count(), `attempt ${i}`).toBe(0);
+  }
+});

@@ -15,20 +15,25 @@ export function useTabStop(container: RefObject<HTMLElement | null>) {
     if (!root) return;
     const observer = new MutationObserver(() => sync(root));
     observer.observe(root, { subtree: true, childList: true, attributeFilter: ["tabindex", "disabled"] });
-    // Focus moves and form resets change the answer without necessarily mutating anything. Wait for the
-    // browser and React to finish first.
+    // Focus moves and form resets change the answer without necessarily mutating anything.
+    // A form reset is not finished when its event fires, and `activeElement` is not settled during
+    // focusout, so those wait for the browser and React.
     let timer: ReturnType<typeof setTimeout> | undefined;
     const later = () => {
       clearTimeout(timer);
       timer = setTimeout(() => sync(root));
     };
+    // Focus entering is different: `activeElement` is already the new radio, and the answer must be right
+    // before the next key press. Chromium treats a group with nothing checked as one stop per radio, so
+    // until this runs a quick second Tab lands on the next radio instead of leaving the group.
+    const now = () => sync(root);
     const page = root.ownerDocument;
-    root.addEventListener("focusin", later);
+    root.addEventListener("focusin", now);
     root.addEventListener("focusout", later);
     page.addEventListener("reset", later, true);
     return () => {
       observer.disconnect();
-      root.removeEventListener("focusin", later);
+      root.removeEventListener("focusin", now);
       root.removeEventListener("focusout", later);
       page.removeEventListener("reset", later, true);
       clearTimeout(timer);

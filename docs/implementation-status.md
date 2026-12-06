@@ -15,8 +15,6 @@ Recorded in the milestone report and reproducible with the commands in README.md
 No manual screen reader testing; no visual regression; component variants listed in the matrix are missing; placeholder icons; no Changesets, SBOM, secret or code scanning; no Arabic Storybook documentation prose.
 Development dependency advisories on 2026-12-03: cross-spawn 7.0.6 through ESLint (critical, Windows batch files; fix 7.1.0 is inside the seven day quarantine, update after 2026-12-05) and three moderate glob or minimatch findings through Storybook. Production dependencies: none reported.
 
-Test note: the Radio test "stays one tab stop after clearing and after form reset" is flaky in chromium (failed 1 of 4 on a clean commit on 2026-12-06, passes in isolation). Not yet investigated.
-
 ## Decisions (owner, 2026-12-03)
 
 | Topic                                 | Decision                                                             |

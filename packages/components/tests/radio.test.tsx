@@ -122,6 +122,17 @@ describe("RadioGroup", () => {
 });
 
 describe("RadioGroup tab stop", () => {
+  // Regression: the stop used to be corrected in a timer after focus, so a Tab pressed straight away moved to
+  // the next radio instead of leaving the group. It must be right in the same task as the focus.
+  it("narrows the tab stop to the focused radio at once when nothing is checked", () => {
+    render(<Delivery value="" />);
+    const all = screen.getAllByRole<HTMLInputElement>("radio");
+    expect(all.map((r) => r.tabIndex)).toEqual([0, 0, 0]);
+    all[1]!.focus();
+    // No waitFor, no fake timers: assert in the same synchronous turn as the focus.
+    expect(all.map((r) => r.tabIndex)).toEqual([-1, 0, -1]);
+  });
+
   const stops = () =>
     screen
       .getAllByRole<HTMLInputElement>("radio")
@@ -141,7 +152,8 @@ describe("RadioGroup tab stop", () => {
     );
   }
 
-  // With nothing checked the browser treats the whole group as one stop, so every radio stays tabbable.
+  // With nothing checked every radio stays tabbable so the group can be entered. Chromium then treats each
+  // as its own stop, so focusing one narrows the stop to it (see the next test).
   it("follows every change of value and disabled state", async () => {
     const { rerender } = render(<Group value="" />);
     const steps: Array<[string | null, string | undefined, string]> = [

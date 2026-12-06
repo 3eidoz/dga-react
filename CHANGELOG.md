@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed: a quick second Tab could move to the next radio instead of leaving a radio group with nothing checked, in Chromium. The tab stop is now corrected on focus, not in a timer after it.
 - Button: `secondary-solid` and `transparent` styles, `onColor`, `isSelected` (toggle), `startIcon`, `endIcon` and icon-only (`icon` with `label`).
 - Breadcrumbs and BreadcrumbItem (nav, ordered list, current page, optional fold).
 - Accordion and AccordionItem (React Aria disclosure group, three sizes, flush, leading or trailing icon).
