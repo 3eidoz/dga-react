@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Accordion and AccordionItem (React Aria disclosure group, three sizes, flush, leading or trailing icon).
 - Card, CardMedia, CardIcon, CardContent, CardTitle, CardTags, CardActions (default type only).
 - Tag (static, six tones, outline, rounded, three sizes, icon slots).
 - DropdownInput and DropdownItem (single selection).

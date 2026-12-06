@@ -24,7 +24,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-FRM-012 | Search Box | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-013 | Tags | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-06 |
 | DGA-FRM-014 | Filtration | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-DSP-001 | Accordion | official-component | Not started | P1 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-DSP-001 | Accordion | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-06 |
 | DGA-DSP-002 | Card | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-06 |
 | DGA-DSP-003 | Carousel | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-DSP-004 | List | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
@@ -124,6 +124,12 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-FRM-013 Tags: icons are supplied by the consumer, no DGA icon set
 - DGA-FRM-013 Tags: interactive (removable) tags are a separate DGA component and are not implemented
 - DGA-FRM-013 Tags: on-color style measures below 4.5:1 on brand green 600; usable only on darker backgrounds
+- DGA-DSP-001 Accordion: the Figma export shows no distinct hover or pressed style, so none is drawn
+- DGA-DSP-001 Accordion: title sizes are 14/20 semibold at sm and md and 16/24 medium at lg; the export is inconsistent across variants (it also shows 30/38 for one large variant), so these are unverified
+- DGA-DSP-001 Accordion: the chevron is a CSS shape, not the DGA icon
+- DGA-DSP-001 Accordion: heading level is a required prop
+- DGA-DSP-001 Accordion: behaviour comes from React Aria DisclosureGroup: one item open by default, allowsMultipleExpanded for several; no arrow-key movement between headers (the spec asks only for Tab, Enter and Space)
+- DGA-DSP-001 Accordion: the website lists role=button and aria-controls; the library provides them through the button and the panel link, and adds the heading wrapper
 - DGA-DSP-002 Card: only the Default type; Expandable (belongs with Accordion) and Selectable (embeds Checkbox) are not implemented, so hover, focus and disabled states, which exist only on those types, are missing
 - DGA-DSP-002 Card: the website's accessibility section for the card is copied from the Accordion page and describes accordion roles, so it was not used
 - DGA-DSP-002 Card: title level is a required prop, the heading element is not fixed

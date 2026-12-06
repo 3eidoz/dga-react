@@ -65,6 +65,22 @@ Pitfall: a card that is entirely clickable is not one `div` with `onClick`. It n
 
 Exercise 8: implement the selectable card by composing `Card` with the existing `Checkbox`. Decide where the click target is, what the accessible name of the checkbox is, and how the selected state is shown without relying on colour alone.
 
+## Milestone: Accordion
+
+| Concept                         | Where                                    | Point                                                                                                                                 |
+| ------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Client component by need        | `accordion.tsx` (`"use client"`)         | open and closed is state, and the library's hooks need the client. Compare with `Tag` and `Card`, which have none                     |
+| Controlled and uncontrolled     | `expandedKeys` and `defaultExpandedKeys` | the same two modes as a text input: pass `expandedKeys` plus `onExpandedChange` and you own the state, otherwise React Aria does      |
+| Styling by ancestor attributes  | `data-size` on the group                 | the group sets a few CSS variables from its attributes and the items read them. No React context is needed to share a size            |
+| Behaviour you do not write      | `DisclosureGroup`                        | `aria-expanded`, `aria-controls`, the heading and button pairing and keyboard activation come from the library, and tests assert them |
+| Reordering without changing DOM | `order: -1` on the chevron               | the leading icon is a visual change only, so the reading and tab order stay the same                                                  |
+
+Pitfall: opening and closing is not animated here on purpose. Animating height means measuring the DOM, which brings effects and layout reads, and it needs a `prefers-reduced-motion` rule. Decide whether the design needs it before adding it.
+
+Finding to discuss: the website's accessibility text for the Card was copied from this page. Treat vendor documentation as a source to verify, not as ground truth.
+
+Exercise 9: add an arrow-key behaviour that moves focus between accordion headers (Up, Down, Home, End). Decide whether it belongs in `Accordion` or should stay out, given that the spec asks only for Tab, Enter and Space.
+
 ## Pitfalls
 
 Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).
