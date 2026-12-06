@@ -11,7 +11,14 @@ type Dismiss =
 export type AlertProps = Omit<HTMLAttributes<HTMLDivElement>, "title"> &
   Dismiss & {
     tone?: AlertTone;
+    /**
+     * "tinted" (default) fills the alert with the tone colour. "white" keeps a white fill and a neutral title,
+     * so only the accent bar and the icon carry the tone.
+     */
+    appearance?: "tinted" | "white";
     title: ReactNode;
+    /** A row of buttons under the message, for example two `Button`s (md, secondary or transparent). */
+    actions?: ReactNode;
     /** Accessible name of the icon, for example "خطأ" or "Error". */
     toneLabel?: string;
     /**
@@ -53,7 +60,9 @@ function Glyph({ d }: { d: string }) {
 export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
   {
     tone = "info",
+    appearance = "tinted",
     title,
+    actions,
     toneLabel,
     announce = "off",
     onDismiss,
@@ -72,6 +81,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
       role={role ?? props.role}
       className={cx("msh-alert", className)}
       data-tone={tone}
+      data-appearance={appearance === "white" ? "white" : undefined}
     >
       <span className="msh-alert__icon">
         <Glyph d={glyphs[tone]} />
@@ -88,6 +98,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
           <Glyph d="M7 7l10 10M17 7L7 17" />
         </button>
       )}
+      {actions != null && actions !== false && <div className="msh-alert__actions">{actions}</div>}
     </div>
   );
 });

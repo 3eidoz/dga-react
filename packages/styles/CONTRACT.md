@@ -95,10 +95,12 @@ document.
 
 ## Alert
 
-`.msh-alert[data-tone]` containing `.msh-alert__icon`, `.msh-alert__content`
-(`.msh-alert__title`, `.msh-alert__body?`), `button.msh-alert__dismiss?`
+`.msh-alert[data-tone][data-appearance?]` containing `.msh-alert__icon`, `.msh-alert__content`
+(`.msh-alert__title`, `.msh-alert__body?`), `button.msh-alert__dismiss?`, `.msh-alert__actions?` (last child)
 
 - `data-tone`: `info` (default), `success`, `warning`, `danger`, `neutral`
+- `data-appearance="white"`: white fill and neutral title; absent means tinted.
+- `.msh-alert__actions` holds buttons, indented by the icon width, and stacks them at full width up to 40rem.
 
 ## Tag
 

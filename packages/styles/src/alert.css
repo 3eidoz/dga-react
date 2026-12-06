@@ -5,9 +5,12 @@
   --_title: var(--msh-alert-info-title);
   --_icon-bg: var(--msh-alert-info-icon-background);
 
+  --_text: var(--_title);
+
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
-  gap: var(--msh-space-3);
+  gap: var(--msh-space-4) var(--msh-space-3);
   padding-block: var(--msh-alert-padding-block);
   padding-inline: var(--msh-alert-padding-inline);
   border: var(--msh-border-width-thin) solid var(--_border);
@@ -49,6 +52,13 @@
   --_icon-bg: var(--msh-alert-neutral-icon-background);
 }
 
+/* White style: white fill, neutral title; the tone stays on the accent bar, the icon and its disc. */
+.msh-alert[data-appearance="white"] {
+  --_bg: var(--msh-alert-white-background);
+  --_border: var(--msh-alert-white-border);
+  --_text: var(--msh-alert-white-title);
+}
+
 .msh-alert__icon {
   display: grid;
   place-items: center;
@@ -71,7 +81,7 @@
 
 .msh-alert__title {
   margin: 0;
-  color: var(--_title);
+  color: var(--_text);
   font-size: var(--msh-font-size-md);
   font-weight: var(--msh-font-weight-semibold);
   line-height: var(--msh-font-line-height-md);
@@ -81,6 +91,26 @@
   color: var(--msh-semantic-text-paragraph);
   font-size: var(--msh-font-size-sm);
   line-height: var(--msh-font-line-height-sm);
+}
+
+/* Starts under the icon: the buttons' own padding then lines their labels up with the text. */
+.msh-alert__actions {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--msh-space-2);
+  padding-inline-start: var(--msh-space-10);
+}
+
+/* Narrow screens (Figma "Mobile"): the buttons stack at full width. */
+@media (max-width: 40rem) {
+  .msh-alert__actions {
+    flex-direction: column;
+    padding-inline-start: 0;
+  }
+  .msh-alert__actions > * {
+    inline-size: 100%;
+  }
 }
 
 .msh-alert__dismiss {

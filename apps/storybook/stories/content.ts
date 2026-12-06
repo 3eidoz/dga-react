@@ -46,6 +46,7 @@ export const content = {
     danger: "تعذر إرسال الطلب",
     neutral: "معلومة عامة",
     close: "إغلاق",
+    alertActions: { details: "عرض التفاصيل", dismiss: "تجاهل" },
     tones: { info: "معلومة", success: "نجاح", warning: "تحذير", danger: "خطأ", neutral: "ملاحظة" },
     tags: {
       neutral: "مسودة",
@@ -144,6 +145,7 @@ export const content = {
     danger: "Your request was not sent",
     neutral: "General information",
     close: "Close",
+    alertActions: { details: "View details", dismiss: "Dismiss" },
     tones: { info: "Information", success: "Success", warning: "Warning", danger: "Error", neutral: "Note" },
     tags: {
       neutral: "Draft",

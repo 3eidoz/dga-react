@@ -12,6 +12,7 @@ const stories = [
   "components-textinput--addons",
   "components-alert--tones",
   "components-alert--dismiss",
+  "components-alert--white-and-actions",
   "components-link--variants",
   "components-textarea--states",
   "components-checkbox--states",

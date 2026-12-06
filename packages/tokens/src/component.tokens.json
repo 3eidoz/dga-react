@@ -204,6 +204,9 @@
     }
   },
   "alert": {
+    "white-background": { "$value": "{color.white}", "$type": "color" },
+    "white-border": { "$value": "{color.neutral.300}", "$type": "color" },
+    "white-title": { "$value": "{semantic.text.display}", "$type": "color" },
     "radius": {
       "$value": "{radius.md}",
       "$type": "dimension"

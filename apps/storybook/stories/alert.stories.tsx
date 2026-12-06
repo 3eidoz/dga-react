@@ -10,7 +10,7 @@ const meta: Meta<typeof Alert> = {
     docs: {
       description: {
         component:
-          'Maps to the Figma "Inline Alert". Set `announce` only for messages that appear after load. Icons are placeholders, not the DGA icon set. Not yet implemented: action row, white background style.',
+          'Maps to the Figma "Inline Alert". Set `announce` only for messages that appear after load. Icons are placeholders, not the DGA icon set. `appearance="white"` keeps a white fill and a neutral title (Figma "Background Color: White"). `actions` takes buttons and sits under the message; on screens up to 40rem they stack at full width (Figma "Mobile"). Known deviations: placeholder icons; the 40rem breakpoint is my choice; the action buttons are whatever `Button`s the consumer passes.',
       },
     },
   },
@@ -47,3 +47,41 @@ function Dismissible({ locale }: { locale: unknown }) {
 }
 
 export const Dismiss: Story = { render: (_, { globals }) => <Dismissible locale={globals.locale} /> };
+
+export const WhiteAndActions: Story = {
+  render: (_, { globals }) => {
+    const c = t(globals.locale);
+    const actions = (
+      <>
+        <Button variant="secondary-solid" size="md">
+          {c.alertActions.details}
+        </Button>
+        <Button variant="transparent" size="md">
+          {c.alertActions.dismiss}
+        </Button>
+      </>
+    );
+    return (
+      <>
+        {tones.map((tone) => (
+          <Alert key={tone} tone={tone} appearance="white" toneLabel={c.tones[tone]} title={c[tone]}>
+            {c.infoBody}
+          </Alert>
+        ))}
+        <Alert tone="info" title={c.info} actions={actions}>
+          {c.infoBody}
+        </Alert>
+        <Alert
+          tone="danger"
+          appearance="white"
+          title={c.danger}
+          actions={actions}
+          onDismiss={() => {}}
+          dismissLabel={c.close}
+        >
+          {c.infoBody}
+        </Alert>
+      </>
+    );
+  },
+};
