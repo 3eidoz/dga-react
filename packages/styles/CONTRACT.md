@@ -7,11 +7,16 @@ Load `index.css`, or `base.css` followed by per-component files.
 
 ## Button
 
-`button.msh-button[data-variant][data-size][data-pending?]`
+`button.msh-button[data-variant][data-size][data-on-color?][data-selected?][data-icon-only?][data-pending?]`
 
-- `data-variant`: `primary` (default), `neutral`, `secondary-outline`, `subtle`, `danger`
+- `data-variant`: `primary` (default), `neutral`, `secondary-solid`, `secondary-outline`, `subtle`, `transparent`, `danger`
 - `data-size`: `lg` (default), `md`, `sm`
+- `data-on-color`: for dark or brand backgrounds; not defined for `danger`
+- `data-selected`: the selected look. Pair it with `aria-pressed="true"` on the button; non-React consumers must set both
+- `data-icon-only`: a square button (40, 32 or 24px) holding one `.msh-button__icon` and a `.msh-visually-hidden` label
+- `.msh-button__icon` before or after the label sizes an SVG child (24, 20 or 16px) and is decorative: set `aria-hidden="true"`
 - child `.msh-button__spinner` while pending
+- `transparent` changes the text colour on hover and press, not the background
 
 ## Text input
 

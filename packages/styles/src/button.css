@@ -62,12 +62,92 @@
   --_border: var(--msh-semantic-border-default);
 }
 
+.msh-button[data-variant="secondary-solid"] {
+  --_bg: var(--msh-button-secondary-solid-background);
+  --_bg-hover: var(--msh-button-secondary-solid-background-hover);
+  --_bg-pressed: var(--msh-button-secondary-solid-background-pressed);
+  --_fg: var(--msh-semantic-text-default);
+}
+
+/* Text only: the colour changes, the background does not. */
+.msh-button[data-variant="transparent"] {
+  --_bg: transparent;
+  --_bg-hover: transparent;
+  --_bg-pressed: transparent;
+  --_fg: var(--msh-semantic-text-default);
+  --_fg-hover: var(--msh-button-transparent-text-hover);
+  --_fg-pressed: var(--msh-button-transparent-text-pressed);
+  --_fg-selected: var(--msh-button-transparent-text-selected);
+}
+
+/* Selected state, from the Figma "Selected" variants. */
+.msh-button[data-variant="primary"] {
+  --_bg-selected: var(--msh-button-selected-primary);
+}
+.msh-button[data-variant="neutral"] {
+  --_bg-selected: var(--msh-button-selected-neutral);
+}
+.msh-button[data-variant="secondary-solid"],
+.msh-button[data-variant="secondary-outline"],
+.msh-button[data-variant="subtle"] {
+  --_bg-selected: var(--msh-button-selected-surface);
+}
+
+/* On a dark or brand background. Solid styles become white, the others translucent white. */
+.msh-button[data-on-color][data-variant="primary"],
+.msh-button[data-on-color][data-variant="neutral"] {
+  --_bg: var(--msh-button-on-color-solid-background);
+  --_bg-hover: var(--msh-button-on-color-solid-background-hover);
+  --_bg-pressed: var(--msh-button-on-color-solid-background-hover);
+  --_bg-selected: var(--msh-button-on-color-solid-background-hover);
+  --_fg: var(--msh-button-on-color-solid-text);
+}
+.msh-button[data-on-color][data-variant="secondary-solid"],
+.msh-button[data-on-color][data-variant="secondary-outline"],
+.msh-button[data-on-color][data-variant="subtle"],
+.msh-button[data-on-color][data-variant="transparent"] {
+  --_bg-hover: var(--msh-button-on-color-translucent-background);
+  --_bg-pressed: var(--msh-button-on-color-translucent-background);
+  --_bg-selected: var(--msh-button-on-color-translucent-background);
+  --_fg: var(--msh-button-on-color-text);
+}
+.msh-button[data-on-color][data-variant="secondary-solid"] {
+  --_bg: var(--msh-button-on-color-translucent-background);
+}
+.msh-button[data-on-color][data-variant="secondary-outline"] {
+  --_border: var(--msh-button-on-color-border);
+}
+.msh-button[data-on-color][data-variant="transparent"] {
+  --_bg-hover: transparent;
+  --_bg-pressed: transparent;
+  --_bg-selected: transparent;
+  --_fg-hover: var(--msh-button-on-color-text-hover-transparent);
+  --_fg-pressed: var(--msh-button-on-color-text-hover-transparent);
+  --_fg-selected: var(--msh-button-on-color-text-hover-transparent);
+}
+
 .msh-button:where(:not([aria-disabled="true"])):hover {
   background: var(--_bg-hover);
+  color: var(--_fg-hover, var(--_fg));
 }
 
 .msh-button:where(:not([aria-disabled="true"])):active {
   background: var(--_bg-pressed);
+  color: var(--_fg-pressed, var(--_fg));
+}
+
+.msh-button[data-selected]:where(:not([aria-disabled="true"])) {
+  background: var(--_bg-selected, var(--_bg-pressed));
+  color: var(--_fg-selected, var(--_fg));
+}
+/* Primary and neutral turn dark when selected: keep the text light. */
+.msh-button[data-selected][data-variant="primary"]:not(:disabled),
+.msh-button[data-selected][data-variant="neutral"]:not(:disabled) {
+  color: var(--msh-semantic-text-on-color);
+}
+.msh-button[data-selected][data-on-color][data-variant="primary"]:not(:disabled),
+.msh-button[data-selected][data-on-color][data-variant="neutral"]:not(:disabled) {
+  color: var(--msh-button-on-color-solid-text);
 }
 
 .msh-button:focus-visible {
@@ -84,8 +164,56 @@
   cursor: not-allowed;
 }
 
+.msh-button[data-variant="transparent"]:disabled {
+  background: transparent;
+}
+
+.msh-button[data-on-color]:disabled {
+  background: var(--msh-button-on-color-disabled-background);
+  color: var(--msh-button-on-color-disabled-text);
+}
+.msh-button[data-on-color][data-variant="secondary-outline"]:disabled {
+  border-color: var(--msh-button-on-color-border);
+}
+.msh-button[data-on-color][data-variant="secondary-outline"]:disabled,
+.msh-button[data-on-color][data-variant="subtle"]:disabled,
+.msh-button[data-on-color][data-variant="transparent"]:disabled {
+  background: transparent;
+}
+
 .msh-button[aria-disabled="true"] {
   cursor: not-allowed;
+}
+
+.msh-button__icon {
+  display: inline-flex;
+  flex: none;
+  inline-size: var(--msh-button-icon-size-lg);
+  block-size: var(--msh-button-icon-size-lg);
+}
+.msh-button[data-size="md"] .msh-button__icon {
+  inline-size: var(--msh-button-icon-size-md);
+  block-size: var(--msh-button-icon-size-md);
+}
+.msh-button[data-size="sm"] .msh-button__icon {
+  inline-size: var(--msh-button-icon-size-sm);
+  block-size: var(--msh-button-icon-size-sm);
+}
+.msh-button__icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* A square the height of the button. */
+.msh-button[data-icon-only] {
+  inline-size: var(--msh-button-height-lg);
+  padding-inline: 0;
+}
+.msh-button[data-icon-only][data-size="md"] {
+  inline-size: var(--msh-button-height-md);
+}
+.msh-button[data-icon-only][data-size="sm"] {
+  inline-size: var(--msh-button-height-sm);
 }
 
 .msh-button[data-pending] {

@@ -35,6 +35,100 @@
         "$value": "{space.2}",
         "$type": "dimension"
       }
+    },
+    "icon-size": {
+      "lg": {
+        "$value": "1.5rem",
+        "$type": "dimension"
+      },
+      "md": {
+        "$value": "1.25rem",
+        "$type": "dimension"
+      },
+      "sm": {
+        "$value": "1rem",
+        "$type": "dimension"
+      }
+    },
+    "secondary-solid": {
+      "background": {
+        "$value": "{color.neutral.100}",
+        "$type": "color"
+      },
+      "background-hover": {
+        "$value": "{color.neutral.200}",
+        "$type": "color"
+      },
+      "background-pressed": {
+        "$value": "{color.neutral.200}",
+        "$type": "color"
+      }
+    },
+    "transparent": {
+      "text-hover": {
+        "$value": "{color.green.700}",
+        "$type": "color"
+      },
+      "text-pressed": {
+        "$value": "{color.green.900}",
+        "$type": "color"
+      },
+      "text-selected": {
+        "$value": "{color.green.800}",
+        "$type": "color"
+      }
+    },
+    "selected": {
+      "primary": {
+        "$value": "{color.green.800}",
+        "$type": "color"
+      },
+      "neutral": {
+        "$value": "{color.neutral.700}",
+        "$type": "color"
+      },
+      "surface": {
+        "$value": "{color.neutral.200}",
+        "$type": "color"
+      }
+    },
+    "on-color": {
+      "solid-background": {
+        "$value": "{color.white}",
+        "$type": "color"
+      },
+      "solid-background-hover": {
+        "$value": "#ffffffcc",
+        "$type": "color"
+      },
+      "solid-text": {
+        "$value": "{color.black}",
+        "$type": "color"
+      },
+      "translucent-background": {
+        "$value": "#ffffff33",
+        "$type": "color"
+      },
+      "border": {
+        "$value": "#ffffff66",
+        "$type": "color"
+      },
+      "text": {
+        "$value": "{color.white}",
+        "$type": "color"
+      },
+      "text-hover-transparent": {
+        "$value": "{color.green.400}",
+        "$type": "color"
+      },
+      "disabled-text": {
+        "$value": "#ffffff66",
+        "$type": "color"
+      },
+      "disabled-background": {
+        "$value": "#ffffff33",
+        "$type": "color"
+      }
     }
   },
   "field": {

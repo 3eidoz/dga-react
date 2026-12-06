@@ -4,6 +4,9 @@ import { readFileSync } from "node:fs";
 
 const stories = [
   "components-button--variants",
+  "components-button--new-styles",
+  "components-button--on-color",
+  "components-button--icons-and-sizes",
   "components-textinput--states",
   "components-alert--tones",
   "components-alert--dismiss",

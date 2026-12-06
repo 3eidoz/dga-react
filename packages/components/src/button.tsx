@@ -1,24 +1,59 @@
 "use client";
 
-import { forwardRef, type ButtonHTMLAttributes, type MouseEvent } from "react";
+import { forwardRef, type ButtonHTMLAttributes, type MouseEvent, type ReactNode } from "react";
 import { cx } from "./cx.js";
 
-export type ButtonVariant = "primary" | "neutral" | "secondary-outline" | "subtle" | "danger";
+export type ButtonVariant =
+  "primary" | "neutral" | "secondary-solid" | "secondary-outline" | "subtle" | "transparent" | "danger";
 export type ButtonSize = "lg" | "md" | "sm";
 
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: ButtonVariant;
-  size?: ButtonSize;
-  /** Blocks activation but keeps the button focusable, so keyboard users do not lose their place. */
-  isPending?: boolean;
-  /** Announced to screen readers while pending. Supply it in the page language. */
-  pendingLabel?: string;
-}
+type Content =
+  | {
+      children: ReactNode;
+      /** Decorative icon before the label. Hidden from assistive technology. */
+      startIcon?: ReactNode;
+      /** Decorative icon after the label. Hidden from assistive technology. */
+      endIcon?: ReactNode;
+      icon?: never;
+      label?: never;
+    }
+  | {
+      /** Icon-only button. It needs a text label because an icon alone has no accessible name. */
+      icon: ReactNode;
+      /** Read by screen readers and hidden visually, for example "Close". */
+      label: string;
+      children?: never;
+      startIcon?: never;
+      endIcon?: never;
+    };
+
+export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> &
+  Content & {
+    variant?: ButtonVariant;
+    size?: ButtonSize;
+    /** For dark or brand-coloured backgrounds. Not available for `danger`. */
+    onColor?: boolean;
+    /**
+     * Makes this a toggle button: sets `aria-pressed` and the selected style. Leave it undefined for an
+     * ordinary button.
+     */
+    isSelected?: boolean;
+    /** Blocks activation but keeps the button focusable, so keyboard users do not lose their place. */
+    isPending?: boolean;
+    /** Announced to screen readers while pending. Supply it in the page language. */
+    pendingLabel?: string;
+  };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   {
     variant = "primary",
     size = "lg",
+    onColor = false,
+    isSelected,
+    startIcon,
+    endIcon,
+    icon,
+    label,
     isPending = false,
     pendingLabel,
     type = "button",
@@ -52,12 +87,37 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         className={cx("msh-button", className)}
         data-variant={variant}
         data-size={size}
+        data-on-color={onColor || undefined}
+        data-selected={isSelected || undefined}
+        data-icon-only={icon != null || undefined}
+        aria-pressed={isSelected ?? props["aria-pressed"]}
         data-pending={isPending ? "" : undefined}
         aria-disabled={isBlocked || undefined}
         onClickCapture={handleClickCapture}
       >
         {isPending && <span className="msh-button__spinner" aria-hidden="true" />}
-        {children}
+        {icon != null ? (
+          <>
+            <span className="msh-button__icon" aria-hidden="true">
+              {icon}
+            </span>
+            <span className="msh-visually-hidden">{label}</span>
+          </>
+        ) : (
+          <>
+            {startIcon != null && (
+              <span className="msh-button__icon" aria-hidden="true">
+                {startIcon}
+              </span>
+            )}
+            {children}
+            {endIcon != null && (
+              <span className="msh-button__icon" aria-hidden="true">
+                {endIcon}
+              </span>
+            )}
+          </>
+        )}
       </button>
       {pendingLabel !== undefined && (
         // The live region must exist before its text changes, or it is not announced.
