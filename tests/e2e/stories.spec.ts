@@ -13,6 +13,8 @@ const stories = [
   "components-checkbox--group",
   "components-radio--states",
   "components-dropdowninput--states",
+  "components-breadcrumbs--trails",
+  "components-breadcrumbs--collapsed",
   "components-accordion--sizes",
   "components-accordion--variations",
   "components-card--effects",
@@ -31,7 +33,7 @@ async function open(page: Page, story: string, locale: string) {
   await page.goto(`/iframe.html?id=${story}&viewMode=story&globals=locale:${locale};a11y.manual:!true`);
   await page
     .locator(
-      "#storybook-root :is(.msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion)",
+      "#storybook-root :is(.msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs)",
     )
     .first()
     .waitFor();
@@ -393,4 +395,21 @@ test("accordion opens with the keyboard and the chevron flips", async ({ page })
       roots.map((r) => r.querySelector(".msh-accordion__trigger")!.getBoundingClientRect().height),
     );
   expect(heights).toEqual([40, 48, 56]);
+});
+
+test("breadcrumb separators follow the reading direction and the fold keeps focus", async ({ page }) => {
+  for (const [locale, flipped] of [
+    ["ar-SA", true],
+    ["en", false],
+  ] as const) {
+    await open(page, "components-breadcrumbs--collapsed", locale);
+    const sep = page.locator(".msh-breadcrumbs__separator").first();
+    const transform = await sep.evaluate((el) => getComputedStyle(el).transform);
+    expect(transform === "none" ? false : transform.startsWith("matrix(-1")).toBe(flipped);
+    const more = page.getByRole("button", { name: /.+/ }).filter({ has: page.locator("[aria-hidden]") });
+    await more.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator(".msh-breadcrumbs__more")).toHaveCount(0);
+    await expect(page.locator(".msh-breadcrumbs__item a:focus")).toHaveCount(1);
+  }
 });

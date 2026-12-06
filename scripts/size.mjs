@@ -17,6 +17,8 @@ for (const name of [
   "Accordion",
   "Alert",
   "Card",
+  "BreadcrumbItem",
+  "Breadcrumbs",
   "Button",
   "Checkbox",
   "CheckboxGroup",

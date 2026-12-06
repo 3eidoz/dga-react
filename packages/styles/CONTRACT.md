@@ -130,6 +130,19 @@ heading `.msh-accordion__heading` with a `button.msh-accordion__trigger` (`.msh-
 - each item draws a top border only; there is no hover or pressed style (none in the Figma export)
 - non-React consumers must maintain `aria-expanded`, `aria-controls` and panel visibility themselves
 
+## Breadcrumbs
+
+`nav.msh-breadcrumbs[aria-label]` containing `ol.msh-breadcrumbs__list` and `li.msh-breadcrumbs__item` elements.
+An item holds one of: an `a.msh-link` (neutral, small, standalone), `span.msh-breadcrumbs__current[aria-current="page"]`,
+or `button.msh-breadcrumbs__more` (the fold). Every item except the last ends with
+`span.msh-breadcrumbs__separator[aria-hidden="true"]`.
+
+- the last item is the current page and is not a link
+- the separator is a chevron that is mirrored with `:dir(rtl)`, so the element needs an ancestor with `dir` set
+- the fold button needs its own accessible name (React: `expandLabel`); revealing the trail and moving focus is up to non-React consumers
+- the list wraps onto further lines when it is too wide
+- the compact mobile form (a back link only) is not provided
+
 ## Theming
 
 Override `--msh-*` variables on `:root` for a brand theme. To theme one subtree, override the variables the

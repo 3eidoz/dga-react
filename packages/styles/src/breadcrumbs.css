@@ -1,0 +1,72 @@
+.msh-breadcrumbs {
+  font-family: var(--msh-font-family-sans);
+  font-size: var(--msh-font-size-sm);
+  line-height: var(--msh-font-line-height-sm);
+  text-align: start;
+}
+
+.msh-breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--msh-space-1) 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.msh-breadcrumbs__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--msh-breadcrumbs-gap);
+  padding-inline-end: var(--msh-breadcrumbs-gap);
+  min-inline-size: 0;
+}
+
+.msh-breadcrumbs__current {
+  color: var(--msh-breadcrumbs-current);
+  overflow-wrap: anywhere;
+}
+
+/* A chevron that points to the end of the line: it is mirrored in right-to-left text. */
+.msh-breadcrumbs__separator {
+  flex: none;
+  inline-size: var(--msh-breadcrumbs-separator-size);
+  block-size: var(--msh-breadcrumbs-separator-size);
+  background: var(--msh-breadcrumbs-separator-color);
+  clip-path: polygon(36% 22%, 28% 30%, 48% 50%, 28% 70%, 36% 78%, 64% 50%);
+}
+.msh-breadcrumbs__separator:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+.msh-breadcrumbs__more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: var(--msh-breadcrumbs-target-size);
+  min-block-size: var(--msh-breadcrumbs-target-size);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--msh-radius-sm);
+  background: none;
+  color: var(--msh-link-neutral);
+  font: inherit;
+  cursor: pointer;
+}
+.msh-breadcrumbs__more:hover {
+  color: var(--msh-link-neutral-hover);
+}
+.msh-breadcrumbs__more:focus-visible {
+  outline: var(--msh-border-width-thick) solid var(--msh-semantic-text-default);
+  outline-offset: var(--msh-space-0-5);
+}
+
+@media (forced-colors: active) {
+  .msh-breadcrumbs__separator {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

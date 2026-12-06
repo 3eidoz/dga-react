@@ -26,6 +26,10 @@
       "types": "./dist/alert.d.ts",
       "default": "./dist/alert.js"
     },
+    "./breadcrumbs": {
+      "types": "./dist/breadcrumbs.d.ts",
+      "default": "./dist/breadcrumbs.js"
+    },
     "./accordion": {
       "types": "./dist/accordion.d.ts",
       "default": "./dist/accordion.js"

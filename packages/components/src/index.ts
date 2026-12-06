@@ -19,6 +19,12 @@ export {
   type CardProps,
   type CardTitleProps,
 } from "./card.js";
+export {
+  BreadcrumbItem,
+  Breadcrumbs,
+  type BreadcrumbItemProps,
+  type BreadcrumbsProps,
+} from "./breadcrumbs.js";
 export { Checkbox, CheckboxGroup, type CheckboxGroupProps, type CheckboxProps } from "./checkbox.js";
 export {
   DropdownInput,

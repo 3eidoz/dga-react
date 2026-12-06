@@ -57,6 +57,12 @@ export const content = {
     },
     tagLong: "طلب تجديد تصريح مزاولة النشاط التجاري لدى الجهة المختصة بانتظار استكمال المرفقات",
     tagIconOnly: "مقبول",
+    breadcrumbs: {
+      label: "مسار التصفح",
+      expand: "إظهار المسار كاملًا",
+      trail: ["الرئيسية", "الخدمات", "خدمات الأعمال", "التراخيص", "تصريح مزاولة النشاط", "تجديد التصريح"],
+      long: "طلب تجديد تصريح مزاولة النشاط التجاري لدى الجهة المختصة بانتظار استكمال المرفقات المطلوبة",
+    },
     accordion: {
       items: [
         {
@@ -142,6 +148,12 @@ export const content = {
     tagLong:
       "Commercial activity permit renewal request waiting for the remaining attachments to be uploaded",
     tagIconOnly: "Approved",
+    breadcrumbs: {
+      label: "Breadcrumb",
+      expand: "Show the full path",
+      trail: ["Home", "Services", "Business services", "Licences", "Activity permit", "Renew the permit"],
+      long: "Commercial activity permit renewal request waiting for the remaining required attachments to be uploaded",
+    },
     accordion: {
       items: [
         {

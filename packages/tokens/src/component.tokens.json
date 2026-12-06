@@ -734,5 +734,27 @@
       "$value": "3rem",
       "$type": "dimension"
     }
+  },
+  "breadcrumbs": {
+    "gap": {
+      "$value": "{space.1}",
+      "$type": "dimension"
+    },
+    "separator-size": {
+      "$value": "{space.4}",
+      "$type": "dimension"
+    },
+    "separator-color": {
+      "$value": "{semantic.text.secondary}",
+      "$type": "color"
+    },
+    "current": {
+      "$value": "{semantic.text.secondary}",
+      "$type": "color"
+    },
+    "target-size": {
+      "$value": "1.5rem",
+      "$type": "dimension"
+    }
   }
 }

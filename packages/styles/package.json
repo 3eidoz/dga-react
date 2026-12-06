@@ -22,6 +22,7 @@
     "./tag.css": "./dist/tag.css",
     "./card.css": "./dist/card.css",
     "./accordion.css": "./dist/accordion.css",
+    "./breadcrumbs.css": "./dist/breadcrumbs.css",
     "./textarea.css": "./dist/textarea.css",
     "./checkbox.css": "./dist/checkbox.css",
     "./radio.css": "./dist/radio.css",
