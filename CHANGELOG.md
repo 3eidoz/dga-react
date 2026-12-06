@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Card, CardMedia, CardIcon, CardContent, CardTitle, CardTags, CardActions (default type only).
 - Tag (static, six tones, outline, rounded, three sizes, icon slots).
 - DropdownInput and DropdownItem (single selection).
 - Radio and RadioGroup.

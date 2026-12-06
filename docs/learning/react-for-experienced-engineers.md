@@ -50,6 +50,21 @@ Finding to discuss: Figma's `on-color` tag (white text on a 20% white fill) fail
 
 Exercise 7: build the removable (interactive) tag as a new component. Decide which element it is, what its accessible name is, and what announces the removal. Start from the live region example on the DGA page.
 
+## Milestone: Card
+
+| Concept                            | Where                               | Point                                                                                                                   |
+| ---------------------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Compound components, no context    | `card.tsx`                          | the parts are plain components that share only CSS classes. No provider is needed because nothing shares state          |
+| Required prop instead of a default | `CardTitle` `level`                 | the correct heading level depends on the page outline, which the component cannot know. A default would be a silent bug |
+| Dynamic element type               | `createElement(\`h${level}\`, ...)` | a string tag name is valid for `createElement`; the typed `level` union keeps it to `h2` to `h6`                        |
+| Component factory                  | `part()`                            | five identical wrappers from one function. Set `displayName`, or they appear as "Part" in React DevTools                |
+| Spread order                       | `aria-hidden={...} {...props}`      | props listed before the spread are defaults the caller can override; props after it cannot be overridden                |
+| Scope by type                      | docs and matrix                     | the spec has three card types. Building only the static one and recording the rest is a decision, not an omission       |
+
+Pitfall: a card that is entirely clickable is not one `div` with `onClick`. It needs one real link inside it (stretched with CSS) so keyboard and screen reader users get a link. The contract says so and the component does not offer it.
+
+Exercise 8: implement the selectable card by composing `Card` with the existing `Checkbox`. Decide where the click target is, what the accessible name of the checkbox is, and how the selected state is shown without relying on colour alone.
+
 ## Pitfalls
 
 Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).

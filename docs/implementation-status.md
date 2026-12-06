@@ -4,7 +4,7 @@ Architecture checkpoint passed on 2026-12-03.
 
 ## Done
 
-Tokens, styles with contract, Button, TextInput, Textarea, Checkbox, Radio, DropdownInput, Tag, Link, Alert, bilingual Storybook, unit, SSR and browser tests, Next.js consumer test, initial CI definition (never run on GitHub; no remote exists).
+Tokens, styles with contract, Button, TextInput, Textarea, Checkbox, Radio, DropdownInput, Tag, Card, Link, Alert, bilingual Storybook, unit, SSR and browser tests, Next.js consumer test, initial CI definition (never run on GitHub; no remote exists).
 
 ## Results on the development machine (macOS, Node 22.19)
 
@@ -33,4 +33,4 @@ Send the DGA request; reserve the npm scope and GitHub name; trademark search; m
 
 ## Phase 2
 
-Started 2026-12-03 (owner request). Done: Link with the `safeUrl` sanitiser, Textarea, Checkbox, Radio, Dropdown Input (single selection), Tag (static; removable tags are a separate DGA component, not built). Remaining: Card, Accordion, Breadcrumb, and the missing Button, Input and Alert variants.
+Started 2026-12-03 (owner request). Done: Link with the `safeUrl` sanitiser, Textarea, Checkbox, Radio, Dropdown Input (single selection), Tag (static; removable tags are a separate DGA component, not built). Card (default type only; expandable and selectable are not built). Remaining: Accordion, Breadcrumb, and the missing Button, Input and Alert variants.
