@@ -96,7 +96,10 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-ACT-001 Button: the Figma export is inconsistent about label sizes in a few Selected variants (12/18 on one primary), so the regular scale is used
 - DGA-ACT-001 Button: icon-only buttons are a square the height of the button (40, 32, 24px)
 - DGA-FRM-001 Text Input: resting border neutral-500 instead of neutral-400 for WCAG 1.4.11
-- DGA-FRM-001 Text Input: prefix, suffix and filled styles not implemented
+- DGA-FRM-001 Text Input: filled-darker and filled-lighter map to neutral-100 and neutral-25 (owner decision, unverified against the Figma fills)
+- DGA-FRM-001 Text Input: addon divider and addon background are a community choice, not read from Figma
+- DGA-FRM-001 Text Input: prefix, suffix and icon text is aria-hidden, so it is not announced; the label must carry the unit
+- DGA-FRM-001 Text Input: end icon not built
 - DGA-FDB-001 Inline Alert: placeholder icons, not the DGA icon set
 - DGA-FDB-001 Inline Alert: action row and white background style not implemented
 - DGA-FDB-001 Inline Alert: accent drawn as border

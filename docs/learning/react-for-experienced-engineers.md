@@ -114,6 +114,20 @@ Pitfall: `aria-pressed` and a state that changes the meaning are not the same th
 
 Exercise 11: add the Figma `Destructive` modifier to `secondary-outline`. Decide whether it is a new variant name, a `destructive` prop that combines with `variant`, or a different mechanism, and what each choice does to the type and the CSS.
 
+## Milestone: Text Input variants
+
+| Concept                     | Where                            | Point                                                                                                                                                     |
+| --------------------------- | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Conditional wrapper element | `text-input.tsx` control wrapper | the wrapper renders only when an addon or icon is given, so existing fields keep the same DOM and the same CSS                                            |
+| Decorative content          | `aria-hidden` on addon and icon  | a prefix is not part of the accessible name. If a unit matters to a screen reader user it belongs in the label, which is a content decision               |
+| Moving the box outward      | `.msh-field__control`            | with an addon the border and focus ring move from the input to its container, and `:focus-within` replaces `:focus`                                       |
+| Intrinsic size in flex      | `inline-size: 0` plus `flex: 1`  | an input's default `size` gives it a minimum content width. Firefox and WebKit let that widen the field past a 320px container; Chromium did not          |
+| Contrast and a checker      | disabled addon                   | a dimmed disabled label is exempt from the contrast rule, but only when it is the control's own text. Our decorative span was not, so we left it undimmed |
+
+Pitfall: a test that passes in one engine says little about layout. The 320px reflow failure appeared only in Firefox and WebKit.
+
+Exercise 12: add an `endIcon` to TextInput (for example a clear button). Decide whether it is decorative or interactive, and what that does to `aria-hidden`, focus order and the control's `:focus-within` styling.
+
 ## Pitfalls
 
 A timer after an event is a window in which the page is wrong: `useTabStop` fixed the tab stops in a `setTimeout` after focus, and a fast second Tab ran inside that window (an intermittent Chromium failure, fixed on `fix/radio-tab-stop-flake`). Do the work in the event itself when the state it needs is already settled; defer only when it is not (form reset). A flaky test is usually a real race the test happens to be fast enough to hit, so reproduce it before you retry it. Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).
