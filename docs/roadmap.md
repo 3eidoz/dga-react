@@ -21,5 +21,5 @@ Effort figures are assumptions for one part-time maintainer with AI assistance, 
 
 ## Proposed budgets (from first measurements, gzip)
 
-styles/index.css 3.8 kB now, budget 25 kB at 60 components. Native component import under 1.5 kB. React Aria based component under 20 kB, shared code counted once.
+styles/index.css 3.8 kB now, budget 25 kB at 60 components. Native component import under 1.5 kB. React Aria based component under 20 kB, shared code counted once. DropdownInput measured 61.8 kB with dependencies on 2026-12-03 (listbox, overlay and positioning code), over this budget; owner decision needed on the budget.
 Documentation site Core Web Vitals: LCP under 2.5 s, INP under 200 ms, CLS under 0.1 (no site yet).

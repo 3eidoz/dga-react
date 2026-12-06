@@ -16,7 +16,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-FRM-004 | Radio | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
 | DGA-FRM-005 | Switch | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-006 | Number Input | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-FRM-007 | Dropdown Input | official-component | Not started | P1 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FRM-007 | Dropdown Input | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
 | DGA-FRM-008 | Date Picker | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-009 | File Upload | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-010 | Slider | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
@@ -114,6 +114,10 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-FRM-004 Radio: horizontal arrow key direction follows the React Aria locale, not the DOM dir attribute
 - DGA-FRM-004 Radio: in forced colours an invalid group has no distinct border; the error message is the visible cue
 - DGA-FRM-004 Radio: WebKit: Tab cannot enter a group whose selected option is disabled (native radio behaviour)
+- DGA-FRM-007 Dropdown Input: resting border neutral-500 instead of neutral-400 for WCAG 1.4.11
+- DGA-FRM-007 Dropdown Input: multiple selection, group labels, search, icons, read-only and filled styles not implemented
+- DGA-FRM-007 Dropdown Input: chevron and check mark drawn in CSS
+- DGA-FRM-007 Dropdown Input: option text is a plain string
 - DGA-DSP-008 Digital Stamp: Reserved identity element; no asset may be shipped
 - COM-001 Password Input: No standalone component found in the Figma library; would ship as a labelled community extension
 - COM-002 Combobox: No standalone component found in the Figma library; would ship as a labelled community extension

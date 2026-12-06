@@ -19,6 +19,21 @@ Compared with server templates (Twig): rendering happens repeatedly and can run 
 | No effects in the library                        | whole package                     | derive during render; effects synchronize with outside systems (the Storybook decorator sets `dir` on `<html>`) |
 | Hydration                                        | `ssr.test.tsx`                    | server and client markup must match; avoid `Date.now()`, random ids (use `useId`) and `window` in render        |
 
+## Milestone: Dropdown Input
+
+| Concept                      | Where                        | Point                                                                                                                          |
+| ---------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Compound components          | `dropdown-input.tsx`         | `DropdownInput` owns the trigger, popover and list; the consumer supplies only `DropdownItem` children                         |
+| Narrowing a props type       | `Omit<SelectProps, ...>`     | `selectionMode`, `placeholder`, `className` and `style` are removed so the public API cannot drift from the contract           |
+| Render props                 | `SelectValue` child function | the library passes state (`isPlaceholder`, `selectedText`) into your function, so you pick the markup without owning the state |
+| Required string, not default | `placeholder: string`        | a built-in "Select" would ship untranslated text; making the prop required moves that to the compiler                          |
+| Portals                      | `Popover`                    | the list renders outside the field's DOM subtree, so CSS that targets descendants of `.msh-dropdown` cannot style it           |
+| Text derived from children   | `DropdownItem` `textValue`   | children are typed as `string` so one value serves the closed field, type-ahead and the accessible name                        |
+
+Pitfall specific to this milestone: a native `<select>` is one element with browser behaviour. This one is a button plus a listbox in a popover, so keyboard, focus return and form submission are behaviour you now depend on a library for. The e2e tests check them in three browsers and in both directions.
+
+Exercise 6: add `selectionMode="multiple"`. Decide what the closed field shows with five selections, and what that does to the `children: string` rule above.
+
 ## Pitfalls
 
 Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).
