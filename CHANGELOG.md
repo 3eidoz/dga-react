@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Textarea and DropdownInput: `appearance` (outline, filled-darker, filled-lighter). On filled-darker the placeholder is darker, because the default grey measured 4.34:1.
 - Alert: `appearance="white"` and an `actions` row (stacks full width on narrow screens).
 - TextInput: `appearance` (outline, filled-darker, filled-lighter), `addonStart`, `addonEnd` and `startIcon`.
 - Fixed: a quick second Tab could move to the next radio instead of leaving a radio group with nothing checked, in Chromium. The tab stop is now corrected on focus, not in a timer after it.

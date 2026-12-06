@@ -96,7 +96,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-ACT-001 Button: the Figma export is inconsistent about label sizes in a few Selected variants (12/18 on one primary), so the regular scale is used
 - DGA-ACT-001 Button: icon-only buttons are a square the height of the button (40, 32, 24px)
 - DGA-FRM-001 Text Input: resting border neutral-500 instead of neutral-400 for WCAG 1.4.11
-- DGA-FRM-001 Text Input: filled-darker and filled-lighter map to neutral-100 and neutral-25 (owner decision, unverified against the Figma fills)
+- DGA-FRM-001 Text Input: filled-darker and filled-lighter map to neutral-100 and neutral-25, which match the Figma fills (#f3f4f6, #fcfcfd) read from the Textarea frame
 - DGA-FRM-001 Text Input: addon divider and addon background are a community choice, not read from Figma
 - DGA-FRM-001 Text Input: prefix, suffix and icon text is aria-hidden, so it is not announced; the label must carry the unit
 - DGA-FRM-001 Text Input: end icon not built
@@ -110,7 +110,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-ACT-004 Link: standalone links underline on hover; links are underlined by default
 - DGA-ACT-004 Link: disabled state and icons not implemented
 - DGA-FRM-002 Textarea: resting border neutral-500 instead of neutral-400 for WCAG 1.4.11
-- DGA-FRM-002 Textarea: read-only and filled styles not implemented
+- DGA-FRM-002 Textarea: read-only and character count not implemented
 - DGA-FRM-002 Textarea: custom scrollbar and resize handle replaced by native ones
 - DGA-FRM-003 Checkbox: invalid style is a project decision, not copied from Figma
 - DGA-FRM-003 Checkbox: no distinct read-only style (cursor and hover only)
@@ -124,7 +124,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-FRM-004 Radio: in forced colours an invalid group has no distinct border; the error message is the visible cue
 - DGA-FRM-004 Radio: WebKit: Tab cannot enter a group whose selected option is disabled (native radio behaviour)
 - DGA-FRM-007 Dropdown Input: resting border neutral-500 instead of neutral-400 for WCAG 1.4.11
-- DGA-FRM-007 Dropdown Input: multiple selection, group labels, search, icons, read-only and filled styles not implemented
+- DGA-FRM-007 Dropdown Input: multiple selection, group labels, search, icons and read-only not implemented
 - DGA-FRM-007 Dropdown Input: chevron and check mark drawn in CSS
 - DGA-FRM-007 Dropdown Input: option text is a plain string
 - DGA-FRM-013 Tags: follows the Figma variants (six tones, outline, rounded, three sizes); the website page describes different styles (standard and status types, selected, neutral, inverted, subtle, transparent)

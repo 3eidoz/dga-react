@@ -49,7 +49,7 @@
       "docs": "Storybook",
       "deviations": [
         "resting border neutral-500 instead of neutral-400 for WCAG 1.4.11",
-        "filled-darker and filled-lighter map to neutral-100 and neutral-25 (owner decision, unverified against the Figma fills)",
+        "filled-darker and filled-lighter map to neutral-100 and neutral-25, which match the Figma fills (#f3f4f6, #fcfcfd) read from the Textarea frame",
         "addon divider and addon background are a community choice, not read from Figma",
         "prefix, suffix and icon text is aria-hidden, so it is not announced; the label must carry the unit",
         "end icon not built"
@@ -198,7 +198,7 @@
       "docs": "Storybook",
       "deviations": [
         "resting border neutral-500 instead of neutral-400 for WCAG 1.4.11",
-        "read-only and filled styles not implemented",
+        "read-only and character count not implemented",
         "custom scrollbar and resize handle replaced by native ones"
       ],
       "issues": [],
@@ -325,7 +325,7 @@
       "docs": "Storybook",
       "deviations": [
         "resting border neutral-500 instead of neutral-400 for WCAG 1.4.11",
-        "multiple selection, group labels, search, icons, read-only and filled styles not implemented",
+        "multiple selection, group labels, search, icons and read-only not implemented",
         "chevron and check mark drawn in CSS",
         "option text is a plain string"
       ],

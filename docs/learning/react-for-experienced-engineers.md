@@ -141,6 +141,19 @@ Pitfall: a string with an apostrophe inside a single-quoted literal is a syntax 
 
 Exercise 13: make the actions row accept a primary `Button` and check what happens to Tab order and to the stacked layout under 40rem. Then decide whether the Alert should clamp the number of actions in its type, and what it costs a caller who needs three.
 
+## Milestone: field appearance on Textarea and Dropdown
+
+| Concept                         | Where                                  | Point                                                                                                                                                           |
+| ------------------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Extract on the third use        | `FieldAppearance` in `field-parts.tsx` | one copy of a union is a detail, two is a coincidence, three is a type that belongs in one place. The type and the attribute mapping now live next to the label |
+| A feature that costs no CSS     | `.msh-field[data-appearance]`          | Textarea and the Dropdown trigger already share `.msh-field__input`, so one data attribute was the whole styling change                                         |
+| A test finds what a story hides | placeholder on `filled-darker`         | the Text Input stories had no placeholder, so its 4.34:1 contrast passed unseen. The new Dropdown story showed one and axe failed it                            |
+| Verify before you assume        | matrix note on the fill colours        | last milestone the two fills were an unverified owner choice. Reading the Textarea frame confirmed #f3f4f6 and #fcfcfd, so the note changed                     |
+
+Pitfall: a colour pair that passes on one background can fail on another. Check every state a token lands on, not just the one you designed it for.
+
+Exercise 14: write a Text Input story that shows a placeholder on each appearance and confirm axe passes. Then add a unit test that fails if someone removes the `--_placeholder` override.
+
 ## Pitfalls
 
 A timer after an event is a window in which the page is wrong: `useTabStop` fixed the tab stops in a `setTimeout` after focus, and a fast second Tab ran inside that window (an intermittent Chromium failure, fixed on `fix/radio-tab-stop-flake`). Do the work in the event itself when the state it needs is already settled; defer only when it is not (form reset). A flaky test is usually a real race the test happens to be fast enough to hit, so reproduce it before you retry it. Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).
