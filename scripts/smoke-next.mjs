@@ -43,9 +43,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 // A Server Component importing both a server-safe and two client components.
 writeFileSync(
   join(app, "app/page.tsx"),
-  `import { Alert, Button, Checkbox, CheckboxGroup, DropdownInput, DropdownItem, Link, Radio, RadioGroup, Tag, Textarea, TextInput } from "@mashrabiya-ui/components";
+  `import { Alert, Button, Card, CardContent, CardTitle, Checkbox, CheckboxGroup, DropdownInput, DropdownItem, Link, Radio, RadioGroup, Tag, Textarea, TextInput } from "@mashrabiya-ui/components";
 export default function Page() {
-  return <main><Alert title="تنبيه من الخادم">محتوى</Alert><TextInput label="الاسم" /><Textarea label="الوصف" /><DropdownInput label="المدينة" placeholder="اختر"><DropdownItem id="a">الرياض</DropdownItem></DropdownInput><RadioGroup label="الاستلام"><Radio value="sms">رسالة</Radio></RadioGroup><CheckboxGroup label="القنوات"><Checkbox value="sms">رسالة</Checkbox></CheckboxGroup><Tag tone="success">مقبول</Tag><Link href="/terms">الشروط</Link><Button type="submit">إرسال</Button></main>;
+  return <main><Alert title="تنبيه من الخادم">محتوى</Alert><TextInput label="الاسم" /><Textarea label="الوصف" /><DropdownInput label="المدينة" placeholder="اختر"><DropdownItem id="a">الرياض</DropdownItem></DropdownInput><RadioGroup label="الاستلام"><Radio value="sms">رسالة</Radio></RadioGroup><CheckboxGroup label="القنوات"><Checkbox value="sms">رسالة</Checkbox></CheckboxGroup><Card><CardContent><CardTitle level={2}>خدمة</CardTitle></CardContent></Card><Tag tone="success">مقبول</Tag><Link href="/terms">الشروط</Link><Button type="submit">إرسال</Button></main>;
 }
 `,
 );
@@ -60,6 +60,7 @@ for (const expected of [
   "msh-field__textarea",
   "msh-link",
   "msh-tag",
+  "msh-card",
   "msh-checkbox__control",
   "msh-checkbox-group",
   "msh-radio-group",

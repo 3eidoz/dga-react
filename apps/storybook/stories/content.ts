@@ -57,6 +57,14 @@ export const content = {
     },
     tagLong: "طلب تجديد تصريح مزاولة النشاط التجاري لدى الجهة المختصة بانتظار استكمال المرفقات",
     tagIconOnly: "مقبول",
+    card: {
+      title: "تجديد تصريح مزاولة النشاط",
+      body: "قدّم طلب التجديد إلكترونيًا وتابع حالته دون زيارة الفرع. مدة المعالجة المتوقعة ثلاثة أيام عمل.",
+      long: "طلب تجديد تصريح مزاولة النشاط التجاري لدى الجهة المختصة بانتظار استكمال المرفقات المطلوبة",
+      imageAlt: "واجهة مبنى حكومي",
+      start: "ابدأ الطلب",
+      effects: { shadow: "ظل", stroke: "إطار", none: "بلا ظل" },
+    },
   },
   en: {
     send: "Submit request",
@@ -116,6 +124,14 @@ export const content = {
     tagLong:
       "Commercial activity permit renewal request waiting for the remaining attachments to be uploaded",
     tagIconOnly: "Approved",
+    card: {
+      title: "Renew a business activity permit",
+      body: "Submit the renewal online and follow its status without visiting a branch. Expected processing time is three working days.",
+      long: "Commercial activity permit renewal request waiting for the remaining required attachments to be uploaded",
+      imageAlt: "A government building front",
+      start: "Start the request",
+      effects: { shadow: "Shadow", stroke: "Stroke", none: "No shadow" },
+    },
   },
 };
 export const t = (locale: unknown) => (locale === "en" ? content.en : content["ar-SA"]);

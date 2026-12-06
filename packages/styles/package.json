@@ -20,6 +20,7 @@
     "./alert.css": "./dist/alert.css",
     "./link.css": "./dist/link.css",
     "./tag.css": "./dist/tag.css",
+    "./card.css": "./dist/card.css",
     "./textarea.css": "./dist/textarea.css",
     "./checkbox.css": "./dist/checkbox.css",
     "./radio.css": "./dist/radio.css",

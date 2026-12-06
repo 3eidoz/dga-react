@@ -104,6 +104,19 @@ document.
 - icons are supplied by the consumer and sized by the contract; they should be `aria-hidden`
 - text is 12px at `md` and `sm`, 10px at `xs` (owner decision: the Figma export does not resolve it per variant)
 
+## Card
+
+`.msh-card[data-effect]` containing, in any order, `.msh-card__media`, `.msh-card__icon`, `.msh-card__content`
+(`.msh-card__title`, then `p` elements), `.msh-card__tags` and `.msh-card__actions`. Children of the card are
+stacked with the card gap, so any other element can be a child too.
+
+- `data-effect`: `shadow` (default), `stroke`, `none`
+- `.msh-card__title` is a heading element chosen by the page (`h2` to `h6`); the class sets the look only
+- `.msh-card__media` styles a direct `img`, `picture` or `svg` child (full width, 8px radius); the image needs its own `alt`
+- `.msh-card__icon` is a 48px circle and is decorative: set `aria-hidden="true"` yourself outside React
+- not interactive: no role, hover, focus or disabled styling. DGA's expandable and selectable cards are not implemented
+- a whole-card link needs its own pattern (one real link inside, stretched with CSS) and is not provided
+
 ## Theming
 
 Override `--msh-*` variables on `:root` for a brand theme. To theme one subtree, override the variables the

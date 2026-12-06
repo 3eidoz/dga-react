@@ -2,6 +2,9 @@
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import {
+  Card,
+  CardContent,
+  CardTitle,
   Alert,
   Button,
   Checkbox,
@@ -35,6 +38,11 @@ describe("server rendering", () => {
         </CheckboxGroup>
         <Link href="/terms">الشروط</Link>
         <Tag tone="success">مقبول</Tag>
+        <Card effect="stroke">
+          <CardContent>
+            <CardTitle level={3}>تجديد التصريح</CardTitle>
+          </CardContent>
+        </Card>
       </div>
     );
     expect(typeof window).toBe("undefined");
@@ -44,6 +52,8 @@ describe("server rendering", () => {
     expect(html).toContain("msh-dropdown__trigger");
     expect(html).toContain("msh-radio__control");
     expect(html).toContain('data-tone="success"');
+    expect(html).toContain("<h3");
+    expect(html).toContain('data-effect="stroke"');
     expect(html).toContain("msh-checkbox__control");
     expect(html).toContain('href="/terms"');
     expect(renderToString(page())).toBe(html);

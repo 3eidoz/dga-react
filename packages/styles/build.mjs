@@ -16,7 +16,7 @@ await writeFile(at("./dist/base.css"), base);
 
 let all = base;
 const source = (name) => readFile(at(`./src/${name}.css`), "utf8");
-for (const name of ["button", "text-input", "alert", "link", "tag"]) {
+for (const name of ["button", "text-input", "alert", "link", "tag", "card"]) {
   const css = wrap("msh.components", await source(name));
   // Per-component files require base.css to be loaded first.
   await writeFile(at(`./dist/${name}.css`), layers + css);

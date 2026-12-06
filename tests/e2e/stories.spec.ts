@@ -13,6 +13,8 @@ const stories = [
   "components-checkbox--group",
   "components-radio--states",
   "components-dropdowninput--states",
+  "components-card--effects",
+  "components-card--composition",
   "components-tag--tones",
   "components-tag--sizes-and-shapes",
   "components-radio--unmatched-values",
@@ -27,7 +29,7 @@ async function open(page: Page, story: string, locale: string) {
   await page.goto(`/iframe.html?id=${story}&viewMode=story&globals=locale:${locale};a11y.manual:!true`);
   await page
     .locator(
-      "#storybook-root :is(.msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag)",
+      "#storybook-root :is(.msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card)",
     )
     .first()
     .waitFor();
@@ -348,4 +350,26 @@ test("dropdown.css works with base.css alone, in either load order with the fiel
     await expect(page.locator("button")).toHaveCSS("display", "flex");
     await expect(page.locator("button")).toHaveCSS("min-height", "40px");
   }
+});
+
+test("card layout matches the Figma values and the stroke effect draws a border", async ({ page }) => {
+  await open(page, "components-card--effects", "en");
+  const read = (effect: string) =>
+    page.locator(`.msh-card[data-effect="${effect}"]`).evaluate((el) => {
+      const s = getComputedStyle(el);
+      return {
+        radius: s.borderTopLeftRadius,
+        padding: s.paddingTop,
+        gap: s.rowGap,
+        shadow: s.boxShadow,
+        border: s.borderTopWidth + " " + s.borderTopColor,
+      };
+    });
+  const shadow = await read("shadow");
+  expect(shadow).toMatchObject({ radius: "16px", padding: "16px", gap: "24px" });
+  expect(shadow.shadow).not.toBe("none");
+  const stroke = await read("stroke");
+  expect(stroke.shadow).toBe("none");
+  expect(stroke.border).toBe("1px rgb(210, 214, 219)");
+  expect((await read("none")).shadow).toBe("none");
 });

@@ -15,6 +15,7 @@ for (const name of readdirSync("packages/components/dist").filter((f) => f.endsW
 const dir = mkdtempSync(join(tmpdir(), "msh-size-"));
 for (const name of [
   "Alert",
+  "Card",
   "Button",
   "Checkbox",
   "CheckboxGroup",

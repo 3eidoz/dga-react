@@ -574,5 +574,67 @@
         "$type": "color"
       }
     }
+  },
+  "card": {
+    "radius": {
+      "$value": "{radius.lg}",
+      "$type": "dimension"
+    },
+    "padding": {
+      "$value": "{space.4}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.6}",
+      "$type": "dimension"
+    },
+    "content-gap": {
+      "$value": "{space.2}",
+      "$type": "dimension"
+    },
+    "tags-gap": {
+      "$value": "{space.2}",
+      "$type": "dimension"
+    },
+    "actions-gap": {
+      "$value": "{space.4}",
+      "$type": "dimension"
+    },
+    "media-radius": {
+      "$value": "{radius.md}",
+      "$type": "dimension"
+    },
+    "icon-size": {
+      "$value": "3rem",
+      "$type": "dimension"
+    },
+    "icon-background": {
+      "$value": "{color.green.50}",
+      "$type": "color"
+    },
+    "icon-color": {
+      "$value": "{color.green.600}",
+      "$type": "color"
+    },
+    "background": {
+      "$value": "{semantic.surface.default}",
+      "$type": "color"
+    },
+    "border": {
+      "$value": "{semantic.border.default}",
+      "$type": "color"
+    },
+    "title": {
+      "$value": "{color.neutral.800}",
+      "$type": "color"
+    },
+    "text": {
+      "$value": "{color.neutral.800}",
+      "$type": "color"
+    },
+    "shadow": {
+      "$value": "{shadow.md}",
+      "$type": "other"
+    }
   }
 }

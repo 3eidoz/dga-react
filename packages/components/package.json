@@ -26,6 +26,10 @@
       "types": "./dist/alert.d.ts",
       "default": "./dist/alert.js"
     },
+    "./card": {
+      "types": "./dist/card.d.ts",
+      "default": "./dist/card.js"
+    },
     "./tag": {
       "types": "./dist/tag.d.ts",
       "default": "./dist/tag.js"

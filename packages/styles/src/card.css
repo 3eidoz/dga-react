@@ -1,0 +1,89 @@
+.msh-card {
+  --_shadow: var(--msh-card-shadow);
+  --_border: transparent;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--msh-card-gap);
+  box-sizing: border-box;
+  padding: var(--msh-card-padding);
+  border: var(--msh-border-width-thin) solid var(--_border);
+  border-radius: var(--msh-card-radius);
+  background: var(--msh-card-background);
+  box-shadow: var(--_shadow);
+  color: var(--msh-card-text);
+  font-family: var(--msh-font-family-sans);
+  text-align: start;
+}
+
+.msh-card[data-effect="stroke"] {
+  --_shadow: none;
+  --_border: var(--msh-card-border);
+}
+.msh-card[data-effect="none"] {
+  --_shadow: none;
+}
+
+.msh-card__media > img,
+.msh-card__media > picture,
+.msh-card__media > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--msh-card-media-radius);
+}
+
+.msh-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: var(--msh-card-icon-size);
+  block-size: var(--msh-card-icon-size);
+  border-radius: var(--msh-radius-full);
+  background: var(--msh-card-icon-background);
+  color: var(--msh-card-icon-color);
+}
+
+.msh-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--msh-card-content-gap);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--msh-font-size-md);
+  line-height: var(--msh-font-line-height-md);
+}
+
+.msh-card__title {
+  margin: 0;
+  color: var(--msh-card-title);
+  font-size: var(--msh-font-size-lg);
+  font-weight: var(--msh-font-weight-bold);
+  line-height: var(--msh-font-line-height-lg);
+}
+
+.msh-card__content > p {
+  margin: 0;
+}
+
+.msh-card__tags,
+.msh-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.msh-card__tags {
+  gap: var(--msh-card-tags-gap);
+}
+.msh-card__actions {
+  gap: var(--msh-card-actions-gap);
+}
+
+@media (forced-colors: active) {
+  /* Shadows and fills are removed, so keep the card's edge visible. */
+  .msh-card {
+    border-color: CanvasText;
+  }
+}
