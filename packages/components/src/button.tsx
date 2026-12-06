@@ -5,6 +5,8 @@ import { cx } from "./cx.js";
 
 export type ButtonVariant =
   "primary" | "neutral" | "secondary-solid" | "secondary-outline" | "subtle" | "transparent" | "danger";
+/** The styles that accept `destructive`. Figma has no destructive neutral, and `danger` already is one. */
+export type DestructiveCapableVariant = Exclude<ButtonVariant, "neutral" | "danger">;
 export type ButtonSize = "lg" | "md" | "sm";
 
 type Content =
@@ -27,9 +29,20 @@ type Content =
       endIcon?: never;
     };
 
+type Tone =
+  | {
+      variant?: DestructiveCapableVariant;
+      /**
+       * Red version of the style, for actions that delete or cannot be undone. `variant="primary"` with
+       * `destructive` looks the same as `variant="danger"`, which is kept for existing code.
+       */
+      destructive?: boolean;
+    }
+  | { variant: "neutral" | "danger"; destructive?: never };
+
 export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> &
-  Content & {
-    variant?: ButtonVariant;
+  Content &
+  Tone & {
     size?: ButtonSize;
     /** For dark or brand-coloured backgrounds. Not available for `danger`. */
     onColor?: boolean;
@@ -47,6 +60,7 @@ export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "childre
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   {
     variant = "primary",
+    destructive = false,
     size = "lg",
     onColor = false,
     isSelected,
@@ -86,6 +100,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         type={type}
         className={cx("msh-button", className)}
         data-variant={variant}
+        data-destructive={destructive || undefined}
         data-size={size}
         data-on-color={onColor || undefined}
         data-selected={isSelected || undefined}

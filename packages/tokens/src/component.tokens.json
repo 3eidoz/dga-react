@@ -92,6 +92,19 @@
         "$type": "color"
       }
     },
+    "destructive": {
+      "soft-background": { "$value": "{color.red.50}", "$type": "color" },
+      "soft-background-hover": { "$value": "{color.red.100}", "$type": "color" },
+      "soft-background-pressed": { "$value": "{color.red.200}", "$type": "color" },
+      "border": { "$value": "{color.red.200}", "$type": "color" },
+      "text": { "$value": "{color.red.700}", "$type": "color" },
+      "text-transparent": { "$value": "{color.red.600}", "$type": "color" },
+      "text-transparent-hover": { "$value": "{color.red.700}", "$type": "color" },
+      "text-transparent-pressed": { "$value": "{color.red.900}", "$type": "color" },
+      "on-color-text": { "$value": "{color.red.200}", "$type": "color" },
+      "on-color-text-hover-transparent": { "$value": "{color.red.300}", "$type": "color" },
+      "on-color-text-pressed-transparent": { "$value": "{color.red.400}", "$type": "color" }
+    },
     "on-color": {
       "solid-background": {
         "$value": "{color.white}",

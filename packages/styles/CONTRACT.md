@@ -7,10 +7,11 @@ Load `index.css`, or `base.css` followed by per-component files.
 
 ## Button
 
-`button.msh-button[data-variant][data-size][data-on-color?][data-selected?][data-icon-only?][data-pending?]`
+`button.msh-button[data-variant][data-size][data-destructive?][data-on-color?][data-selected?][data-icon-only?][data-pending?]`
 
 - `data-variant`: `primary` (default), `neutral`, `secondary-solid`, `secondary-outline`, `subtle`, `transparent`, `danger`
 - `data-size`: `lg` (default), `md`, `sm`
+- `data-destructive`: the red version of `primary`, `secondary-solid`, `secondary-outline`, `subtle` or `transparent`. Not defined for `neutral`; `danger` is the same look as `primary` with it
 - `data-on-color`: for dark or brand backgrounds; not defined for `danger`
 - `data-selected`: the selected look. Pair it with `aria-pressed="true"` on the button; non-React consumers must set both
 - `data-icon-only`: a square button (40, 32 or 24px) holding one `.msh-button__icon` and a `.msh-visually-hidden` label

@@ -24,7 +24,7 @@ const meta: Meta<typeof Button> = {
     docs: {
       description: {
         component:
-          "Aligned with the Figma Components Library (export of 2026-11-08). Keyboard: Tab to focus, Enter or Space to activate. Do use one primary button per view. Do not use `danger` without a confirmation step. `onColor` is for dark backgrounds. `isSelected` makes a toggle button (`aria-pressed`). Icons are consumer supplied and hidden from assistive technology; an icon-only button needs `label`. Known deviations: the Figma `Destructive` modifier exists on every style but only the primary one is built (`danger`); on-color hover and pressed share one value because the export gives only the hover state; on-color outline, subtle and transparent disabled show no fill. Not yet implemented: the `Destructive` modifier on other styles.",
+          "Aligned with the Figma Components Library (export of 2026-11-08). Keyboard: Tab to focus, Enter or Space to activate. Do use one primary button per view. Do not use `danger` without a confirmation step. `onColor` is for dark backgrounds. `isSelected` makes a toggle button (`aria-pressed`). Icons are consumer supplied and hidden from assistive technology; an icon-only button needs `label`. `destructive` is the Figma Destructive modifier: it works on primary, secondary-solid, secondary-outline, subtle and transparent (Figma has no destructive neutral, so the type refuses it); `variant='danger'` stays and equals primary with `destructive`. Known deviations: the export has no Selected or Disabled rows for destructive buttons, so those reuse the existing rules; on-color hover and pressed share one value because the export gives only the hover state; on-color outline, subtle and transparent disabled show no fill.",
       },
     },
   },
@@ -164,6 +164,47 @@ export const IconsAndSizes: Story = {
             <Button size={size} variant="transparent" icon={<Plus />} label={c.more} isSelected />
           </div>
         ))}
+      </>
+    );
+  },
+};
+
+const destructiveStyles = [
+  "primary",
+  "secondary-solid",
+  "secondary-outline",
+  "subtle",
+  "transparent",
+] as const;
+
+export const Destructive: Story = {
+  render: (_, { globals }) => {
+    const c = t(globals.locale);
+    return (
+      <>
+        <div style={row}>
+          {destructiveStyles.map((variant) => (
+            <Button key={variant} variant={variant} destructive>
+              {c.remove}
+            </Button>
+          ))}
+        </div>
+        <div style={row}>
+          {destructiveStyles.map((variant) => (
+            <Button key={variant} variant={variant} destructive disabled>
+              {c.remove}
+            </Button>
+          ))}
+        </div>
+        <div style={{ background: "var(--msh-color-green-900)", padding: "1rem" }}>
+          <div style={row}>
+            {destructiveStyles.map((variant) => (
+              <Button key={variant} variant={variant} destructive onColor>
+                {c.remove}
+              </Button>
+            ))}
+          </div>
+        </div>
       </>
     );
   },

@@ -97,3 +97,52 @@ describe("Button variants, icons and selection", () => {
     expect(await violations(container)).toEqual([]);
   });
 });
+
+describe("Button destructive modifier", () => {
+  it("marks every style that supports it and renders nothing by default", () => {
+    render(
+      <>
+        <Button>عادي</Button>
+        <Button variant="transparent" destructive>
+          حذف
+        </Button>
+        <Button variant="secondary-outline" destructive onColor>
+          حذف
+        </Button>
+      </>,
+    );
+    expect(screen.getByRole("button", { name: "عادي" }).hasAttribute("data-destructive")).toBe(false);
+    const marked = screen.getAllByRole("button", { name: "حذف" });
+    expect(marked).toHaveLength(2);
+    for (const button of marked) expect(button.hasAttribute("data-destructive")).toBe(true);
+  });
+
+  it("is refused by the type on neutral and danger, and the existing danger variant is unchanged", () => {
+    render(
+      <>
+        {/* @ts-expect-error neutral has no destructive form in Figma */}
+        <Button variant="neutral" destructive>
+          أ
+        </Button>
+        {/* @ts-expect-error danger already is the destructive primary */}
+        <Button variant="danger" destructive>
+          ب
+        </Button>
+        <Button variant="danger">ج</Button>
+      </>,
+    );
+    expect(screen.getByRole("button", { name: "ج" }).getAttribute("data-variant")).toBe("danger");
+    expect(screen.getByRole("button", { name: "ج" }).hasAttribute("data-destructive")).toBe(false);
+  });
+
+  it("has no axe violations in Arabic", async () => {
+    document.documentElement.lang = "ar-SA";
+    document.documentElement.dir = "rtl";
+    const { container } = render(
+      <Button variant="secondary-solid" destructive>
+        حذف الطلب
+      </Button>,
+    );
+    expect(await violations(container)).toEqual([]);
+  });
+});

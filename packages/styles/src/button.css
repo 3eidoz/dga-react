@@ -126,6 +126,61 @@
   --_fg-selected: var(--msh-button-on-color-text-hover-transparent);
 }
 
+/* Destructive modifier (Figma "Destructive: yes"). Primary matches the `danger` variant. */
+.msh-button[data-destructive][data-variant="primary"] {
+  --_bg: var(--msh-semantic-action-danger);
+  --_bg-hover: var(--msh-semantic-action-danger-hover);
+  --_bg-pressed: var(--msh-semantic-action-danger-pressed);
+  --_bg-selected: var(--msh-semantic-action-danger-pressed);
+  --_fg: var(--msh-semantic-text-on-color);
+}
+.msh-button[data-destructive][data-variant="secondary-solid"],
+.msh-button[data-destructive][data-variant="secondary-outline"],
+.msh-button[data-destructive][data-variant="subtle"] {
+  --_bg: var(--msh-button-destructive-soft-background);
+  --_bg-hover: var(--msh-button-destructive-soft-background-hover);
+  --_bg-pressed: var(--msh-button-destructive-soft-background-pressed);
+  --_bg-selected: var(--msh-button-destructive-soft-background-pressed);
+  --_fg: var(--msh-button-destructive-text);
+}
+.msh-button[data-destructive][data-variant="secondary-outline"],
+.msh-button[data-destructive][data-variant="subtle"] {
+  --_bg: transparent;
+}
+.msh-button[data-destructive][data-variant="secondary-outline"] {
+  --_border: var(--msh-button-destructive-border);
+}
+.msh-button[data-destructive][data-variant="transparent"] {
+  --_fg: var(--msh-button-destructive-text-transparent);
+  --_fg-hover: var(--msh-button-destructive-text-transparent-hover);
+  --_fg-pressed: var(--msh-button-destructive-text-transparent-pressed);
+  --_fg-selected: var(--msh-button-destructive-text-transparent-pressed);
+}
+/* On a dark background the red solid and soft fills stay as they are; only the three light styles change. */
+.msh-button[data-destructive][data-on-color][data-variant="secondary-outline"],
+.msh-button[data-destructive][data-on-color][data-variant="subtle"] {
+  --_fg: var(--msh-button-destructive-on-color-text);
+}
+.msh-button[data-destructive][data-on-color][data-variant="secondary-outline"] {
+  --_border: var(--msh-button-destructive-border);
+}
+.msh-button[data-destructive][data-on-color][data-variant="secondary-outline"],
+.msh-button[data-destructive][data-on-color][data-variant="subtle"] {
+  --_bg: transparent;
+  --_bg-hover: var(--msh-button-destructive-soft-background-hover);
+  --_bg-pressed: var(--msh-button-destructive-soft-background-pressed);
+  --_bg-selected: var(--msh-button-destructive-soft-background-pressed);
+  --_fg-hover: var(--msh-button-destructive-text);
+  --_fg-pressed: var(--msh-button-destructive-text);
+  --_fg-selected: var(--msh-button-destructive-text);
+}
+.msh-button[data-destructive][data-on-color][data-variant="transparent"] {
+  --_fg: var(--msh-button-destructive-on-color-text);
+  --_fg-hover: var(--msh-button-destructive-on-color-text-hover-transparent);
+  --_fg-pressed: var(--msh-button-destructive-on-color-text-pressed-transparent);
+  --_fg-selected: var(--msh-button-destructive-on-color-text-pressed-transparent);
+}
+
 .msh-button:where(:not([aria-disabled="true"])):hover {
   background: var(--_bg-hover);
   color: var(--_fg-hover, var(--_fg));
@@ -148,6 +203,11 @@
 .msh-button[data-selected][data-on-color][data-variant="primary"]:not(:disabled),
 .msh-button[data-selected][data-on-color][data-variant="neutral"]:not(:disabled) {
   color: var(--msh-button-on-color-solid-text);
+}
+
+/* A destructive primary keeps its red fill on dark backgrounds, so its selected text stays light. */
+.msh-button[data-selected][data-destructive][data-on-color][data-variant="primary"]:not(:disabled) {
+  color: var(--msh-semantic-text-on-color);
 }
 
 .msh-button:focus-visible {

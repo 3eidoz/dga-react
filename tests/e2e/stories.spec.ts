@@ -6,6 +6,7 @@ const stories = [
   "components-button--variants",
   "components-button--new-styles",
   "components-button--on-color",
+  "components-button--destructive",
   "components-button--icons-and-sizes",
   "components-textinput--states",
   "components-textinput--appearances",

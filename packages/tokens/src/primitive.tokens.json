@@ -121,6 +121,8 @@
         "$value": "#fecdca",
         "$type": "color"
       },
+      "300": { "$value": "#fda29b", "$type": "color" },
+      "400": { "$value": "#f97066", "$type": "color" },
       "600": {
         "$value": "#d92d20",
         "$type": "color"
