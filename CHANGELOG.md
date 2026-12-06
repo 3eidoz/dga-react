@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- ExpandableCard and SelectableCard (the other two Figma Card types), with hover, focus and disabled states.
 - Textarea and DropdownInput: `appearance` (outline, filled-darker, filled-lighter). On filled-darker the placeholder is darker, because the default grey measured 4.34:1.
 - Alert: `appearance="white"` and an `actions` row (stacks full width on narrow screens).
 - TextInput: `appearance` (outline, filled-darker, filled-lighter), `addonStart`, `addonEnd` and `startIcon`.

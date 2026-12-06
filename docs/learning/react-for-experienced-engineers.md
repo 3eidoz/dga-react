@@ -154,6 +154,21 @@ Pitfall: a colour pair that passes on one background can fail on another. Check 
 
 Exercise 14: write a Text Input story that shows a placeholder on each appearance and confirm axe passes. Then add a unit test that fails if someone removes the `--_placeholder` override.
 
+## Milestone: expandable and selectable Card
+
+| Concept                           | Where                                    | Point                                                                                                                                                             |
+| --------------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Splitting by rendering mode       | `card-interactive.tsx` beside `card.tsx` | `Card` has no `"use client"` and stays a server component. Anything with state goes in a separate file, so the cheap component does not pay for the expensive one |
+| Reuse by composition              | `SelectableCard` wraps `Checkbox`        | the card is one checkbox: name, description, validation and keyboard come from the component that already has them                                                |
+| CSS reads state it cannot be told | `:has(input:checked)`                    | an uncontrolled checkbox keeps its state in the DOM, so a prop on the wrapper would go stale. The stylesheet asks the input instead                               |
+| Stretched hit area                | `::after { inset: 0 }` on the label      | one real control and a pseudo-element covering the card, the standard whole-card pattern. The cost: interactive content inside the card sits under it             |
+| Order is behaviour                | toggle row before the panel              | Tab and reading order come from the DOM, so the panel follows the button that controls it, even where the design draws it above                                   |
+| Tests that match the design       | `card.click({ position })`               | Playwright refuses to click an element something else covers. The stretched label covers the description on purpose, so the test clicks the card itself           |
+
+Pitfall: a heading cannot sit inside a `label`. A selectable card's title is label text, so it is not in the heading outline. If the page needs the heading, use an expandable card or a whole-card link instead.
+
+Exercise 15: add `onChange` handling to a grid of `SelectableCard`s that keeps the selected ids in one state array. Decide between a `CheckboxGroup` around the cards and per-card state, and say what each does to the accessible group name.
+
 ## Pitfalls
 
 A timer after an event is a window in which the page is wrong: `useTabStop` fixed the tab stops in a `setTimeout` after focus, and a fast second Tab ran inside that window (an intermittent Chromium failure, fixed on `fix/radio-tab-stop-flake`). Do the work in the event itself when the state it needs is already settled; defer only when it is not (form reset). A flaky test is usually a real race the test happens to be fast enough to hit, so reproduce it before you retry it. Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).
