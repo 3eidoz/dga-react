@@ -22,7 +22,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-FRM-010 | Slider | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-011 | Progress Indicator (Steps) | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-012 | Search Box | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-FRM-013 | Tags | official-component | Not started | P1 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FRM-013 | Tags | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-06 |
 | DGA-FRM-014 | Filtration | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-DSP-001 | Accordion | official-component | Not started | P1 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-DSP-002 | Card | official-component | Not started | P1 | not assessed | no | not assessed | none | 2026-12-03 |
@@ -118,6 +118,12 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-FRM-007 Dropdown Input: multiple selection, group labels, search, icons, read-only and filled styles not implemented
 - DGA-FRM-007 Dropdown Input: chevron and check mark drawn in CSS
 - DGA-FRM-007 Dropdown Input: option text is a plain string
+- DGA-FRM-013 Tags: follows the Figma variants (six tones, outline, rounded, three sizes); the website page describes different styles (standard and status types, selected, neutral, inverted, subtle, transparent)
+- DGA-FRM-013 Tags: font sizes set by the owner (12px md and sm, 10px xs) because the Figma export does not resolve them per variant; xs is semibold, md and sm medium
+- DGA-FRM-013 Tags: pill shape uses the full radius token, Figma export shows the same 6px radius for Rounded
+- DGA-FRM-013 Tags: icons are supplied by the consumer, no DGA icon set
+- DGA-FRM-013 Tags: interactive (removable) tags are a separate DGA component and are not implemented
+- DGA-FRM-013 Tags: on-color style measures below 4.5:1 on brand green 600; usable only on darker backgrounds
 - DGA-DSP-008 Digital Stamp: Reserved identity element; no asset may be shipped
 - COM-001 Password Input: No standalone component found in the Figma library; would ship as a labelled community extension
 - COM-002 Combobox: No standalone component found in the Figma library; would ship as a labelled community extension

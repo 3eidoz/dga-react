@@ -34,6 +34,22 @@ Pitfall specific to this milestone: a native `<select>` is one element with brow
 
 Exercise 6: add `selectionMode="multiple"`. Decide what the closed field shows with five selections, and what that does to the `children: string` rule above.
 
+## Milestone: Tag
+
+| Concept                       | Where                                   | Point                                                                                                                             |
+| ----------------------------- | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Server component by omission  | `tag.tsx` (no `"use client"`)           | no state, no handlers, no hooks: the file runs only on the server and ships no JavaScript for the component itself                |
+| Union with `never` fields     | `Content` type                          | `icon` requires `label`, and `children` cannot be combined with `icon`. The compiler rejects an unnamed icon-only tag             |
+| Optional boolean to data attr | `data-outline={outline \|\| undefined}` | React renders `false` as `data-outline="false"`; `undefined` removes the attribute, so CSS can test presence                      |
+| Slots as plain props          | `startIcon`, `endIcon`                  | the library does not bundle an icon set (licensing), so the consumer passes any element and the component only sizes and hides it |
+| Native element first          | `span`, no role                         | a status label is not a control. Adding `role` or `tabindex` would create a tab stop that does nothing                            |
+
+Pitfall: colour alone must not carry the status. Every tone here has a text label, and the icon-only form requires a hidden text label for the same reason.
+
+Finding to discuss: Figma's `on-color` tag (white text on a 20% white fill) fails 4.5:1 on the brand green. Following a design faithfully and meeting WCAG can conflict, so the matrix records the deviation instead of silently changing the colour.
+
+Exercise 7: build the removable (interactive) tag as a new component. Decide which element it is, what its accessible name is, and what announces the removal. Start from the live region example on the DGA page.
+
 ## Pitfalls
 
 Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).

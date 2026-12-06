@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Tag (static, six tones, outline, rounded, three sizes, icon slots).
 - DropdownInput and DropdownItem (single selection).
 - Radio and RadioGroup.
 - Checkbox and CheckboxGroup.
