@@ -1,0 +1,150 @@
+/* Compound selector: the field rules may load after this file. */
+.msh-field__input.msh-dropdown__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--msh-space-2);
+  cursor: pointer;
+}
+
+.msh-field__input.msh-dropdown__trigger[data-focus-visible] {
+  outline: var(--msh-border-width-thick) solid var(--msh-semantic-text-default);
+  outline-offset: var(--msh-space-0-5);
+}
+
+.msh-field[data-disabled] .msh-field__input.msh-dropdown__trigger {
+  cursor: not-allowed;
+}
+
+.msh-dropdown__value {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.msh-dropdown__value[data-placeholder] {
+  color: var(--msh-semantic-text-secondary);
+}
+
+.msh-field[data-disabled] .msh-dropdown__value {
+  color: var(--msh-semantic-text-disabled);
+}
+
+.msh-dropdown__chevron {
+  flex: none;
+  inline-size: var(--msh-dropdown-icon-size);
+  block-size: var(--msh-dropdown-icon-size);
+  background: currentcolor;
+  clip-path: polygon(22% 36%, 30% 28%, 50% 48%, 70% 28%, 78% 36%, 50% 64%);
+}
+
+.msh-dropdown__trigger[aria-expanded="true"] .msh-dropdown__chevron {
+  transform: rotate(180deg);
+}
+
+/* The popover is rendered at the end of the document, outside the field. */
+.msh-dropdown__popover {
+  display: flex;
+  flex-direction: column;
+  inline-size: var(--trigger-width);
+  border: var(--msh-border-width-thin) solid var(--msh-dropdown-border);
+  border-radius: var(--msh-field-radius);
+  background: var(--msh-field-background);
+  box-shadow: var(--msh-shadow-md);
+  color: var(--msh-semantic-text-default);
+}
+
+.msh-dropdown__list {
+  overflow: auto;
+  padding: var(--msh-space-2);
+  outline: none;
+}
+
+.msh-dropdown__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--msh-space-2);
+  padding: var(--msh-space-2);
+  border-radius: var(--msh-field-radius);
+  font-size: var(--msh-font-size-sm);
+  line-height: var(--msh-font-line-height-sm);
+  text-align: start;
+  outline: none;
+  cursor: pointer;
+}
+
+.msh-dropdown__item-label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.msh-dropdown__check {
+  flex: none;
+  inline-size: var(--msh-dropdown-icon-size);
+  block-size: var(--msh-dropdown-icon-size);
+  background: var(--msh-semantic-action-primary);
+  /* A check mark does not mirror in right-to-left layouts. */
+  clip-path: polygon(18% 50%, 28% 40%, 42% 54%, 72% 24%, 82% 34%, 42% 74%);
+  visibility: hidden;
+}
+
+.msh-dropdown__item[data-selected] .msh-dropdown__check {
+  visibility: visible;
+}
+
+.msh-dropdown__item[data-hovered] {
+  background: var(--msh-dropdown-item-hover);
+}
+
+.msh-dropdown__item[data-pressed] {
+  background: var(--msh-dropdown-item-pressed);
+}
+
+.msh-dropdown__item[data-focus-visible] {
+  outline: var(--msh-border-width-thick) solid var(--msh-semantic-text-default);
+  outline-offset: calc(-1 * var(--msh-border-width-thick));
+}
+
+.msh-dropdown__item[data-disabled] {
+  color: var(--msh-semantic-text-disabled);
+  cursor: not-allowed;
+}
+
+.msh-dropdown__item[data-disabled] .msh-dropdown__check {
+  background: var(--msh-semantic-border-disabled);
+}
+
+@media (forced-colors: active) {
+  .msh-dropdown__chevron,
+  .msh-dropdown__check {
+    forced-color-adjust: none;
+    background: CanvasText !important;
+  }
+
+  .msh-field[data-disabled] .msh-dropdown__chevron,
+  .msh-dropdown__item[data-disabled] .msh-dropdown__check {
+    background: GrayText !important;
+  }
+
+  .msh-dropdown__item[data-disabled],
+  .msh-field[data-disabled] .msh-dropdown__value {
+    color: GrayText;
+  }
+
+  .msh-dropdown__item[data-focus-visible],
+  .msh-field__input.msh-dropdown__trigger[data-focus-visible] {
+    outline-color: Highlight;
+  }
+
+  /* Hover is otherwise carried by background colour alone. */
+  .msh-dropdown__item[data-hovered] {
+    outline: var(--msh-border-width-thin) solid Highlight;
+    outline-offset: calc(-1 * var(--msh-border-width-thin));
+  }
+
+  .msh-dropdown__item[data-focus-visible][data-hovered] {
+    outline-width: var(--msh-border-width-thick);
+  }
+}

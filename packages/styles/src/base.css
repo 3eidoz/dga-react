@@ -4,6 +4,7 @@
 .msh-checkbox-group,
 .msh-radio,
 .msh-radio-group,
+.msh-dropdown__popover,
 .msh-alert {
   box-sizing: border-box;
   font-family: var(--msh-font-family-sans);
@@ -15,6 +16,7 @@
 .msh-checkbox-group *,
 .msh-radio *,
 .msh-radio-group *,
+.msh-dropdown__popover *,
 .msh-alert * {
   box-sizing: border-box;
 }

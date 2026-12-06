@@ -18,6 +18,7 @@ for (const name of [
   "Button",
   "Checkbox",
   "CheckboxGroup",
+  "DropdownInput",
   "Link",
   "RadioGroup",
   "TextInput",

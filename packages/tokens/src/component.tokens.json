@@ -364,5 +364,23 @@
       "$value": "{color.neutral.700}",
       "$type": "color"
     }
+  },
+  "dropdown": {
+    "icon-size": {
+      "$value": "1.25rem",
+      "$type": "dimension"
+    },
+    "border": {
+      "$value": "{color.neutral.300}",
+      "$type": "color"
+    },
+    "item-hover": {
+      "$value": "{color.neutral.100}",
+      "$type": "color"
+    },
+    "item-pressed": {
+      "$value": "{color.neutral.200}",
+      "$type": "color"
+    }
   }
 }

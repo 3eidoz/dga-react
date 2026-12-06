@@ -6,6 +6,8 @@ import {
   Button,
   Checkbox,
   CheckboxGroup,
+  DropdownInput,
+  DropdownItem,
   Link,
   Radio,
   RadioGroup,
@@ -21,6 +23,9 @@ describe("server rendering", () => {
         <TextInput label="الاسم" description="كما في الهوية" />
         <Button>متابعة</Button>
         <Textarea label="الوصف" />
+        <DropdownInput label="المدينة" placeholder="اختر">
+          <DropdownItem id="a">الرياض</DropdownItem>
+        </DropdownInput>
         <RadioGroup label="الاستلام">
           <Radio value="sms">رسالة</Radio>
         </RadioGroup>
@@ -34,6 +39,7 @@ describe("server rendering", () => {
     const html = renderToString(page());
     expect(html).toContain("msh-field__input");
     expect(html).toContain("msh-field__textarea");
+    expect(html).toContain("msh-dropdown__trigger");
     expect(html).toContain("msh-radio__control");
     expect(html).toContain("msh-checkbox__control");
     expect(html).toContain('href="/terms"');

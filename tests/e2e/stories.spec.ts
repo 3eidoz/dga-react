@@ -12,6 +12,7 @@ const stories = [
   "components-checkbox--states",
   "components-checkbox--group",
   "components-radio--states",
+  "components-dropdowninput--states",
   "components-radio--unmatched-values",
   "components-radio--clearing-the-value",
 ];
@@ -23,7 +24,9 @@ const locales = [
 async function open(page: Page, story: string, locale: string) {
   await page.goto(`/iframe.html?id=${story}&viewMode=story&globals=locale:${locale};a11y.manual:!true`);
   await page
-    .locator("#storybook-root :is(.msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio)")
+    .locator(
+      "#storybook-root :is(.msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown)",
+    )
     .first()
     .waitFor();
 }
@@ -295,4 +298,52 @@ test("a radio group stays one tab stop after clearing and after form reset", asy
   await expect(second.locator("input:focus")).toHaveCount(1);
   await page.keyboard.press(tab);
   await expect(second.locator("input:focus")).toHaveCount(0);
+});
+
+for (const { id, dir } of locales) {
+  test(`open dropdown ${id}: direction, width, axe, keyboard selection at 320px`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await open(page, "components-dropdowninput--states", id);
+    const field = page.locator(".msh-dropdown").first();
+    const trigger = field.locator(".msh-dropdown__trigger");
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    const popover = page.locator(".msh-dropdown__popover");
+    await expect(popover).toBeVisible();
+    await expect(popover).not.toHaveAttribute("data-entering", /.*/);
+    await expect(page.locator(".msh-dropdown__item").first()).toHaveCSS("direction", dir);
+    const a = (await trigger.boundingBox())!;
+    const b = (await popover.boundingBox())!;
+    expect(Math.abs(a.width - b.width)).toBeLessThan(1);
+    expect(b.y).toBeGreaterThanOrEqual(0);
+    expect(b.y + b.height).toBeLessThanOrEqual(640);
+    const result = await new AxeBuilder({ page })
+      .include(".msh-dropdown__popover")
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(result.violations.map((v) => v.id)).toEqual([]);
+    await page.keyboard.press("End");
+    await page.keyboard.press("Enter");
+    await expect(popover).toBeHidden();
+    await expect(trigger).toBeFocused();
+    await expect(trigger).toHaveText(id === "en" ? "Arar" : "عرعر");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  });
+}
+
+test("dropdown.css works with base.css alone, in either load order with the field rules", async ({
+  page,
+}) => {
+  const css = (name: string) => readFileSync(`packages/styles/dist/${name}.css`, "utf8");
+  for (const order of [
+    ["base", "dropdown"],
+    ["base", "dropdown", "text-input"],
+  ]) {
+    await page.setContent(
+      '<div class="msh-field msh-dropdown" data-size="lg"><button class="msh-field__input msh-dropdown__trigger">x<span class="msh-dropdown__chevron"></span></button></div>',
+    );
+    for (const name of order) await page.addStyleTag({ content: css(name) });
+    await expect(page.locator("button")).toHaveCSS("display", "flex");
+    await expect(page.locator("button")).toHaveCSS("min-height", "40px");
+  }
 });

@@ -58,6 +58,20 @@ messages. Each item is `.msh-radio[data-variant]` containing `label.msh-radio__c
   empty or matches no option, after clearing and after form reset. WebKit still skips a group whose selected
   option is disabled, so do not select a disabled option
 
+## Dropdown input
+
+`.msh-field.msh-dropdown[data-size]` containing `.msh-field__label`,
+`button.msh-field__input.msh-dropdown__trigger` (`.msh-dropdown__value[data-placeholder?]`,
+`.msh-dropdown__chevron`) and the field messages. While open, `.msh-dropdown__popover > .msh-dropdown__list`
+holds `.msh-dropdown__item` elements (`.msh-dropdown__item-label`, `.msh-dropdown__check`) at the end of the
+document.
+
+- item state attributes: `data-selected`, `data-hovered`, `data-pressed`, `data-focus-visible`, `data-disabled`
+- `--trigger-width` sizes the popover; React Aria sets it
+- variables overridden on a subtree do not reach the popover; theme it at the root
+- non-React consumers must implement the listbox behaviour themselves
+- `dropdown.css` includes the shared field rules
+
 ## Link
 
 `a.msh-link[data-variant][data-size?][data-standalone?][data-blocked?]`

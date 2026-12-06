@@ -46,6 +46,10 @@
       "types": "./dist/radio.d.ts",
       "default": "./dist/radio.js"
     },
+    "./dropdown-input": {
+      "types": "./dist/dropdown-input.d.ts",
+      "default": "./dist/dropdown-input.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {

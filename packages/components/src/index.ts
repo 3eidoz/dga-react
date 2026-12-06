@@ -1,6 +1,12 @@
 export { Alert, type AlertProps, type AlertTone } from "./alert.js";
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from "./button.js";
 export { Checkbox, CheckboxGroup, type CheckboxGroupProps, type CheckboxProps } from "./checkbox.js";
+export {
+  DropdownInput,
+  DropdownItem,
+  type DropdownInputProps,
+  type DropdownItemProps,
+} from "./dropdown-input.js";
 export { Link, type LinkProps, type LinkVariant } from "./link.js";
 export { safeUrl } from "./safe-url.js";
 export { Radio, RadioGroup, type RadioGroupProps, type RadioProps } from "./radio.js";
