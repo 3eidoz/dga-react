@@ -90,6 +90,20 @@ document.
 
 - `data-tone`: `info` (default), `success`, `warning`, `danger`, `neutral`
 
+## Tag
+
+`span.msh-tag[data-tone][data-size][data-outline?][data-rounded?][data-icon-only?]` containing
+`.msh-tag__icon?`, `.msh-tag__text` and `.msh-tag__icon?` (in reading order), or a single `.msh-tag__icon` and a
+`.msh-visually-hidden` label when icon-only.
+
+- `data-tone`: `neutral` (default), `success`, `danger`, `warning`, `info`, `on-color`
+- `data-size`: `md` (default), `sm`, `xs`
+- `data-outline`: no fill, stronger border; `data-rounded`: pill radius
+- not interactive: no role, no tab stop. A removable or clickable tag is a different component
+- `on-color` needs a dark background (white text on a 20% white fill is below 4.5:1 on the brand green 600)
+- icons are supplied by the consumer and sized by the contract; they should be `aria-hidden`
+- text is 12px at `md` and `sm`, 10px at `xs` (owner decision: the Figma export does not resolve it per variant)
+
 ## Theming
 
 Override `--msh-*` variables on `:root` for a brand theme. To theme one subtree, override the variables the

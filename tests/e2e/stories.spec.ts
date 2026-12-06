@@ -13,6 +13,8 @@ const stories = [
   "components-checkbox--group",
   "components-radio--states",
   "components-dropdowninput--states",
+  "components-tag--tones",
+  "components-tag--sizes-and-shapes",
   "components-radio--unmatched-values",
   "components-radio--clearing-the-value",
 ];
@@ -25,7 +27,7 @@ async function open(page: Page, story: string, locale: string) {
   await page.goto(`/iframe.html?id=${story}&viewMode=story&globals=locale:${locale};a11y.manual:!true`);
   await page
     .locator(
-      "#storybook-root :is(.msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown)",
+      "#storybook-root :is(.msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag)",
     )
     .first()
     .waitFor();

@@ -11,6 +11,7 @@ import {
   Link,
   Radio,
   RadioGroup,
+  Tag,
   Textarea,
   TextInput,
 } from "../src/index.js";
@@ -33,6 +34,7 @@ describe("server rendering", () => {
           <Checkbox value="sms">رسالة</Checkbox>
         </CheckboxGroup>
         <Link href="/terms">الشروط</Link>
+        <Tag tone="success">مقبول</Tag>
       </div>
     );
     expect(typeof window).toBe("undefined");
@@ -41,6 +43,7 @@ describe("server rendering", () => {
     expect(html).toContain("msh-field__textarea");
     expect(html).toContain("msh-dropdown__trigger");
     expect(html).toContain("msh-radio__control");
+    expect(html).toContain('data-tone="success"');
     expect(html).toContain("msh-checkbox__control");
     expect(html).toContain('href="/terms"');
     expect(renderToString(page())).toBe(html);

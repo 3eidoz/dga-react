@@ -21,6 +21,7 @@ for (const name of [
   "DropdownInput",
   "Link",
   "RadioGroup",
+  "Tag",
   "TextInput",
   "Textarea",
 ]) {

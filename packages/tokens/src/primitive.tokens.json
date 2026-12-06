@@ -87,6 +87,10 @@
         "$value": "#6c737f",
         "$type": "color"
       },
+      "600": {
+        "$value": "#4d5761",
+        "$type": "color"
+      },
       "700": {
         "$value": "#384250",
         "$type": "color"
@@ -125,6 +129,10 @@
         "$value": "#b42318",
         "$type": "color"
       },
+      "800": {
+        "$value": "#912018",
+        "$type": "color"
+      },
       "900": {
         "$value": "#7a271a",
         "$type": "color"
@@ -150,6 +158,10 @@
       "700": {
         "$value": "#175cd3",
         "$type": "color"
+      },
+      "800": {
+        "$value": "#1849a9",
+        "$type": "color"
       }
     },
     "warning": {
@@ -172,6 +184,10 @@
       "700": {
         "$value": "#b54708",
         "$type": "color"
+      },
+      "800": {
+        "$value": "#93370d",
+        "$type": "color"
       }
     },
     "success": {
@@ -193,6 +209,10 @@
       },
       "700": {
         "$value": "#067647",
+        "$type": "color"
+      },
+      "800": {
+        "$value": "#085d3a",
         "$type": "color"
       }
     }

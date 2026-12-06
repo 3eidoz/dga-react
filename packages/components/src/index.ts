@@ -10,5 +10,6 @@ export {
 export { Link, type LinkProps, type LinkVariant } from "./link.js";
 export { safeUrl } from "./safe-url.js";
 export { Radio, RadioGroup, type RadioGroupProps, type RadioProps } from "./radio.js";
+export { Tag, type TagProps, type TagSize, type TagTone } from "./tag.js";
 export { Textarea, type TextareaProps } from "./textarea.js";
 export { TextInput, type TextInputProps } from "./text-input.js";

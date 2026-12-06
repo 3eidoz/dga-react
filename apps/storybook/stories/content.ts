@@ -47,6 +47,16 @@ export const content = {
     neutral: "معلومة عامة",
     close: "إغلاق",
     tones: { info: "معلومة", success: "نجاح", warning: "تحذير", danger: "خطأ", neutral: "ملاحظة" },
+    tags: {
+      neutral: "مسودة",
+      success: "مقبول",
+      danger: "مرفوض",
+      warning: "قيد المراجعة",
+      info: "طلب جديد",
+      onColor: "عاجل",
+    },
+    tagLong: "طلب تجديد تصريح مزاولة النشاط التجاري لدى الجهة المختصة بانتظار استكمال المرفقات",
+    tagIconOnly: "مقبول",
   },
   en: {
     send: "Submit request",
@@ -95,6 +105,17 @@ export const content = {
     neutral: "General information",
     close: "Close",
     tones: { info: "Information", success: "Success", warning: "Warning", danger: "Error", neutral: "Note" },
+    tags: {
+      neutral: "Draft",
+      success: "Approved",
+      danger: "Rejected",
+      warning: "Under review",
+      info: "New request",
+      onColor: "Urgent",
+    },
+    tagLong:
+      "Commercial activity permit renewal request waiting for the remaining attachments to be uploaded",
+    tagIconOnly: "Approved",
   },
 };
 export const t = (locale: unknown) => (locale === "en" ? content.en : content["ar-SA"]);

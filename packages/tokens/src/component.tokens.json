@@ -382,5 +382,197 @@
       "$value": "{color.neutral.200}",
       "$type": "color"
     }
+  },
+  "tag": {
+    "radius": {
+      "$value": "0.375rem",
+      "$type": "dimension"
+    },
+    "rounded-radius": {
+      "$value": "{radius.full}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.1}",
+      "$type": "dimension"
+    },
+    "height": {
+      "md": {
+        "$value": "2rem",
+        "$type": "dimension"
+      },
+      "sm": {
+        "$value": "1.5rem",
+        "$type": "dimension"
+      },
+      "xs": {
+        "$value": "1.25rem",
+        "$type": "dimension"
+      }
+    },
+    "padding-inline": {
+      "md": {
+        "$value": "{space.3}",
+        "$type": "dimension"
+      },
+      "sm": {
+        "$value": "{space.2}",
+        "$type": "dimension"
+      },
+      "xs": {
+        "$value": "{space.2}",
+        "$type": "dimension"
+      }
+    },
+    "icon-size": {
+      "md": {
+        "$value": "1.125rem",
+        "$type": "dimension"
+      },
+      "sm": {
+        "$value": "0.875rem",
+        "$type": "dimension"
+      },
+      "xs": {
+        "$value": "0.625rem",
+        "$type": "dimension"
+      }
+    },
+    "font-size": {
+      "md": {
+        "$value": "{font.size.xs}",
+        "$type": "dimension"
+      },
+      "sm": {
+        "$value": "{font.size.xs}",
+        "$type": "dimension"
+      },
+      "xs": {
+        "$value": "{font.size.2xs}",
+        "$type": "dimension"
+      }
+    },
+    "line-height": {
+      "md": {
+        "$value": "{font.line-height.xs}",
+        "$type": "dimension"
+      },
+      "sm": {
+        "$value": "{font.line-height.xs}",
+        "$type": "dimension"
+      },
+      "xs": {
+        "$value": "{font.line-height.2xs}",
+        "$type": "dimension"
+      }
+    },
+    "neutral": {
+      "background": {
+        "$value": "{color.neutral.50}",
+        "$type": "color"
+      },
+      "border": {
+        "$value": "{color.neutral.200}",
+        "$type": "color"
+      },
+      "text": {
+        "$value": "{color.neutral.800}",
+        "$type": "color"
+      },
+      "outline-border": {
+        "$value": "{color.neutral.600}",
+        "$type": "color"
+      }
+    },
+    "success": {
+      "background": {
+        "$value": "{color.success.50}",
+        "$type": "color"
+      },
+      "border": {
+        "$value": "{color.success.200}",
+        "$type": "color"
+      },
+      "text": {
+        "$value": "{color.success.800}",
+        "$type": "color"
+      },
+      "outline-border": {
+        "$value": "{color.success.700}",
+        "$type": "color"
+      }
+    },
+    "danger": {
+      "background": {
+        "$value": "{color.red.50}",
+        "$type": "color"
+      },
+      "border": {
+        "$value": "{color.red.200}",
+        "$type": "color"
+      },
+      "text": {
+        "$value": "{color.red.800}",
+        "$type": "color"
+      },
+      "outline-border": {
+        "$value": "{color.red.700}",
+        "$type": "color"
+      }
+    },
+    "warning": {
+      "background": {
+        "$value": "{color.warning.50}",
+        "$type": "color"
+      },
+      "border": {
+        "$value": "{color.warning.200}",
+        "$type": "color"
+      },
+      "text": {
+        "$value": "{color.warning.800}",
+        "$type": "color"
+      },
+      "outline-border": {
+        "$value": "{color.warning.700}",
+        "$type": "color"
+      }
+    },
+    "info": {
+      "background": {
+        "$value": "{color.blue.50}",
+        "$type": "color"
+      },
+      "border": {
+        "$value": "{color.blue.200}",
+        "$type": "color"
+      },
+      "text": {
+        "$value": "{color.blue.800}",
+        "$type": "color"
+      },
+      "outline-border": {
+        "$value": "{color.blue.700}",
+        "$type": "color"
+      }
+    },
+    "on-color": {
+      "background": {
+        "$value": "#ffffff33",
+        "$type": "color"
+      },
+      "border": {
+        "$value": "#00000000",
+        "$type": "color"
+      },
+      "text": {
+        "$value": "{color.white}",
+        "$type": "color"
+      },
+      "outline-border": {
+        "$value": "#ffffff99",
+        "$type": "color"
+      }
+    }
   }
 }

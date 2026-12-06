@@ -1,0 +1,114 @@
+.msh-tag {
+  --_bg: var(--msh-tag-neutral-background);
+  --_border: var(--msh-tag-neutral-border);
+  --_fg: var(--msh-tag-neutral-text);
+  --_outline: var(--msh-tag-neutral-outline-border);
+  --_h: var(--msh-tag-height-md);
+  --_px: var(--msh-tag-padding-inline-md);
+  --_icon: var(--msh-tag-icon-size-md);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--msh-tag-gap);
+  box-sizing: border-box;
+  min-block-size: var(--_h);
+  max-inline-size: 100%;
+  padding-inline: var(--_px);
+  border: var(--msh-border-width-thin) solid var(--_border);
+  border-radius: var(--msh-tag-radius);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--msh-font-family-sans);
+  font-size: var(--msh-tag-font-size-md);
+  font-weight: var(--msh-font-weight-medium);
+  line-height: var(--msh-tag-line-height-md);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.msh-tag[data-tone="success"] {
+  --_bg: var(--msh-tag-success-background);
+  --_border: var(--msh-tag-success-border);
+  --_fg: var(--msh-tag-success-text);
+  --_outline: var(--msh-tag-success-outline-border);
+}
+.msh-tag[data-tone="danger"] {
+  --_bg: var(--msh-tag-danger-background);
+  --_border: var(--msh-tag-danger-border);
+  --_fg: var(--msh-tag-danger-text);
+  --_outline: var(--msh-tag-danger-outline-border);
+}
+.msh-tag[data-tone="warning"] {
+  --_bg: var(--msh-tag-warning-background);
+  --_border: var(--msh-tag-warning-border);
+  --_fg: var(--msh-tag-warning-text);
+  --_outline: var(--msh-tag-warning-outline-border);
+}
+.msh-tag[data-tone="info"] {
+  --_bg: var(--msh-tag-info-background);
+  --_border: var(--msh-tag-info-border);
+  --_fg: var(--msh-tag-info-text);
+  --_outline: var(--msh-tag-info-outline-border);
+}
+/* For dark or brand-coloured backgrounds only. */
+.msh-tag[data-tone="on-color"] {
+  --_bg: var(--msh-tag-on-color-background);
+  --_border: var(--msh-tag-on-color-border);
+  --_fg: var(--msh-tag-on-color-text);
+  --_outline: var(--msh-tag-on-color-outline-border);
+}
+
+/* Outline: no fill, stronger border. */
+.msh-tag[data-outline] {
+  background: transparent;
+  border-color: var(--_outline);
+}
+
+.msh-tag[data-size="sm"] {
+  --_h: var(--msh-tag-height-sm);
+  --_px: var(--msh-tag-padding-inline-sm);
+  --_icon: var(--msh-tag-icon-size-sm);
+  font-size: var(--msh-tag-font-size-sm);
+  line-height: var(--msh-tag-line-height-sm);
+}
+.msh-tag[data-size="xs"] {
+  --_h: var(--msh-tag-height-xs);
+  --_px: var(--msh-tag-padding-inline-xs);
+  --_icon: var(--msh-tag-icon-size-xs);
+  font-size: var(--msh-tag-font-size-xs);
+  font-weight: var(--msh-font-weight-semibold);
+  line-height: var(--msh-tag-line-height-xs);
+}
+
+.msh-tag[data-rounded] {
+  border-radius: var(--msh-tag-rounded-radius);
+}
+
+/* A square the height of the tag. */
+.msh-tag[data-icon-only] {
+  justify-content: center;
+  inline-size: var(--_h);
+  padding-inline: 0;
+}
+
+.msh-tag__text {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.msh-tag__icon {
+  display: inline-flex;
+  flex: none;
+  inline-size: var(--_icon);
+  block-size: var(--_icon);
+}
+.msh-tag__icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+@media (forced-colors: active) {
+  .msh-tag {
+    border-color: CanvasText;
+  }
+}

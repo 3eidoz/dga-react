@@ -19,6 +19,7 @@
     "./text-input.css": "./dist/text-input.css",
     "./alert.css": "./dist/alert.css",
     "./link.css": "./dist/link.css",
+    "./tag.css": "./dist/tag.css",
     "./textarea.css": "./dist/textarea.css",
     "./checkbox.css": "./dist/checkbox.css",
     "./radio.css": "./dist/radio.css",
