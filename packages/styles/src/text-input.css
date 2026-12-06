@@ -24,7 +24,7 @@
   padding-inline: var(--msh-field-padding-inline);
   border: var(--msh-border-width-thin) solid var(--msh-field-border);
   border-radius: var(--msh-field-radius);
-  background: var(--msh-field-background);
+  background: var(--_fill, var(--msh-field-background));
   color: inherit;
   font: inherit;
   font-size: var(--msh-font-size-md);
@@ -34,6 +34,14 @@
 
 .msh-field[data-size="md"] .msh-field__input {
   min-block-size: var(--msh-field-height-md);
+}
+
+/* Tinted fills. The border stays: a #f3f4f6 fill on white is about 1.1:1, below the 3:1 of WCAG 1.4.11. */
+.msh-field[data-appearance="filled-darker"] {
+  --_fill: var(--msh-field-filled-darker);
+}
+.msh-field[data-appearance="filled-lighter"] {
+  --_fill: var(--msh-field-filled-lighter);
 }
 
 .msh-field__input::placeholder {
@@ -53,15 +61,95 @@
     var(--msh-shadow-md);
 }
 
-.msh-field[data-invalid] .msh-field__input {
+.msh-field[data-invalid] .msh-field__input,
+.msh-field[data-invalid] .msh-field__control {
   border-color: var(--msh-field-border-error);
 }
 
-.msh-field[data-disabled] .msh-field__input {
+.msh-field[data-disabled] .msh-field__input,
+.msh-field[data-disabled] .msh-field__control {
   background: var(--msh-semantic-surface-default);
   border-color: var(--msh-semantic-border-disabled);
   color: var(--msh-semantic-text-disabled);
   cursor: not-allowed;
+}
+
+/* Prefix, suffix and icon: the control carries the box and the input inside is bare. */
+.msh-field__control {
+  display: flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--msh-field-height-lg);
+  border: var(--msh-border-width-thin) solid var(--msh-field-border);
+  border-radius: var(--msh-field-radius);
+  background: var(--_fill, var(--msh-field-background));
+  overflow: hidden;
+}
+.msh-field[data-size="md"] .msh-field__control {
+  min-block-size: var(--msh-field-height-md);
+}
+.msh-field__control:hover {
+  border-color: var(--msh-field-border-hover);
+}
+.msh-field__control:focus-within {
+  border-color: var(--msh-field-border-focus);
+  outline: var(--msh-border-width-thick) solid transparent;
+  box-shadow:
+    inset 0 calc(-1 * var(--msh-border-width-thick)) 0 var(--msh-field-border-focus),
+    var(--msh-shadow-md);
+}
+.msh-field__control > .msh-field__input,
+.msh-field__control > .msh-field__input:hover,
+.msh-field__control > .msh-field__input:focus {
+  flex: 1;
+  /* Zero basis: an input's intrinsic width (size=20) would otherwise set the field's min-content and overflow narrow containers. */
+  inline-size: 0;
+  min-inline-size: 0;
+  min-block-size: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+/* Outranks the size rule above, so the control's own height counts the border once. */
+.msh-field[data-size="md"] .msh-field__control > .msh-field__input {
+  min-block-size: 0;
+}
+.msh-field__icon + .msh-field__input {
+  padding-inline-start: var(--msh-space-2);
+}
+
+.msh-field__addon,
+.msh-field__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+.msh-field__addon {
+  padding-inline: var(--msh-field-padding-inline);
+  background: var(--msh-field-addon-background);
+  color: var(--msh-field-addon-text);
+  font-size: var(--msh-font-size-md);
+  line-height: var(--msh-font-line-height-md);
+}
+/* The divider between an addon and the value. Figma does not show one; this is a community choice. */
+.msh-field__addon[data-position="start"] {
+  border-inline-end: var(--msh-border-width-thin) solid var(--msh-field-border);
+}
+.msh-field__addon[data-position="end"] {
+  border-inline-start: var(--msh-border-width-thin) solid var(--msh-field-border);
+}
+.msh-field__icon {
+  padding-inline-start: var(--msh-field-padding-inline);
+}
+.msh-field__icon > svg {
+  inline-size: var(--msh-field-icon-size);
+  block-size: var(--msh-field-icon-size);
+}
+/* Not dimmed: unit text such as "+966" stays readable, and a dimmed addon cannot be told from a failing one by a checker. */
+.msh-field[data-disabled] .msh-field__addon {
+  background: transparent;
 }
 
 .msh-field__description,
@@ -77,7 +165,8 @@
 }
 
 @media (forced-colors: active) {
-  .msh-field__input:focus {
+  .msh-field__input:focus,
+  .msh-field__control:focus-within {
     outline-color: Highlight;
   }
 }

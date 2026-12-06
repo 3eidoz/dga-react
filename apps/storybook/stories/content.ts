@@ -57,6 +57,14 @@ export const content = {
     },
     tagLong: "طلب تجديد تصريح مزاولة النشاط التجاري لدى الجهة المختصة بانتظار استكمال المرفقات",
     tagIconOnly: "مقبول",
+    inputs: {
+      phone: "رقم الهاتف",
+      phoneHelp: "بدون الصفر الأول، مثال: 5XXXXXXXX",
+      amount: "المبلغ بالريال السعودي",
+      search: "ابحث في الخدمات",
+      prefix: "+966",
+      suffix: "ر.س",
+    },
     breadcrumbs: {
       label: "مسار التصفح",
       expand: "إظهار المسار كاملًا",
@@ -148,6 +156,14 @@ export const content = {
     tagLong:
       "Commercial activity permit renewal request waiting for the remaining attachments to be uploaded",
     tagIconOnly: "Approved",
+    inputs: {
+      phone: "Phone number",
+      phoneHelp: "Without the leading zero, for example 5XXXXXXXX",
+      amount: "Amount in Saudi riyals",
+      search: "Search services",
+      prefix: "+966",
+      suffix: "SAR",
+    },
     breadcrumbs: {
       label: "Breadcrumb",
       expand: "Show the full path",

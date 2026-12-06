@@ -181,6 +181,26 @@
     "padding-block": {
       "$value": "{space.3}",
       "$type": "dimension"
+    },
+    "filled-darker": {
+      "$value": "{color.neutral.100}",
+      "$type": "color"
+    },
+    "filled-lighter": {
+      "$value": "{color.neutral.25}",
+      "$type": "color"
+    },
+    "addon-background": {
+      "$value": "{color.neutral.100}",
+      "$type": "color"
+    },
+    "addon-text": {
+      "$value": "{color.neutral.700}",
+      "$type": "color"
+    },
+    "icon-size": {
+      "$value": "1.25rem",
+      "$type": "dimension"
     }
   },
   "alert": {

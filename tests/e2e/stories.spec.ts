@@ -8,6 +8,8 @@ const stories = [
   "components-button--on-color",
   "components-button--icons-and-sizes",
   "components-textinput--states",
+  "components-textinput--appearances",
+  "components-textinput--addons",
   "components-alert--tones",
   "components-alert--dismiss",
   "components-link--variants",
@@ -433,5 +435,30 @@ test("a quick second Tab leaves a radio group that has nothing checked", async (
     await page.keyboard.press(tab);
     await page.keyboard.press(tab);
     expect(await first.locator("input:focus").count(), `attempt ${i}`).toBe(0);
+  }
+});
+
+test("input addons sit at the start edge, keep the specified heights and focus draws on the control", async ({
+  page,
+}) => {
+  for (const [locale, startIsLeft] of [
+    ["en", true],
+    ["ar-SA", false],
+  ] as const) {
+    await open(page, "components-textinput--addons", locale);
+    const control = page.locator(".msh-field__control").first();
+    const box = (await control.boundingBox())!;
+    const addon = (await control.locator(".msh-field__addon").first().boundingBox())!;
+    const atLeft = Math.abs(addon.x - box.x) < 2;
+    const atRight = Math.abs(addon.x + addon.width - (box.x + box.width)) < 2;
+    expect(startIsLeft ? atLeft : atRight, locale).toBe(true);
+    expect(Math.round(box.height)).toBe(40);
+    // Size md is 32px.
+    const md = (await page.locator('.msh-field[data-size="md"] .msh-field__control').boundingBox())!;
+    expect(Math.round(md.height)).toBe(32);
+    await control.locator("input").focus();
+    const shadow = await control.evaluate((el) => getComputedStyle(el).boxShadow);
+    expect(shadow).not.toBe("none");
+    expect(await control.locator("input").evaluate((el) => getComputedStyle(el).boxShadow)).toBe("none");
   }
 });
