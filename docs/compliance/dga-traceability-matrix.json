@@ -117,7 +117,7 @@
       "officialRef": null,
       "figmaRef": "Components Library / Dropdown Menu",
       "priority": "P2",
-      "designFidelity": "not assessed",
+      "designFidelity": "figma read, not built",
       "arabic": "no",
       "english": "no",
       "rtl": "no",
@@ -129,7 +129,10 @@
       "deviations": [],
       "issues": [],
       "version": "PC 4.0.0 (site), Figma community export 2026-11-08",
-      "lastVerified": "2026-12-03"
+      "lastVerified": "2026-12-06",
+      "figmaReadings": [
+        "The Dropdown frame has variant properties Type (Icon, Button, Avatar) and Open. It appears to be the trigger for the same Menu list as DGA-NAV-002. Evidence only: it is not confirmed that the two rows are separate components."
+      ]
     },
     {
       "id": "DGA-ACT-004",
@@ -873,7 +876,7 @@
       "officialRef": null,
       "figmaRef": "Components Library / Modal",
       "priority": "P2",
-      "designFidelity": "not assessed",
+      "designFidelity": "figma read, not built",
       "arabic": "no",
       "english": "no",
       "rtl": "no",
@@ -885,7 +888,12 @@
       "deviations": [],
       "issues": [],
       "version": "PC 4.0.0 (site), Figma community export 2026-11-08",
-      "lastVerified": "2026-12-03"
+      "lastVerified": "2026-12-06",
+      "figmaReadings": [
+        "Variant properties: RTL, Mobile. Parts: header (Center align), body (Content: Text or Placeholder), actions (Fill container, Stack, Center align).",
+        "Desktop 600px wide, mobile 320px wide. White fill, radius 8, padding 24, gap 8, shadow 0 32 64 at 14% #101828. The mobile actions row is 112px tall against 32px on desktop, which suggests stacked buttons (inferred, not read).",
+        "Unresolved: a Background overlay frame exists (1440x960) but its fill did not resolve in the export, so the scrim colour and opacity are unverified."
+      ]
     },
     {
       "id": "DGA-FDB-005",
@@ -895,7 +903,7 @@
       "officialRef": null,
       "figmaRef": "Components Library / Tooltip",
       "priority": "P2",
-      "designFidelity": "not assessed",
+      "designFidelity": "figma read, not built",
       "arabic": "no",
       "english": "no",
       "rtl": "no",
@@ -907,7 +915,13 @@
       "deviations": [],
       "issues": [],
       "version": "PC 4.0.0 (site), Figma community export 2026-11-08",
-      "lastVerified": "2026-12-03"
+      "lastVerified": "2026-12-06",
+      "figmaReadings": [
+        "Variant properties: RTL, Inverted (False, True), Beak placement (None, Top, Bottom, Left, Right), Beak alignment (Start, Center, End). The trigger frame \"Help Icon\" has Open, Placement (Top, Bottom, Left, Right) and Alignment (Start, Center, End).",
+        "Box 240px wide, radius 4, padding 8, gap 8, optional 18px icon. Beak 28x6.",
+        "Light: white fill, title #1f2a37 12/18 semibold, text #384250 12/18 regular. Inverted: fill #1f2a37, title #f9fafb, text #f3f4f6.",
+        "Shadow: 0 4 6 at 3% plus 0 12 16 at 8%, colour #101828."
+      ]
     },
     {
       "id": "DGA-FDB-006",
@@ -1056,7 +1070,7 @@
       "officialRef": null,
       "figmaRef": "Components Library / Menu",
       "priority": "P2",
-      "designFidelity": "not assessed",
+      "designFidelity": "figma read, not built",
       "arabic": "no",
       "english": "no",
       "rtl": "no",
@@ -1068,7 +1082,12 @@
       "deviations": [],
       "issues": [],
       "version": "PC 4.0.0 (site), Figma community export 2026-11-08",
-      "lastVerified": "2026-12-03"
+      "lastVerified": "2026-12-06",
+      "figmaReadings": [
+        "Menu list item variant properties: RTL, Trail element (None, Text, Icon, Button, Tag, Switch), State (Default, Hovered, Pressed, Selected, Focused, Disabled).",
+        "Item 225x40, radius 4, padding 8, gap 8, 24px leading icon, label 16/24 regular. Default text #161616. Hovered fill #f3f4f6, pressed #e5e7eb, selected fill #f3fcf6 with text #1b8354, focused 2px #161616 border, disabled text #9da4ae.",
+        "Container: white, 1px #d2d6db border, radius 8, shadow 0 24 48 at 18% #101828. It holds sections, each with a group label and a #cbd5e1 divider."
+      ]
     },
     {
       "id": "DGA-NAV-003",

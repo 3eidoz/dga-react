@@ -8,7 +8,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-FRM-001 | Text Input | official-component | Partially aligned | P0 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
 | DGA-FDB-001 | Inline Alert | official-component | Partially aligned | P0 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
 | DGA-ACT-002 | Floating Button | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-ACT-003 | Dropdown Menu | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-ACT-003 | Dropdown Menu | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-06 |
 | DGA-ACT-004 | Link | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
 | DGA-ACT-005 | Chip | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-002 | Textarea | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
@@ -40,15 +40,15 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-DSP-014 | Structured List | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FDB-002 | Notification | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FDB-003 | Notification Toast | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-FDB-004 | Modal | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-FDB-005 | Tooltip | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FDB-004 | Modal | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-06 |
+| DGA-FDB-005 | Tooltip | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-06 |
 | DGA-FDB-006 | Rating | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-STS-001 | Loading | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-STS-002 | Progress Bar | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-STS-003 | Radial Stepper | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-STS-004 | Skeleton | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-NAV-001 | Breadcrumb | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-06 |
-| DGA-NAV-002 | Menu | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-NAV-002 | Menu | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-06 |
 | DGA-NAV-003 | Pagination | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-NAV-004 | Tabs | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-NAV-005 | Slideout Menu | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
@@ -169,3 +169,19 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - COM-010 Skip Link: No standalone component found in the Figma library; would ship as a labelled community extension
 - COM-011 Language Switcher: No standalone component found in the Figma library; would ship as a labelled community extension
 - COM-012 Accessibility Controls: No standalone component found in the Figma library; would ship as a labelled community extension
+
+## Figma readings
+
+Values read from the Figma export for components that are not built yet. They are inputs for the build, not claims of alignment.
+
+- DGA-ACT-003 Dropdown Menu: The Dropdown frame has variant properties Type (Icon, Button, Avatar) and Open. It appears to be the trigger for the same Menu list as DGA-NAV-002. Evidence only: it is not confirmed that the two rows are separate components.
+- DGA-FDB-004 Modal: Variant properties: RTL, Mobile. Parts: header (Center align), body (Content: Text or Placeholder), actions (Fill container, Stack, Center align).
+- DGA-FDB-004 Modal: Desktop 600px wide, mobile 320px wide. White fill, radius 8, padding 24, gap 8, shadow 0 32 64 at 14% #101828. The mobile actions row is 112px tall against 32px on desktop, which suggests stacked buttons (inferred, not read).
+- DGA-FDB-004 Modal: Unresolved: a Background overlay frame exists (1440x960) but its fill did not resolve in the export, so the scrim colour and opacity are unverified.
+- DGA-FDB-005 Tooltip: Variant properties: RTL, Inverted (False, True), Beak placement (None, Top, Bottom, Left, Right), Beak alignment (Start, Center, End). The trigger frame "Help Icon" has Open, Placement (Top, Bottom, Left, Right) and Alignment (Start, Center, End).
+- DGA-FDB-005 Tooltip: Box 240px wide, radius 4, padding 8, gap 8, optional 18px icon. Beak 28x6.
+- DGA-FDB-005 Tooltip: Light: white fill, title #1f2a37 12/18 semibold, text #384250 12/18 regular. Inverted: fill #1f2a37, title #f9fafb, text #f3f4f6.
+- DGA-FDB-005 Tooltip: Shadow: 0 4 6 at 3% plus 0 12 16 at 8%, colour #101828.
+- DGA-NAV-002 Menu: Menu list item variant properties: RTL, Trail element (None, Text, Icon, Button, Tag, Switch), State (Default, Hovered, Pressed, Selected, Focused, Disabled).
+- DGA-NAV-002 Menu: Item 225x40, radius 4, padding 8, gap 8, 24px leading icon, label 16/24 regular. Default text #161616. Hovered fill #f3f4f6, pressed #e5e7eb, selected fill #f3fcf6 with text #1b8354, focused 2px #161616 border, disabled text #9da4ae.
+- DGA-NAV-002 Menu: Container: white, 1px #d2d6db border, radius 8, shadow 0 24 48 at 18% #101828. It holds sections, each with a group label and a #cbd5e1 divider.

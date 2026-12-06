@@ -43,6 +43,12 @@ const md = [
   "",
   ...components.flatMap((c) => [...c.deviations, ...c.issues].map((d) => `- ${c.id} ${c.name}: ${d}`)),
   "",
+  "## Figma readings",
+  "",
+  "Values read from the Figma export for components that are not built yet. They are inputs for the build, not claims of alignment.",
+  "",
+  ...components.flatMap((c) => (c.figmaReadings ?? []).map((r) => `- ${c.id} ${c.name}: ${r}`)),
+  "",
 ].join("\n");
 if (process.argv.includes("--check")) {
   if (readFileSync(out, "utf8") !== md)
