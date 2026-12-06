@@ -169,6 +169,20 @@ Pitfall: a heading cannot sit inside a `label`. A selectable card's title is lab
 
 Exercise 15: add `onChange` handling to a grid of `SelectableCard`s that keeps the selected ids in one state array. Decide between a `CheckboxGroup` around the cards and per-card state, and say what each does to the accessible group name.
 
+## Milestone: the Destructive modifier
+
+| Concept                             | Where                                      | Point                                                                                                                                                     |
+| ----------------------------------- | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Modifier or new variant             | `destructive` prop beside `variant`        | five styles times red would have been five new names. A boolean that combines with `variant` keeps the list short and the CSS says one thing per selector |
+| Making an invalid pair a type error | `Tone` union in `button.tsx`               | `neutral` and `danger` take `destructive?: never`, so `variant="neutral" destructive` fails to compile. Figma has no such button, so nobody can ship one  |
+| Keeping the old name                | `variant="danger"`                         | removing it would break callers for no gain, so it stays and is documented as primary plus destructive                                                    |
+| Overriding by order                 | destructive block after the on-color block | both set the same custom properties at the same specificity, so the later block wins. On-color pairs get one more attribute to outrank the general rule   |
+| A token must exist first            | red 300 and 400                            | the build failed until the two primitives existed. A token reference that cannot resolve stops the whole build, which is what you want                    |
+
+Pitfall: when two rules set the same variable at equal specificity, source order decides, and moving a block silently changes the result. Group modifiers after the rules they override and say so in a comment.
+
+Exercise 11 was this modifier. The library now has one answer (a prop, with a type that refuses `neutral`). If you built your own, compare the two: what does yours do for the pair the design does not allow?
+
 ## Pitfalls
 
 A timer after an event is a window in which the page is wrong: `useTabStop` fixed the tab stops in a `setTimeout` after focus, and a fast second Tab ran inside that window (an intermittent Chromium failure, fixed on `fix/radio-tab-stop-flake`). Do the work in the event itself when the state it needs is already settled; defer only when it is not (form reset). A flaky test is usually a real race the test happens to be fast enough to hit, so reproduce it before you retry it. Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).

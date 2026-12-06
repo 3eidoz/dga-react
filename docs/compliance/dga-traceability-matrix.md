@@ -89,7 +89,8 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 
 ## Deviations and issues
 
-- DGA-ACT-001 Button: the Figma Destructive modifier exists on every style; only the primary one is built, as the danger variant
+- DGA-ACT-001 Button: the Destructive modifier is the `destructive` prop on primary, secondary-solid, secondary-outline, subtle and transparent (read from the Figma frame); Figma has no destructive neutral, so the type refuses it; the `danger` variant is kept and equals primary with destructive
+- DGA-ACT-001 Button: destructive Selected and Disabled variants are absent from the Figma export, so they reuse the existing selected and disabled rules; the on-color transparent hover and pressed use red 300 and 400, read from the frame and added as primitives
 - DGA-ACT-001 Button: on-color hover and pressed share one value, because the export gives only the hover state; on-color outline, subtle and transparent show no fill when disabled
 - DGA-ACT-001 Button: selected is exposed as isSelected, which makes the button a toggle (aria-pressed); the Figma export does not say which controls use it
 - DGA-ACT-001 Button: icons are consumer supplied and sized by the contract, no DGA icon set
