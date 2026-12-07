@@ -20,4 +20,6 @@ Target: WCAG 2.2 AA (DGA's published floor is 2.1 AA). No certification is claim
 5. Zoom 200% and 400%, text spacing override, reduced motion, Windows contrast themes.
 
 Check specifically: pending button announcement, alert announcement, Arabic pronunciation of mixed Latin references.
+
+The step-by-step script for the first pass on the Phase 2 components, with expected results per story, is [screen-reader-pass-a.md](../testing/screen-reader-pass-a.md).
 Documentation site and examples will also be assessed with axe, Lighthouse and the DGA assessment criteria page.

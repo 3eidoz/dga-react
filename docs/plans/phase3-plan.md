@@ -378,6 +378,8 @@ Facts: the pass is open for Phase 2 and gates beta (risk register R7), and the m
 3. Pass C at the end of Wave 2, Pass D at the end of Wave 4 (Date Picker and Table), each as a focused session on that wave only.
 4. TalkBack and iOS VoiceOver once, at the end of Wave 2 and again at the end of Wave 4, because these need real devices (I cannot confirm which the owner has).
 
+The script for Pass A is [docs/testing/screen-reader-pass-a.md](../testing/screen-reader-pass-a.md).
+
 This is Open question: who performs the passes (the owner, or a person with screen reader experience), and whether Windows hardware is available.
 
 ## 7. Risks
