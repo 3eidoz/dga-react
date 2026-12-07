@@ -1,6 +1,6 @@
 # Phase 2 milestone report (2026-12-06)
 
-Mashrabiya UI is unofficial and not affiliated with, endorsed by or certified by DGA. Everything below describes the repository state at `main` commit `d856ca0`. Nothing has been pushed or published, and no remote exists.
+Mashrabiya UI is unofficial and not affiliated with, endorsed by or certified by DGA. Everything below describes the repository state at `main` commit `d856ca0`, except the parts dated 2026-12-07, which describe `0feb2fb`. Nothing has been pushed or published, and no remote exists.
 
 ## Verdict
 
@@ -47,6 +47,18 @@ Not run: manual screen readers, visual regression against Figma, CI on GitHub (t
 - The disabled addon failed contrast in all browsers; it is no longer dimmed.
 - Tag `on-color` on the brand green 600 fails AA at 12px. This is the Figma style itself, so it is documented and the story uses a dark background.
 
+## Fixes after the report (2026-12-07)
+
+Made while preparing the manual screen reader pass. The pass script is `docs/testing/screen-reader-pass-a.md` (`8a32f63`).
+
+| Commit    | Fix                                                                                                                                                                                                                                                                                                                                                                                     |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `efc5dde` | Stories, so the pass can run every check. The phone label now carries "+966": the addon is hidden from screen readers by design, and the old label did not mention the country code. Two new stories, Button PendingOnPress and Alert LiveAlerts, exercise the pending announcement and alerts that appear after load; before them, neither could be tested.                            |
+| `a96b6cb` | Text Input addon direction. In Arabic the "+966" addon showed as "966+", because text with no letters takes the page direction. The addon text is now wrapped in `bdi`, and the addon itself keeps the page direction so its divider stays next to the value. Found in a screenshot, not by the tests; an e2e check now compares where the plus and the 9 are drawn, in both languages. |
+| `0feb2fb` | Alert focus after dismissal. Removing the focused close button dropped focus to the page, so screen readers restarted from the top. Focus now moves to the next focusable element after the alert, or the previous one, and only when focus was lost, so a consumer that moves focus in `onDismiss` keeps its choice.                                                                   |
+
+Evidence at `0feb2fb`: `pnpm check` passed (132 unit tests), `pnpm test:e2e` 377 passed and 11 skipped, `pnpm smoke:next` passed with React 19, and `pnpm size` met every budget. Neither fix has been checked with a screen reader yet; checks TXT-6 and AL-4 in the pass script cover them.
+
 ## DGA alignment
 
 The matrix holds 82 rows: 12 partially aligned (every implemented component), 69 not started, 1 blocked (Digital Stamp). No row is "aligned". Figma is the reference for final code, so where the website and Figma disagree the code follows Figma and the matrix records the deviation. Deviations per implemented row, from the matrix: Card 10, Button 7, Radio 6, Tags 6, Accordion 6, Breadcrumb 6, Text Input 5, Alert 5, Checkbox 5, Link 4, Dropdown 4, Textarea 3.
@@ -70,7 +82,11 @@ Measured with `pnpm size`, gzip, including dependencies. Proposed budgets are in
 
 Correction, 2026-12-06: the Accordion row understates the cost. `Accordion` alone is 2.2 kB, but it holds no sections; a usable accordion needs `AccordionItem`, which is 15.8 kB. Once `pnpm size` measured every export, `ExpandableCard` came to 15.9 kB and `SelectableCard` to 18.8 kB, both within the 20 kB React Aria budget. The stylesheet (`styles/index.css`) is 10.5 kB gzip with 12 components in the matrix; the proposed budget is 25 kB at 60 components, so it is on a trajectory to exceed it and needs watching.
 
+Update, 2026-12-07: the Alert focus fix took `Alert` from about 0.9 kB to 1.2 kB (1155 B gzip). Its budget in `scripts/size-budgets.json` went from 1000 to 1300 B, still under the 1.5 kB roadmap limit for native components.
+
 ## Decisions that need you
+
+Answered 2026-12-07 (Phase 3 plan D1 to D3, recorded in `docs/implementation-status.md`): keep the toggle first; accept DropdownInput as its own tier of about 65 kB with no lighter build; run the manual screen reader pass before Phase 3 Wave 1.
 
 1. `ExpandableCard` panel order. Figma draws the revealed panel above the toggle. The code puts the toggle first and the panel below, so reading and Tab order match what a sighted user sees. Keep it, or follow Figma.
 2. The DropdownInput size budget: accept 62 kB, set a higher budget, or plan a lighter implementation.
