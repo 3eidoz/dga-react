@@ -62,7 +62,9 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(function T
         <div className="msh-field__control">
           {addonStart != null && (
             <span className="msh-field__addon" data-position="start" aria-hidden="true">
-              {addonStart}
+              {/* bdi takes its direction from its own text, so "+966" stays "+966" in a right-to-left page.
+                  It sits inside the addon so the addon's divider keeps the page direction. */}
+              <bdi>{addonStart}</bdi>
             </span>
           )}
           {startIcon != null && (
@@ -73,7 +75,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(function T
           <Input ref={ref} className="msh-field__input" placeholder={placeholder} dir={inputDirection} />
           {addonEnd != null && (
             <span className="msh-field__addon" data-position="end" aria-hidden="true">
-              {addonEnd}
+              <bdi>{addonEnd}</bdi>
             </span>
           )}
         </div>

@@ -501,6 +501,24 @@ test("input addons sit at the start edge, keep the specified heights and focus d
     const shadow = await control.evaluate((el) => getComputedStyle(el).boxShadow);
     expect(shadow).not.toBe("none");
     expect(await control.locator("input").evaluate((el) => getComputedStyle(el).boxShadow)).toBe("none");
+    // "+966" reads plus first in both directions, and the divider stays between the addon and the value.
+    const start = control.locator(".msh-field__addon").first();
+    const plusIsLeft = await start.evaluate((el) => {
+      const text = (el.querySelector("bdi") ?? el).firstChild!;
+      const at = (i: number) => {
+        const range = document.createRange();
+        range.setStart(text, i);
+        range.setEnd(text, i + 1);
+        return range.getBoundingClientRect().left;
+      };
+      return at(0) < at(1);
+    });
+    expect(plusIsLeft, locale).toBe(true);
+    const divider = await start.evaluate((el) => {
+      const s = getComputedStyle(el);
+      return [s.borderLeftWidth, s.borderRightWidth];
+    });
+    expect(divider, locale).toEqual(startIsLeft ? ["0px", "1px"] : ["1px", "0px"]);
   }
 });
 

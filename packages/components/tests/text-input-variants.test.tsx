@@ -60,6 +60,15 @@ describe("TextInput appearance and addons", () => {
     expect(screen.getByRole("textbox", { name: "المبلغ" })).toBeTruthy();
   });
 
+  it("isolates addon text so its direction comes from the text, not the page", () => {
+    const { container } = render(<TextInput label="الجوال" addonStart="+966" addonEnd="ر.س" />);
+    const addons = [...container.querySelectorAll(".msh-field__addon")];
+    expect(addons.map((a) => a.firstElementChild?.tagName)).toEqual(["BDI", "BDI"]);
+    expect(addons.map((a) => a.textContent)).toEqual(["+966", "ر.س"]);
+    // The addon itself keeps the page direction, so its divider stays next to the value.
+    addons.forEach((a) => expect(a.hasAttribute("dir")).toBe(false));
+  });
+
   it("still forwards the ref to the input and accepts typing", async () => {
     const ref = createRef<HTMLInputElement>();
     render(<TextInput ref={ref} label="الجوال" addonStart="+966" />);
