@@ -17,10 +17,10 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-FRM-005 | Switch | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-006 | Number Input | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-007 | Dropdown Input | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
-| DGA-FRM-008 | Date Picker | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-FRM-009 | File Upload | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FRM-008 | Date Picker | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
+| DGA-FRM-009 | File Upload | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
 | DGA-FRM-010 | Slider | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-FRM-011 | Progress Indicator (Steps) | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FRM-011 | Progress Indicator (Steps) | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
 | DGA-FRM-012 | Search Box | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-013 | Tags | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-06 |
 | DGA-FRM-014 | Filtration | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
@@ -34,7 +34,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-DSP-008 | Digital Stamp | official-component | Blocked | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-DSP-009 | Avatar | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-DSP-010 | Metric | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-DSP-011 | Table | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-DSP-011 | Table | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
 | DGA-DSP-012 | Content Switcher | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-DSP-013 | Charts | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-DSP-014 | Structured List | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
@@ -44,8 +44,8 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-FDB-005 | Tooltip | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-06 |
 | DGA-FDB-006 | Rating | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-STS-001 | Loading | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-STS-002 | Progress Bar | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-STS-003 | Radial Stepper | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-STS-002 | Progress Bar | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
+| DGA-STS-003 | Radial Stepper | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
 | DGA-STS-004 | Skeleton | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-NAV-001 | Breadcrumb | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-06 |
 | DGA-NAV-002 | Menu | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-06 |
@@ -175,6 +175,33 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 Values read from the Figma export for components that are not built yet. They are inputs for the build, not claims of alignment.
 
 - DGA-ACT-003 Dropdown Menu: The Dropdown frame has variant properties Type (Icon, Button, Avatar) and Open. It appears to be the trigger for the same Menu list as DGA-NAV-002. Evidence only: it is not confirmed that the two rows are separate components.
+- DGA-FRM-008 Date Picker: Parts: Date Picker (RTL, Range, Picker), _Date field (RTL, State Default, Hovered, Pressed, Focused, Read-only, Disabled; Filled; Error; Size Large; Style Default, Filled Darker, Filled Lighter), Date cell (Selected, Today, Next/Prev month, State, Null), _Year Dropdown.
+- DGA-FRM-008 Date Picker: Field: 40px, white, 1px #9da4ae border, radius 4, padding 16, optional prefix, suffix and leading icon, placeholder "DD/MM/YY". The three styles match the field appearances already built. Helper text under the field reads "Date will automatically detect Hijri or Georgian date".
+- DGA-FRM-008 Date Picker: Popover: white, radius 8, padding 16, shadow 0 24 48 at 18% #101828, 424px wide. Month name 16/24 medium #161616 with a year dropdown, and two 40px previous and next buttons. Weekday row starts on Sunday ("Su" to "Sa", 16/24 #64748b).
+- DGA-FRM-008 Date Picker: Grid of 56px cells with a 48px round state layer. Date 16/24 regular #161616; hovered #e5e7eb, pressed #d2d6db; focus is a 2px #161616 square ring with radius 4. Selected: #1b8354 fill, white text (4.75:1), hovered #166a45. Today: 2px #1b8354 ring and bold #1b8354 text. Other-month days #6c737f; a selected other-month day fills #88d8ad with #14573a text (5.08:1). Disabled #9da4ae.
+- DGA-FRM-008 Date Picker: Range: cells between the ends get a #dff6e7 band, with half bands on the start and end cells.
+- DGA-FRM-008 Date Picker: Hidden but present: a second date line in each cell ("1/9", 12/18 #6c737f, white at 70% when selected), a second calendar, an input above the calendar, a quick options column ("QUICK OPTION" group with nine menu items) and an actions footer with a #cbd5e1 top border. The second date line is the dual Gregorian and Hijri display (inferred from the helper text, not labelled).
+- DGA-FRM-008 Date Picker: Open questions for the build (owner decision D5): the placeholder uses a two-digit year ("YY"), which is ambiguous across calendars; how auto-detection of Hijri versus Gregorian input works is not specified.
+- DGA-FRM-009 File Upload: Parts: _Drop Zone (State Default, Drag+hover, Disabled), _File (State Loading, Uploaded, Error), File Upload / Single (State Default, Disabled, Uploaded), File Upload / Multiple. All have RTL variants.
+- DGA-FRM-009 File Upload: Drop zone: fill #f3f4f6, 1px #d2d6db dashed border (10 on, 5 off), radius 4, padding 24, gap 24. It holds a 24px upload icon, lead text 16/24 medium #1f2a37, helper text 12/18 #384250 and a 32px button. Drag and hover: fill #f6fef9, 2px #067647 border, lead text #067647 (5.55:1). Disabled: no fill, #9da4ae border and text.
+- DGA-FRM-009 File Upload: File row: 36px, fill #f3f4f6, 1px #d2d6db border, radius 4, padding 8, a 20px status icon (spinner while loading, feedback icon on error), file name 14/20 medium #161616 and a 20px close button. Error: #b42318 border and a second row with the message 14/20 #ce281c (4.84:1 on #f3f4f6).
+- DGA-FRM-009 File Upload: Single: label, helper text 12/18 and a button (fill #0d121c); once uploaded the button is replaced by the file row. Multiple: drop zone above a list of file rows, gap 8.
+- DGA-FRM-009 File Upload: Inconsistency: the Single helper text is #64748b, a colour outside the grey scale the other components use (#384250, #6c737f). It passes at 4.76:1 on white.
+- DGA-FRM-009 File Upload: Sample helper text lists 2MB and .jpg, .png, .pdf; these are examples, and size and type limits would be props validated by the consumer, not the component alone.
+- DGA-FRM-011 Progress Indicator (Steps): _StepperBase variant properties: Status (Completed, Current, Upcoming; spelt "Upcomming"), Hover, Focused, Style (Circles, Dot). Progress Indicator: RTL, Alignment (Horizontal, Vertical), State, Hover, Focused.
+- DGA-FRM-011 Progress Indicator (Steps): Circle 32px: Completed fills #1b8354 with a 16px tick; Current has a 2px #1b8354 ring and the number 16/24 medium #1b8354 (#166a45 on hover); Upcoming has a 2px #d2d6db ring and the number in #d2d6db (#9da4ae on hover).
+- DGA-FRM-011 Progress Indicator (Steps): Dot style 16px: Completed solid #1b8354, Current white with a 4px #1b8354 ring, Upcoming white with a 2px #d2d6db ring.
+- DGA-FRM-011 Progress Indicator (Steps): Focus: 2px #161616 ring with a 1px white inner ring (3px outer on Current).
+- DGA-FRM-011 Progress Indicator (Steps): Step: the marker plus a 2px connector, #1b8354 after a completed step and #d2d6db otherwise; horizontal steps are 158px wide, vertical connectors run 96px. Title 16/24 #1f2a37 (medium when current), description 14/20 #384250; upcoming title and description #6c737f.
+- DGA-FRM-011 Progress Indicator (Steps): Contrast failure: the upcoming step number #d2d6db on white is 1.46:1 (2.51:1 on hover). It is text that tells the user which step is which, so the code cannot follow it; record a deviation when built.
+- DGA-FRM-011 Progress Indicator (Steps): Hover and focus variants imply that steps can be activated; whether a step is a link or a button, and whether upcoming steps are reachable, is not shown.
+- DGA-DSP-011 Table: Parts: Table (RTL, Alternating rows, Compact, Contained), Table Header, Table Header Cell (Type Default, Actions, Checkbox, Icon, Custom, Filter), Table Header Cell - Sort (State, Sort Off, Up, Down), Table Header Cell - Filter (State, Active), Table Row (RTL, Compact), Table Row Cell (Type Default, Link, Input field, Badge, Status, Switch, Feedback icon, Actions, Avatar/Image, Checkbox, Custom; Compact).
+- DGA-DSP-011 Table: Header row 48px, fill #f3f4f6, 1px #d2d6db border; header text 12/18 medium #384250. Cells padding 16 by 8, gap 8.
+- DGA-DSP-011 Table: Rows 64px (48px compact), cell text 16/24 #161616, a 1px #d2d6db divider under each row. Row backgrounds are hidden layers: alternate #f9fafb, hover #f3f4f6, selected #f3fcf6. Alternating rows switch the alternate layer on every second row.
+- DGA-DSP-011 Table: Contained: 1px #d2d6db border with radius 8 around the table. Not contained: no outer border.
+- DGA-DSP-011 Table: Sort and filter controls are 20px square, radius 4. Off: #f3f4f6, pressed #e5e7eb. Active (sorted up or down, or filter applied): #0d121c, hovered #1f2a37, pressed #4d5761. Focus 2px #161616 border.
+- DGA-DSP-011 Table: Accessibility note: the 20px sort and filter controls are below the 24px target size in WCAG 2.2 (2.5.8) unless the spacing exception applies; check when built.
+- DGA-DSP-011 Table: The sort control is separate from the header text in the drawing; whether the whole header is the sort button (the usual accessible pattern with aria-sort) is not shown.
 - DGA-FDB-004 Modal: Variant properties: RTL, Mobile. Parts: header (Center align), body (Content: Text or Placeholder), actions (Fill container, Stack, Center align).
 - DGA-FDB-004 Modal: Desktop 600px wide, mobile 320px wide. White fill, radius 8, padding 24, gap 8, shadow 0 32 64 at 14% #101828. The mobile actions row is 112px tall against 32px on desktop, which suggests stacked buttons (inferred, not read).
 - DGA-FDB-004 Modal: Unresolved: a Background overlay frame exists (1440x960) but its fill did not resolve in the export, so the scrim colour and opacity are unverified.
@@ -182,6 +209,16 @@ Values read from the Figma export for components that are not built yet. They ar
 - DGA-FDB-005 Tooltip: Box 240px wide, radius 4, padding 8, gap 8, optional 18px icon. Beak 28x6.
 - DGA-FDB-005 Tooltip: Light: white fill, title #1f2a37 12/18 semibold, text #384250 12/18 regular. Inverted: fill #1f2a37, title #f9fafb, text #f3f4f6.
 - DGA-FDB-005 Tooltip: Shadow: 0 4 6 at 3% plus 0 12 16 at 8%, colour #101828.
+- DGA-STS-002 Progress Bar: Progress Bar variant properties: RTL, Size (Small, Medium, Large), Style (Primary, Neutral), Percentage (0% error, 20%, 50%, 100% success), Error, Success. Circular Progress Bar: RTL, Size (64, 80, 120, 160, 200px), Style (Primary, Neutral, Success, Error).
+- DGA-STS-002 Progress Bar: Linear bar 320px wide in the frames, with a label above and helper text below, gap 4. Track #f3f4f6, fully rounded. Heights: Small 4, Medium 8, Large 16. Large prints the percentage inside the filled part, 12px white, padding 8.
+- DGA-STS-002 Progress Bar: Fill: Primary #1b8354, Neutral #384250. Error fills the whole bar #d92d20 on a #d2d6db track with helper text #b42318 (6.57:1 on white). Success fills #079455 on #d2d6db with helper text #067647 (5.69:1).
+- DGA-STS-002 Progress Bar: Helper text 14/20 #384250 with a 16px feedback icon (12px text in Small).
+- DGA-STS-002 Progress Bar: Circular: an arc ring on a #f3f4f6 track, Primary #1b8354, with Error #d92d20 and Success variants. Ring thickness reads as the arc inner radius: 0.84 of the radius at 120px (about 10px), 0.88 at 64px (about 4px). The centre shows the value bold #384250 (14/20 at 64px up to 36/44 at 200px) and a label at 120px and larger; Error and Success replace the value with coloured label text.
+- DGA-STS-002 Progress Bar: Unresolved: the Small linear bar has no track fill in the export, unlike Medium and Large.
+- DGA-STS-003 Radial Stepper: Radial Stepper variant properties: RTL, Size (40, 48, 64, 80, 120px), Style (Primary, Neutral), On-Color. It combines a Circular Stepper ring with text. Circular Stepper: RTL, Style (Primary, Neutral, On-Color), Indicator (1 to 4 of 4), Size.
+- DGA-STS-003 Radial Stepper: Ring: track #e5e7eb, progress #1b8354 (Primary) or #161616 (Neutral) with a rounded end; on colour the track is white at 30% and the progress white. Ring inner radius 0.82 at 80px (about 7px thick). Centre text "2 of 4" bold #384250, 18/28 at 80px.
+- DGA-STS-003 Radial Stepper: Text beside the ring, gap 8: step title ("Step One", regular #1f2a37, 14/20 to 20/30 by size), description 14/20 #384250, then "Next:" 12/18 #6c737f (a "Previous:" line exists but is hidden).
+- DGA-STS-003 Radial Stepper: Inconsistency: title sizes do not follow one scale. Primary 120px uses 16/24 while Neutral and On-Color 120px use 20/30; at 40px Primary is 14/20 and the others 12px.
 - DGA-NAV-002 Menu: Menu list item variant properties: RTL, Trail element (None, Text, Icon, Button, Tag, Switch), State (Default, Hovered, Pressed, Selected, Focused, Disabled).
 - DGA-NAV-002 Menu: Item 225x40, radius 4, padding 8, gap 8, 24px leading icon, label 16/24 regular. Default text #161616. Hovered fill #f3f4f6, pressed #e5e7eb, selected fill #f3fcf6 with text #1b8354, focused 2px #161616 border, disabled text #9da4ae.
 - DGA-NAV-002 Menu: Container: white, 1px #d2d6db border, radius 8, shadow 0 24 48 at 18% #101828. It holds sections, each with a group label and a #cbd5e1 divider.
