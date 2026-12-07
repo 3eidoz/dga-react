@@ -58,8 +58,14 @@ export const content = {
     },
     tagLong: "طلب تجديد تصريح مزاولة النشاط التجاري لدى الجهة المختصة بانتظار استكمال المرفقات",
     tagIconOnly: "مقبول",
+    live: {
+      dangerBody: "لم تستجب الخدمة. حاول مرة أخرى بعد دقائق.",
+      saved: "حُفظت المسودة",
+    },
     inputs: {
-      phone: "رقم الهاتف",
+      // The +966 addon is hidden from screen readers, so the label carries the country code. U+2066 and U+2069
+      // isolate it as left to right; without them the Arabic line shows "966+".
+      phone: "رقم الهاتف (⁦+966⁩)",
       phoneHelp: "بدون الصفر الأول، مثال: 5XXXXXXXX",
       amount: "المبلغ بالريال السعودي",
       search: "ابحث في الخدمات",
@@ -162,8 +168,12 @@ export const content = {
     tagLong:
       "Commercial activity permit renewal request waiting for the remaining attachments to be uploaded",
     tagIconOnly: "Approved",
+    live: {
+      dangerBody: "The service did not respond. Try again in a few minutes.",
+      saved: "Draft saved",
+    },
     inputs: {
-      phone: "Phone number",
+      phone: "Phone number (+966)",
       phoneHelp: "Without the leading zero, for example 5XXXXXXXX",
       amount: "Amount in Saudi riyals",
       search: "Search services",

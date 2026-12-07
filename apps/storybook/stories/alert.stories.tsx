@@ -48,6 +48,35 @@ function Dismissible({ locale }: { locale: unknown }) {
 
 export const Dismiss: Story = { render: (_, { globals }) => <Dismissible locale={globals.locale} /> };
 
+// Both alerts appear only after a button press, so a screen reader should announce them without moving focus.
+// The assertive one is inserted with role="alert". The polite one goes into a role="status" container that
+// is on the page from the start, as the `announce` documentation asks. Each press inserts the alert again.
+function Live({ locale }: { locale: unknown }) {
+  const [failed, setFailed] = useState(0);
+  const [saved, setSaved] = useState(0);
+  const c = t(locale);
+  return (
+    <div style={{ display: "grid", gap: "1rem", justifyItems: "start" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+        <Button onClick={() => setFailed((n) => n + 1)}>{c.send}</Button>
+        <Button variant="secondary-outline" onClick={() => setSaved((n) => n + 1)}>
+          {c.save}
+        </Button>
+      </div>
+      {failed > 0 && (
+        <Alert key={failed} tone="danger" toneLabel={c.tones.danger} title={c.danger} announce="assertive">
+          {c.live.dangerBody}
+        </Alert>
+      )}
+      <div role="status">
+        {saved > 0 && <Alert key={saved} tone="success" toneLabel={c.tones.success} title={c.live.saved} />}
+      </div>
+    </div>
+  );
+}
+
+export const LiveAlerts: Story = { render: (_, { globals }) => <Live locale={globals.locale} /> };
+
 export const WhiteAndActions: Story = {
   render: (_, { globals }) => {
     const c = t(globals.locale);

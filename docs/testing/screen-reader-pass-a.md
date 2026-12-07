@@ -81,31 +81,32 @@ Story IDs go in the URL in section 1.
 
 ### Button
 
-Stories: `components-button--variants`, `components-button--new-styles`, `components-button--icons-and-sizes`, `components-button--destructive`, `components-button--on-color`.
+Stories: `components-button--variants`, `components-button--pending-on-press`, `components-button--new-styles`, `components-button--icons-and-sizes`, `components-button--destructive`, `components-button--on-color`.
 
-| ID    | Check                                               | Expected                                                                                                                       |
-| ----- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| BTN-1 | Each button in Variants.                            | Announced as a button with its visible text.                                                                                   |
-| BTN-2 | The disabled button in Variants.                    | Read as unavailable or dimmed in browse mode; Tab skips it.                                                                    |
-| BTN-3 | The last button in Variants (shown with a spinner). | Reachable with Tab, announced as a button with its visible name and as unavailable or dimmed. Activating it does nothing.      |
-| BTN-4 | The second row in NewStyles (selected buttons).     | Announced as toggle buttons and as pressed (VoiceOver may say "selected"). The first row: not pressed, or no toggle state.     |
-| BTN-5 | Icon-only buttons in IconsAndSizes.                 | Announced with the name "Details" (Arabic equivalent in `ar-SA`); the plus glyph is not read. The third one is pressed.        |
-| BTN-6 | Destructive story.                                  | Names are read as written. Destructive styling is visual only; the name must carry the meaning. Record whether each name does. |
+| ID    | Check                                               | Expected                                                                                                                                                                                                                         |
+| ----- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BTN-1 | Each button in Variants.                            | Announced as a button with its visible text.                                                                                                                                                                                     |
+| BTN-2 | The disabled button in Variants.                    | Read as unavailable or dimmed in browse mode; Tab skips it.                                                                                                                                                                      |
+| BTN-3 | The last button in Variants (shown with a spinner). | Reachable with Tab, announced as a button with its visible name and as unavailable or dimmed. Activating it does nothing.                                                                                                        |
+| BTN-4 | The second row in NewStyles (selected buttons).     | Announced as toggle buttons and as pressed (VoiceOver may say "selected"). The first row: not pressed, or no toggle state.                                                                                                       |
+| BTN-5 | Icon-only buttons in IconsAndSizes.                 | Announced with the name "Details" (Arabic equivalent in `ar-SA`); the plus glyph is not read. The third one is pressed.                                                                                                          |
+| BTN-6 | Destructive story.                                  | Names are read as written. Destructive styling is visual only; the name must carry the meaning. Record whether each name does.                                                                                                   |
+| BTN-7 | PendingOnPress: focus the button and activate it.   | "Submitting your request" (Arabic equivalent in `ar-SA`) is announced without moving focus, and the button reads as unavailable or dimmed. Activating it again in the next four seconds does nothing; then it returns to normal. |
 
 ### Text Input
 
 Stories: `components-textinput--states`, `components-textinput--appearances`, `components-textinput--addons`.
 
-| ID    | Check                                                 | Expected                                                                                                                                                                                                                                          |
-| ----- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| TXT-1 | First field in States.                                | Label, "required", the help text as a description, and the field type (edit text).                                                                                                                                                                |
-| TXT-2 | Second field in States (invalid, value 10234).        | Label, "invalid" or "invalid entry", the error message, and the value.                                                                                                                                                                            |
-| TXT-3 | Type digits into the national ID field in `ar-SA`.    | The field is left to right inside the Arabic page; digits are echoed as typed and read back in order.                                                                                                                                             |
-| TXT-4 | Disabled field.                                       | Read as unavailable or dimmed; Tab skips it.                                                                                                                                                                                                      |
-| TXT-5 | Appearances story.                                    | Each filled appearance announces the same as the outline one; appearance is visual only.                                                                                                                                                          |
-| TXT-6 | First field in Addons (phone with "+966" before it).  | Likely Fail, please confirm. The "+966" prefix is hidden from screen readers by design, and the component requires the label or description to say it. In this story neither mentions the country code, so a screen reader user does not hear it. |
-| TXT-7 | Second field in Addons (amount with "SAR" after it).  | The label says "Amount in Saudi riyals", so the currency is conveyed even though "SAR" is not read.                                                                                                                                               |
-| TXT-8 | Third field in Addons (search with a magnifier icon). | Label read; the icon is not.                                                                                                                                                                                                                      |
+| ID    | Check                                                 | Expected                                                                                                                                                                                                                                        |
+| ----- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TXT-1 | First field in States.                                | Label, "required", the help text as a description, and the field type (edit text).                                                                                                                                                              |
+| TXT-2 | Second field in States (invalid, value 10234).        | Label, "invalid" or "invalid entry", the error message, and the value.                                                                                                                                                                          |
+| TXT-3 | Type digits into the national ID field in `ar-SA`.    | The field is left to right inside the Arabic page; digits are echoed as typed and read back in order.                                                                                                                                           |
+| TXT-4 | Disabled field.                                       | Read as unavailable or dimmed; Tab skips it.                                                                                                                                                                                                    |
+| TXT-5 | Appearances story.                                    | Each filled appearance announces the same as the outline one; appearance is visual only.                                                                                                                                                        |
+| TXT-6 | First field in Addons (phone with "+966" before it).  | The label, "Phone number (+966)" or the Arabic equivalent, is read with the country code. The "+966" box itself is hidden from screen readers by design, so the label is the only place it is heard. Record how "+966" is spoken in each voice. |
+| TXT-7 | Second field in Addons (amount with "SAR" after it).  | The label says "Amount in Saudi riyals", so the currency is conveyed even though "SAR" is not read.                                                                                                                                             |
+| TXT-8 | Third field in Addons (search with a magnifier icon). | Label read; the icon is not.                                                                                                                                                                                                                    |
 
 ### Textarea
 
@@ -174,14 +175,16 @@ Story: `components-link--variants`.
 
 ### Alert
 
-Stories: `components-alert--tones`, `components-alert--white-and-actions`, `components-alert--dismiss`.
+Stories: `components-alert--tones`, `components-alert--white-and-actions`, `components-alert--dismiss`, `components-alert--live-alerts`.
 
-| ID   | Check                                       | Expected                                                                                                                                                                                                                                                                      |
-| ---- | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AL-1 | Read each alert in Tones.                   | The tone word comes first ("Information", "Success", "Warning", "Error", "Note", or the Arabic words), then the title and body. These alerts are static content, so they are not announced on their own when the page loads; that is intended.                                |
-| AL-2 | The alerts with actions in WhiteAndActions. | The two buttons are read after the message and reached with Tab after it.                                                                                                                                                                                                     |
-| AL-3 | The close button.                           | A button named "Close" (Arabic equivalent in `ar-SA`).                                                                                                                                                                                                                        |
-| AL-4 | Dismiss story: activate the close button.   | The alert disappears and a "Details" button replaces it. Record where focus lands and what is announced. If focus falls back to the top of the page or nothing is announced, record Fail; the component does not manage focus after dismissal and the fix would belong there. |
+| ID   | Check                                               | Expected                                                                                                                                                                                                                                                                      |
+| ---- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AL-1 | Read each alert in Tones.                           | The tone word comes first ("Information", "Success", "Warning", "Error", "Note", or the Arabic words), then the title and body. These alerts are static content, so they are not announced on their own when the page loads; that is intended.                                |
+| AL-2 | The alerts with actions in WhiteAndActions.         | The two buttons are read after the message and reached with Tab after it.                                                                                                                                                                                                     |
+| AL-3 | The close button.                                   | A button named "Close" (Arabic equivalent in `ar-SA`).                                                                                                                                                                                                                        |
+| AL-4 | Dismiss story: activate the close button.           | The alert disappears and a "Details" button replaces it. Record where focus lands and what is announced. If focus falls back to the top of the page or nothing is announced, record Fail; the component does not manage focus after dismissal and the fix would belong there. |
+| AL-5 | LiveAlerts: focus "Submit request" and activate it. | The error alert is announced straight away, interrupting other speech: the tone word, the title and the body. Focus stays on the button. Activate it again: it is announced again.                                                                                            |
+| AL-6 | LiveAlerts: focus "Save draft" and activate it.     | "Draft saved" with its tone word is announced once the screen reader is idle, without moving focus. Activate it again: it is announced again. If either press is silent, record Fail with the run.                                                                            |
 
 ### Tag
 
@@ -231,14 +234,9 @@ Stories: `components-breadcrumbs--trails`, `components-breadcrumbs--collapsed`.
 | BC-3 | Collapsed: the button between the first and the last items. | A button named with the expand label, for example "Show the full path".                                                                         |
 | BC-4 | Activate it.                                                | The hidden items appear and focus moves to the first link that was hidden. The screen reader reads that link.                                   |
 
-## 5. Not covered by the current stories
+## 5. Not covered by this pass
 
-Two checks in the accessibility strategy cannot be run on the stories as they are. Record them as Not tested unless the stories are extended first.
-
-- A live alert. `Alert` can announce itself with `announce="polite"` or `"assertive"`, but no story uses it, so there is nothing that appears after load.
-- The pending button announcement. Its live region announces "Submitting your request" only when the button changes to pending. The Variants story starts pending, so nothing changes; reading through it in browse mode, you may hear "Submitting your request" as plain text after the buttons, which is expected. The Playground story can toggle `isPending`, but it passes no `pendingLabel`, so it has no live region at all. A small story with a button that becomes pending when pressed would make this testable.
-
-Also out of scope here: 200% and 400% zoom, text spacing, Windows contrast themes and touch devices. They are separate manual checks in the accessibility strategy.
+Out of scope here: 200% and 400% zoom, text spacing, Windows contrast themes and touch devices. They are separate manual checks in the accessibility strategy.
 
 ## 6. Results template
 

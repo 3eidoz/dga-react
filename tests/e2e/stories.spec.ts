@@ -34,6 +34,8 @@ const stories = [
   "components-tag--sizes-and-shapes",
   "components-radio--unmatched-values",
   "components-radio--clearing-the-value",
+  "components-button--pending-on-press",
+  "components-alert--live-alerts",
 ];
 const locales = [
   { id: "ar-SA", dir: "rtl" },
@@ -120,6 +122,39 @@ test("a pending button does not react to hover", async ({ page, isMobile }) => {
   const pending = page.locator(".msh-button[data-pending]");
   await pending.hover();
   await expect(pending).toHaveCSS("background-color", "rgb(27, 131, 84)");
+});
+
+test("a button that becomes pending fills a live region that was already on the page", async ({ page }) => {
+  await open(page, "components-button--pending-on-press", "en");
+  const button = page.getByRole("button", { name: "Submit request" });
+  const status = page.getByRole("status");
+  // The region must exist, empty, before the change, or screen readers do not announce it.
+  await expect(status).toHaveCount(1);
+  await expect(status).toHaveText("");
+  // Keyboard, not click: WebKit does not focus a button on click.
+  await button.focus();
+  await page.keyboard.press("Enter");
+  await expect(status).toHaveText("Submitting your request");
+  await expect(button).toHaveAttribute("aria-disabled", "true");
+  await expect(button).toBeFocused();
+});
+
+test("live alerts appear after a press: assertive as role alert, polite inside a status region", async ({
+  page,
+}) => {
+  await open(page, "components-alert--live-alerts", "en");
+  const status = page.getByRole("status");
+  await expect(page.getByRole("alert")).toHaveCount(0);
+  await expect(status).toHaveText("");
+  await page.getByRole("button", { name: "Submit request" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("alert")).toContainText("Your request was not sent");
+  const save = page.getByRole("button", { name: "Save draft" });
+  await save.focus();
+  await page.keyboard.press("Enter");
+  await expect(status).toContainText("Draft saved");
+  // Announced without taking focus away from the control the user pressed.
+  await expect(save).toBeFocused();
 });
 
 test("link hover and pressed colours keep text contrast", async ({ page, isMobile }) => {

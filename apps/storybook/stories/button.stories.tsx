@@ -1,5 +1,6 @@
 import { Button } from "@mashrabiya-ui/components";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useEffect, useState } from "react";
 import { t } from "./content";
 
 const meta: Meta<typeof Button> = {
@@ -67,6 +68,25 @@ export const Variants: Story = {
     );
   },
 };
+
+// Starts idle and turns pending for four seconds when pressed, so the pending label's live region changes
+// while the page is open and a screen reader announces it. The Variants story starts pending, so it cannot.
+function PendingDemo({ locale }: { locale: unknown }) {
+  const [pending, setPending] = useState(false);
+  useEffect(() => {
+    if (!pending) return;
+    const timer = setTimeout(() => setPending(false), 4000);
+    return () => clearTimeout(timer);
+  }, [pending]);
+  const c = t(locale);
+  return (
+    <Button isPending={pending} pendingLabel={c.sending} onClick={() => setPending(true)}>
+      {c.send}
+    </Button>
+  );
+}
+
+export const PendingOnPress: Story = { render: (_, { globals }) => <PendingDemo locale={globals.locale} /> };
 
 const row = {
   display: "flex",
