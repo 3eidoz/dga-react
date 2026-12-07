@@ -403,6 +403,8 @@ Ranked by likelihood times impact. Likelihood and impact are my judgement, not m
 
 Reversal cost is relative and applies before any publication; everything gets more expensive after the first release.
 
+Owner answers, 2026-12-07: D1 keep the toggle first; D2 accept the DropdownInput cost as its own tier (about 65 kB gzip, the current ratchet) with no lighter build; D3 the manual screen reader pass runs before Wave 1. D4 to D9 are still open.
+
 **D1. ExpandableCard panel order.** The matrix already records the deviation and marks it "owner approval pending" (Verified at the Card row).
 
 | Option                                                             | Effect                                                                                                                                                                                                                       |
@@ -412,6 +414,8 @@ Reversal cost is relative and applies before any publication; everything gets mo
 | Follow Figma visually with CSS reordering, toggle first in the DOM | Rejected: visual order and focus order disagree (WCAG 1.3.2 and 2.4.3).                                                                                                                                                      |
 
 Recommendation: keep the current order, keep the deviation recorded under ADR 0004 and report it upstream. Reversal cost: low now (DOM order and CSS in one component and its contract line); breaking for consumers after release.
+
+Decided 2026-12-07: keep the current order.
 
 **D2. DropdownInput size (61.9 kB against under 20 kB).**
 
@@ -423,7 +427,11 @@ Recommendation: keep the current order, keep the deviation recorded under ADR 00
 
 Recommendation: accept the cost, do not plan a lighter build, and change the budget model to a shared overlay baseline plus an increment per component (section 5). Select, Popover, ListBox and positioning code are shared with Menu, Tooltip positioning, Date Picker and a later Combobox, so the 61.9 kB is paid once. Measured: the following components cost 0.8 to 5.4 kB over it, apart from Date Picker (51 kB). The caveat is a consumer who only needs one dropdown still pays the whole amount; document that. Reversal cost: low (a number and a script), and the spike found no avoidable composition: bundled locale strings are only 2.2 kB (3.6%).
 
+Decided 2026-12-07: accept the cost. Select-based components get their own tier of about 65 kB gzip, which is the current ratchet in `scripts/size-budgets.json`; no lighter build. The wider budget model is still D9.
+
 **D3. Manual screen reader pass timing.** Options: before Wave 1 (Pass A), at the end of Phase 3, or at Phase 6. Recommendation: Pass A before Wave 1, then per wave as in section 6. Cost to reverse: none, but skipping it makes Phase 3 build on unchecked behaviour, and the Phase 2 exit criterion stays open.
+
+Decided 2026-12-07: Pass A before Wave 1.
 
 **D4. Phase 3 scope.** Options: the 18 plus Skip Link proposed here; a smaller set (drop Table or Date Picker to Phase 4); or a larger set that adds Notification and Toast. Recommendation: the proposed set, with Wave 4 as the cut line. Reversal cost: low until work starts.
 

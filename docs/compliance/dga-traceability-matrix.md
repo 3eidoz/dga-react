@@ -141,7 +141,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-DSP-001 Accordion: behaviour comes from React Aria DisclosureGroup: one item open by default, allowsMultipleExpanded for several; no arrow-key movement between headers (the spec asks only for Tab, Enter and Space)
 - DGA-DSP-001 Accordion: the website lists role=button and aria-controls; the library provides them through the button and the panel link, and adds the heading wrapper
 - DGA-DSP-002 Card: Expandable and Selectable are separate components (ExpandableCard, SelectableCard), so that Card stays a server component
-- DGA-DSP-002 Card: ExpandableCard: Figma draws the revealed panel above the toggle row; here the toggle row comes first and the panel opens below it, so reading and Tab order follow the visual order (owner approval pending)
+- DGA-DSP-002 Card: ExpandableCard: Figma draws the revealed panel above the toggle row; here the toggle row comes first and the panel opens below it, so reading and Tab order follow the visual order (owner approved 2026-12-07, Phase 3 plan D1)
 - DGA-DSP-002 Card: ExpandableCard: the toggle is an icon button with a required accessible name; its border, hover fill and 2px focus ring are my reading of the export, which does not resolve the button style
 - DGA-DSP-002 Card: SelectableCard: the Figma export shows no selected styling beyond the checkbox, so none was added; the title is plain label text, not a heading; no pointer cursor change on the disabled state beyond not-allowed
 - DGA-DSP-002 Card: hover (#f9fafb), disabled fill (#e5e7eb) and border (#9da4ae) are read from the Figma variants; the focus state is drawn as an outside ring, not the 2px #161616 border in the export

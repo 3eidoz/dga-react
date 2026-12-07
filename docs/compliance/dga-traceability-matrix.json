@@ -572,7 +572,7 @@
       "docs": "Storybook",
       "deviations": [
         "Expandable and Selectable are separate components (ExpandableCard, SelectableCard), so that Card stays a server component",
-        "ExpandableCard: Figma draws the revealed panel above the toggle row; here the toggle row comes first and the panel opens below it, so reading and Tab order follow the visual order (owner approval pending)",
+        "ExpandableCard: Figma draws the revealed panel above the toggle row; here the toggle row comes first and the panel opens below it, so reading and Tab order follow the visual order (owner approved 2026-12-07, Phase 3 plan D1)",
         "ExpandableCard: the toggle is an icon button with a required accessible name; its border, hover fill and 2px focus ring are my reading of the export, which does not resolve the button style",
         "SelectableCard: the Figma export shows no selected styling beyond the checkbox, so none was added; the title is plain label text, not a heading; no pointer cursor change on the disabled state beyond not-allowed",
         "hover (#f9fafb), disabled fill (#e5e7eb) and border (#9da4ae) are read from the Figma variants; the focus state is drawn as an outside ring, not the 2px #161616 border in the export",

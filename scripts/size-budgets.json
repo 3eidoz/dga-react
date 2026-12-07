@@ -1,5 +1,5 @@
 {
-  "$comment": "Initial ratchet, 2026-12-06: each number is the measured gzip size plus 5% headroom, so a regression fails CI. These are not an approved budget policy (owner decision D9 in docs/plans/phase3-plan.md is open). indexMaxGzip is the roadmap cap of 25 kB at 60 components. Lower a number when a component shrinks; raise one only with a reason in the commit.",
+  "$comment": "Initial ratchet, 2026-12-06: each number is the measured gzip size plus 5% headroom, so a regression fails CI. These are not an approved budget policy (owner decision D9 in docs/plans/phase3-plan.md is open), except that the owner accepted the DropdownInput tier of about 65 kB on 2026-12-07 (D2). indexMaxGzip is the roadmap cap of 25 kB at 60 components. Lower a number when a component shrinks; raise one only with a reason in the commit.",
   "baseline": "DropdownInput",
   "css": {
     "indexMaxGzip": 25000,

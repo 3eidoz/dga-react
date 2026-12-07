@@ -25,9 +25,17 @@ Development dependency advisories on 2026-12-03: cross-spawn 7.0.6 through ESLin
 | Input border deviation                | approved (ADR 0004)                                                  |
 | React 18.3, package name `components` | keep both                                                            |
 
+## Decisions (owner, 2026-12-07, Phase 3 plan D1 to D3)
+
+| Topic                         | Decision                                                                                                                         |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| D1 ExpandableCard panel order | keep the toggle first and the panel below; the Figma deviation stays recorded in the matrix                                      |
+| D2 DropdownInput size         | accept it: components built on React Aria Select sit in their own tier of about 65 kB gzip, ratcheted as today; no lighter build |
+| D3 Screen reader pass         | manual pass on the Phase 2 components before Wave 1 starts                                                                       |
+
 ## Still open
 
-Send the DGA request; reserve the npm scope and GitHub name; trademark search; manual screen reader pass.
+Send the DGA request; reserve the npm scope and GitHub name; trademark search; the manual screen reader pass (now a Wave 1 prerequisite, D3); Phase 3 decisions D4 to D9.
 
 ## Phase 2
 
