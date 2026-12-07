@@ -3,5 +3,14 @@ packages:
   - apps/*
 # Quarantine new releases for a week. Do not add exclusions without a reviewed reason.
 minimumReleaseAge: 10080
+# Development-only overrides for glob and minimatch advisories (GHSA-c6wh-w8c3-cv3g, GHSA-qxr8-q827-836c,
+# GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4). Both parents still pin glob 13, which has no patched release.
+# Remove each line once its parent allows the fixed version on its own.
+overrides:
+  # Storybook 10 asks for 0.7.x, which uses glob 13; 0.9.1 replaces glob with tinyglobby, with no breaking change listed.
+  "@storybook/react-vite>@joshwooding/vite-plugin-react-docgen-typescript": ^0.9.1
+  # Style Dictionary reaches glob through this mirror, which asks for ^13. glob 14 keeps the same exports;
+  # it drops only the `debug` option, which Style Dictionary does not pass.
+  "@bundled-es-modules/glob>glob": ^14.0.7
 allowBuilds:
   esbuild: true # postinstall selects the platform binary used by Storybook

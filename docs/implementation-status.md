@@ -13,7 +13,7 @@ Recorded in the milestone report and reproducible with the commands in README.md
 ## Known gaps
 
 No manual screen reader testing; no visual regression; component variants listed in the matrix are missing; placeholder icons; no Changesets, SBOM, secret or code scanning; no Arabic Storybook documentation prose.
-Development dependency advisories on 2026-12-07: cross-spawn was updated from 7.0.6 to 7.1.2 through ESLint (lockfile only), which cleared the critical and both high findings. Five remain, all development tooling: four moderate and one low in glob and minimatch, through Storybook, Style Dictionary and ESLint. Production dependencies: none reported.
+Development dependency advisories on 2026-12-07: cross-spawn was updated from 7.0.6 to 7.1.2 through ESLint (lockfile only), which cleared the critical and both high findings. The four moderate glob and minimatch findings were fixed the same day with two overrides in `pnpm-workspace.yaml` (remove each once its parent allows the fixed version). One low finding remains: minimatch 11.0.9 through ESLint; 11.0.10 fixes it and clears the release quarantine at 19:39 UTC on 2026-12-07, so update it with `pnpm update minimatch -r --depth Infinity` after that. Production dependencies: none reported.
 
 ## Decisions (owner, 2026-12-03)
 
