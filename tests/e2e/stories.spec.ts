@@ -157,6 +157,19 @@ test("live alerts appear after a press: assertive as role alert, polite inside a
   await expect(save).toBeFocused();
 });
 
+test("closing an alert moves focus to the next control instead of the page", async ({ page }) => {
+  for (const [locale, close, next] of [
+    ["en", "Close", "Show the alert again"],
+    ["ar-SA", "إغلاق", "إظهار التنبيه مرة أخرى"],
+  ] as const) {
+    await open(page, "components-alert--dismiss", locale);
+    await page.getByRole("button", { name: close }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator(".msh-alert")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: next })).toBeFocused();
+  }
+});
+
 test("link hover and pressed colours keep text contrast", async ({ page, isMobile }) => {
   test.skip(isMobile, "no hover on touch devices");
   await open(page, "components-link--variants", "en");

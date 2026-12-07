@@ -10,7 +10,7 @@ const meta: Meta<typeof Alert> = {
     docs: {
       description: {
         component:
-          'Maps to the Figma "Inline Alert". Set `announce` only for messages that appear after load. Icons are placeholders, not the DGA icon set. `appearance="white"` keeps a white fill and a neutral title (Figma "Background Color: White"). `actions` takes buttons and sits under the message; on screens up to 40rem they stack at full width (Figma "Mobile"). Known deviations: placeholder icons; the 40rem breakpoint is my choice; the action buttons are whatever `Button`s the consumer passes.',
+          'Maps to the Figma "Inline Alert". Set `announce` only for messages that appear after load. When the close button removes the alert, focus moves to the next focusable element, or the previous one; focus something yourself in `onDismiss` to choose another target. Icons are placeholders, not the DGA icon set. `appearance="white"` keeps a white fill and a neutral title (Figma "Background Color: White"). `actions` takes buttons and sits under the message; on screens up to 40rem they stack at full width (Figma "Mobile"). Known deviations: placeholder icons; the 40rem breakpoint is my choice; the action buttons are whatever `Button`s the consumer passes.',
       },
     },
   },
@@ -35,14 +35,21 @@ export const Tones: Story = {
   },
 };
 
+// Closing the alert moves focus to the next control, the button below, instead of dropping it to the page.
 function Dismissible({ locale }: { locale: unknown }) {
   const [open, setOpen] = useState(true);
   const c = t(locale);
-  if (!open) return <Button onClick={() => setOpen(true)}>{c.more}</Button>;
   return (
-    <Alert title={c.info} onDismiss={() => setOpen(false)} dismissLabel={c.close}>
-      {c.infoBody}
-    </Alert>
+    <div style={{ display: "grid", gap: "1rem", justifyItems: "start" }}>
+      {open && (
+        <Alert title={c.info} onDismiss={() => setOpen(false)} dismissLabel={c.close}>
+          {c.infoBody}
+        </Alert>
+      )}
+      <Button variant="secondary-outline" onClick={() => setOpen(true)}>
+        {c.showAlert}
+      </Button>
+    </div>
   );
 }
 

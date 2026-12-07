@@ -5,7 +5,16 @@ import { cx } from "./cx.js";
 export type AlertTone = "info" | "success" | "warning" | "danger" | "neutral";
 
 type Dismiss =
-  | { onDismiss: () => void; /** Accessible name of the close button. */ dismissLabel: string }
+  | {
+      /**
+       * Called by the close button; remove the alert here. If focus is lost when the alert goes, it moves to the
+       * next focusable element after the alert, or the one before it. To send focus somewhere else, focus that
+       * element yourself in `onDismiss` or in an effect after the alert is removed.
+       */
+      onDismiss: () => void;
+      /** Accessible name of the close button. */
+      dismissLabel: string;
+    }
   | { onDismiss?: never; dismissLabel?: never };
 
 export type AlertProps = Omit<HTMLAttributes<HTMLDivElement>, "title"> &
@@ -57,6 +66,35 @@ function Glyph({ d }: { d: string }) {
   );
 }
 
+/**
+ * Removing the focused close button drops focus to the page, and screen readers then restart from the top.
+ * Collect the neighbours before the consumer removes the alert: the ones after it first, then the ones before it,
+ * nearest first. Once React has committed the removal (the timeout), focus the first that accepts focus, but
+ * only if focus was lost, so a consumer that moved focus itself keeps its choice. Calling focus() and checking
+ * it took is what skips disabled, hidden and inert elements.
+ */
+function dismissAndKeepFocus(button: HTMLButtonElement, onDismiss: () => void) {
+  const alert = button.closest(".msh-alert")!;
+  const after: HTMLElement[] = [];
+  const before: HTMLElement[] = [];
+  for (const el of document.querySelectorAll<HTMLElement>(
+    "a[href],button,input,select,textarea,[tabindex]",
+  )) {
+    if (el.tabIndex < 0 || alert.contains(el)) continue;
+    if (alert.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) after.push(el);
+    else before.unshift(el);
+  }
+  onDismiss();
+  setTimeout(() => {
+    const active = document.activeElement;
+    if (active && active !== document.body && (active !== button || button.isConnected)) return;
+    for (const el of [...after, ...before]) {
+      el.focus();
+      if (document.activeElement === el) return;
+    }
+  });
+}
+
 export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
   {
     tone = "info",
@@ -94,7 +132,12 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
         )}
       </div>
       {onDismiss && (
-        <button type="button" className="msh-alert__dismiss" aria-label={dismissLabel} onClick={onDismiss}>
+        <button
+          type="button"
+          className="msh-alert__dismiss"
+          aria-label={dismissLabel}
+          onClick={(event) => dismissAndKeepFocus(event.currentTarget, onDismiss)}
+        >
           <Glyph d="M7 7l10 10M17 7L7 17" />
         </button>
       )}

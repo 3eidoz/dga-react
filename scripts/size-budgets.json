@@ -16,8 +16,8 @@
       "maxIncrement": 1200
     },
     "Alert": {
-      "maxGzip": 1000,
-      "maxIncrement": 700
+      "maxGzip": 1300,
+      "maxIncrement": 900
     },
     "BreadcrumbItem": {
       "maxGzip": 900,

@@ -1,5 +1,7 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import axe from "axe-core";
+import { useState } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { Alert, Button } from "../src/index.js";
 
@@ -53,5 +55,58 @@ describe("Alert appearance and actions", () => {
       rules: { "color-contrast": { enabled: false }, region: { enabled: false } },
     });
     expect(result.violations.map((v) => v.id)).toEqual([]);
+  });
+});
+
+function Page({ withBefore = true, withAfter = true, focusBefore = false, keep = false }) {
+  const [open, setOpen] = useState(true);
+  return (
+    <>
+      {withBefore && <button id="before">قبل</button>}
+      {open && (
+        <Alert
+          title="إشعار"
+          dismissLabel="إغلاق"
+          onDismiss={() => {
+            if (focusBefore) document.getElementById("before")!.focus();
+            if (!keep) setOpen(false);
+          }}
+        >
+          <a href="#inside">داخل التنبيه</a>
+        </Alert>
+      )}
+      <button tabIndex={-1}>غير قابل للتنقل</button>
+      {withAfter && <button id="after">بعد</button>}
+    </>
+  );
+}
+
+const close = () => userEvent.click(screen.getByRole("button", { name: "إغلاق" }));
+
+describe("Alert focus after dismissal", () => {
+  it("moves focus to the next focusable element, skipping tabindex -1", async () => {
+    render(<Page />);
+    await close();
+    await waitFor(() => expect(document.activeElement?.id).toBe("after"));
+  });
+
+  it("falls back to the previous focusable element when nothing follows", async () => {
+    render(<Page withAfter={false} />);
+    await close();
+    await waitFor(() => expect(document.activeElement?.id).toBe("before"));
+  });
+
+  it("keeps the consumer's choice when onDismiss moves focus itself", async () => {
+    render(<Page focusBefore />);
+    await close();
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    expect(document.activeElement?.id).toBe("before");
+  });
+
+  it("leaves focus alone when the consumer keeps the alert", async () => {
+    render(<Page keep />);
+    await close();
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "إغلاق" }));
   });
 });
