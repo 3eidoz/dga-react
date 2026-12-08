@@ -49,7 +49,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-STS-004 | Skeleton | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-NAV-001 | Breadcrumb | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-06 |
 | DGA-NAV-002 | Menu | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-08 |
-| DGA-NAV-003 | Pagination | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
+| DGA-NAV-003 | Pagination | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-08 |
 | DGA-NAV-004 | Tabs | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
 | DGA-NAV-005 | Slideout Menu | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
 | DGA-SHL-001 | Navigation Header | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
@@ -83,7 +83,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | COM-007 | Empty State | specification-unavailable | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
 | COM-008 | Timeline | specification-unavailable | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
 | COM-009 | Popover | specification-unavailable | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
-| COM-010 | Skip Link | specification-unavailable | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| COM-010 | Skip Link | specification-unavailable | Implemented | P3 | not applicable | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-08 |
 | COM-011 | Language Switcher | specification-unavailable | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
 | COM-012 | Accessibility Controls | specification-unavailable | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
 
@@ -172,6 +172,10 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-NAV-001 Breadcrumb: hover and pressed use the existing Link colours, not Figma's lighter ones (the Link component already deviates, see its entry)
 - DGA-NAV-001 Breadcrumb: the separator is a CSS chevron mirrored with :dir(rtl), not the DGA arrow icon
 - DGA-NAV-001 Breadcrumb: the fold is opt-in: it needs expandLabel, so a trail never folds without an accessible name for the button; the fold limit is a prop (default 5)
+- DGA-NAV-003 Pagination: the Figma overflow item opens a list of hidden pages; here the ellipsis is decorative and hidden from assistive technology, because the first, last and neighbouring pages stay reachable
+- DGA-NAV-003 Pagination: previous and next are disabled buttons at either end in link mode too, so the Button disabled style applies and they leave the tab order
+- DGA-NAV-003 Pagination: Large Default reads medium weight in the export, which looks like a stray override; regular weight is used
+- DGA-NAV-003 Pagination: the Medium size is spelt "Meduim" in the file; the prop is md
 - COM-001 Password Input: No standalone component found in the Figma library; would ship as a labelled community extension
 - COM-002 Combobox: No standalone component found in the Figma library; would ship as a labelled community extension
 - COM-003 Multi-select: No standalone component found in the Figma library; would ship as a labelled community extension
@@ -181,6 +185,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - COM-007 Empty State: No standalone component found in the Figma library; would ship as a labelled community extension
 - COM-008 Timeline: No standalone component found in the Figma library; would ship as a labelled community extension
 - COM-009 Popover: No standalone component found in the Figma library; would ship as a labelled community extension
+- COM-010 Skip Link: no DGA design exists; styled from the primary action colour and labelled a community extension
 - COM-010 Skip Link: No standalone component found in the Figma library; would ship as a labelled community extension
 - COM-011 Language Switcher: No standalone component found in the Figma library; would ship as a labelled community extension
 - COM-012 Accessibility Controls: No standalone component found in the Figma library; would ship as a labelled community extension

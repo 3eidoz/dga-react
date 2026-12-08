@@ -1,0 +1,84 @@
+/* Pagination (DGA-NAV-003). Previous and next use the Button rules: load button.css too. */
+.msh-pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--msh-pagination-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.msh-pagination__page,
+.msh-pagination__ellipsis {
+  --_size: var(--msh-pagination-size-lg);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-inline-size: var(--_size);
+  block-size: var(--_size);
+  padding-inline: var(--msh-space-2);
+  border-radius: var(--msh-pagination-radius);
+  color: var(--msh-pagination-text);
+  font: inherit;
+  font-size: var(--msh-font-size-md);
+  line-height: var(--msh-font-line-height-md);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.msh-pagination[data-size="md"] :is(.msh-pagination__page, .msh-pagination__ellipsis) {
+  --_size: var(--msh-pagination-size-md);
+  padding-inline: calc(var(--msh-space-1) * 1.5);
+}
+
+.msh-pagination[data-size="sm"] :is(.msh-pagination__page, .msh-pagination__ellipsis) {
+  --_size: var(--msh-pagination-size-sm);
+  padding-inline: var(--msh-space-1);
+  font-size: var(--msh-font-size-sm);
+  line-height: var(--msh-font-line-height-sm);
+}
+
+button.msh-pagination__page {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.msh-pagination__page:hover {
+  background: var(--msh-pagination-hover);
+}
+
+.msh-pagination__page:focus-visible {
+  outline: var(--msh-border-width-thick) solid var(--msh-pagination-focus);
+  outline-offset: calc(-1 * var(--msh-border-width-thick));
+}
+
+/* Figma marks the current page with a bar only: no fill and no weight change. */
+.msh-pagination__page[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 50%;
+  inline-size: var(--msh-pagination-bar-width);
+  block-size: var(--msh-pagination-bar-height);
+  border-radius: var(--msh-radius-full);
+  background: var(--msh-pagination-current-bar);
+  translate: -50% 0;
+}
+
+[dir="rtl"] .msh-pagination__page[aria-current="page"]::after {
+  translate: 50% 0;
+}
+
+/* Arrows point along the reading direction. */
+[dir="rtl"] .msh-pagination__arrow svg {
+  scale: -1 1;
+}
+
+@media (forced-colors: active) {
+  .msh-pagination__page[aria-current="page"]::after {
+    background: CanvasText;
+  }
+}
