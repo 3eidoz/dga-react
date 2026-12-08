@@ -1,0 +1,173 @@
+/* Navigation header (DGA-SHL-001). */
+.msh-nav-header {
+  background: var(--msh-nav-header-background);
+  border-block-end: var(--msh-border-width-thin) solid var(--msh-nav-header-divider);
+  color: var(--msh-nav-header-text);
+}
+
+.msh-nav-header__content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--msh-space-4);
+  box-sizing: border-box;
+  max-inline-size: var(--msh-nav-header-max-inline-size);
+  min-block-size: var(--msh-nav-header-block-size);
+  margin-inline: auto;
+  padding-inline: var(--msh-space-8);
+}
+
+.msh-nav-header[data-full-width] .msh-nav-header__content {
+  max-inline-size: none;
+}
+
+.msh-nav-header__logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.msh-nav-header__nav {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.msh-nav-header__list {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.msh-nav-header__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--msh-space-1);
+  box-sizing: border-box;
+  min-block-size: var(--msh-nav-header-block-size);
+  padding: var(--msh-space-2) var(--msh-space-4);
+  border-radius: var(--msh-nav-header-radius);
+  color: inherit;
+  font-size: var(--msh-font-size-md);
+  font-weight: var(--msh-font-weight-medium);
+  line-height: var(--msh-font-line-height-md);
+  text-decoration: none;
+  outline: none;
+}
+
+.msh-nav-header__link:hover {
+  background: var(--msh-nav-header-hover);
+}
+
+.msh-nav-header__link:active {
+  background: var(--msh-nav-header-pressed);
+}
+
+.msh-nav-header__link[aria-current="page"] {
+  background: var(--msh-nav-header-current-background);
+  color: var(--msh-nav-header-current-text);
+  font-weight: var(--msh-font-weight-semibold);
+}
+
+.msh-nav-header__link[aria-current="page"]:hover {
+  background: var(--msh-nav-header-current-hover);
+}
+
+.msh-nav-header__link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--msh-space-2);
+  inset-block-end: 0;
+  block-size: var(--msh-nav-header-indicator-size);
+  border-radius: var(--msh-radius-full);
+  background: var(--msh-nav-header-indicator);
+}
+
+.msh-nav-header__link:focus-visible,
+.msh-nav-header__toggle:focus-visible {
+  outline: var(--msh-border-width-thick) solid var(--msh-nav-header-focus);
+  outline-offset: calc(-1 * var(--msh-border-width-thick));
+}
+
+.msh-nav-header__icon {
+  display: inline-flex;
+  flex: none;
+  inline-size: var(--msh-space-6);
+  block-size: var(--msh-space-6);
+}
+
+.msh-nav-header__icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.msh-nav-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--msh-space-2);
+  margin-inline-start: auto;
+}
+
+.msh-nav-header__toggle {
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--msh-space-10);
+  block-size: var(--msh-space-10);
+  padding: 0;
+  border: 0;
+  border-radius: var(--msh-nav-header-radius);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.msh-nav-header__toggle:hover {
+  background: var(--msh-nav-header-hover);
+}
+
+.msh-nav-header__toggle > svg {
+  inline-size: var(--msh-space-6);
+  block-size: var(--msh-space-6);
+}
+
+/* Figma breakpoint 600 to 960: the links move behind the menu button. */
+@media (max-width: 59.99rem) {
+  .msh-nav-header__toggle:not([hidden]) {
+    display: inline-flex;
+  }
+
+  .msh-nav-header__nav {
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  .msh-nav-header:has(.msh-nav-header__toggle[aria-expanded="false"]:not([hidden])) .msh-nav-header__nav {
+    display: none;
+  }
+
+  .msh-nav-header:has(.msh-nav-header__toggle[aria-expanded="true"]) .msh-nav-header__list {
+    flex-direction: column;
+    padding-block-end: var(--msh-space-4);
+  }
+
+  .msh-nav-header:has(.msh-nav-header__toggle[aria-expanded="true"]) .msh-nav-header__link {
+    min-block-size: var(--msh-space-12);
+  }
+}
+
+@media (max-width: 37.5rem) {
+  .msh-nav-header__content {
+    padding-inline: var(--msh-space-4);
+  }
+}
+
+@media (forced-colors: active) {
+  .msh-nav-header__link[aria-current="page"]::after {
+    background: CanvasText;
+  }
+}

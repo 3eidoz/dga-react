@@ -1,0 +1,7 @@
+# ADR 0009: Navigation shell and landmark model
+
+Status: accepted by the owner on 2026-12-08. Full reasoning: docs/plans/phase3-plan.md section 4.
+**Decision:** components render landmarks only where HTML gives them meaning: `header` (banner at body level), `nav`, `footer` (contentinfo at body level). The library does not render `main`; the page owns it and the Skip Link points at it. Every `nav` takes a required label prop, and the shell story checks that labels are unique. Site navigation uses the disclosure pattern (a button with `aria-expanded` and a list of links), never `role="menu"`, which stays with DropdownMenu. Table of Contents is a `nav` of in-page links with `aria-current="location"`. Target size (WCAG 2.5.8) is checked per component.
+**Figma findings (2026-12-08):** the public "Menu" set is the floating action list that DropdownMenu already renders, so DGA-NAV-002 maps to DropdownMenu and is not site navigation. "Slideout Menu" (a side panel with a titled header, an actions row and grouped rows) and "Nav Drawer" (navigation items with levels and a logo header) are different sets, so they are built as two components on the Modal base.
+**Tradeoffs:** not rendering `main` is one more thing consumers can get wrong; a `PageShell` is deferred to Phase 4 patterns.
+**Consequences:** the markup and classes of the shell parts join the style contract, which is hard to reverse after publication.

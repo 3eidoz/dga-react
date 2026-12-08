@@ -48,11 +48,11 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-STS-003 | Radial Stepper | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
 | DGA-STS-004 | Skeleton | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-NAV-001 | Breadcrumb | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-06 |
-| DGA-NAV-002 | Menu | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-08 |
+| DGA-NAV-002 | Menu | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-08 |
 | DGA-NAV-003 | Pagination | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-08 |
 | DGA-NAV-004 | Tabs | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-08 |
 | DGA-NAV-005 | Slideout Menu | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
-| DGA-SHL-001 | Navigation Header | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
+| DGA-SHL-001 | Navigation Header | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-08 |
 | DGA-SHL-002 | Navigation Drawer | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
 | DGA-SHL-003 | Table of Contents | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-08 |
 | DGA-SHL-004 | Second Navigation Header | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
@@ -172,6 +172,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-NAV-001 Breadcrumb: hover and pressed use the existing Link colours, not Figma's lighter ones (the Link component already deviates, see its entry)
 - DGA-NAV-001 Breadcrumb: the separator is a CSS chevron mirrored with :dir(rtl), not the DGA arrow icon
 - DGA-NAV-001 Breadcrumb: the fold is opt-in: it needs expandLabel, so a trail never folds without an accessible name for the button; the fold limit is a prop (default 5)
+- DGA-NAV-002 Menu: delivered as the list part of DropdownMenu (DGA-ACT-003); there is no separate Menu export
 - DGA-NAV-003 Pagination: the Figma overflow item opens a list of hidden pages; here the ellipsis is decorative and hidden from assistive technology, because the first, last and neighbouring pages stay reachable
 - DGA-NAV-003 Pagination: previous and next are disabled buttons at either end in link mode too, so the Button disabled style applies and they leave the tab order
 - DGA-NAV-003 Pagination: Large Default reads medium weight in the export, which looks like a stray override; regular weight is used
@@ -180,6 +181,10 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-NAV-004 Tabs: Flush showed no difference in the export and is not exposed
 - DGA-NAV-004 Tabs: the focus ring is 3px from the Figma reading, wider than the 2px used elsewhere in the library
 - DGA-NAV-004 Tabs: icons are consumer supplied; no DGA icon set
+- DGA-SHL-001 Navigation Header: the Header Sub-menu (mega menu) and Header Menu Item chevron are not built; links only
+- DGA-SHL-001 Navigation Header: below 960px Figma moves actions into a utility menu; the library keeps consumer actions in the row and they wrap
+- DGA-SHL-001 Navigation Header: Header Action is not a separate component; actions are consumer Button or Link elements
+- DGA-SHL-001 Navigation Header: no DGA logo or government identifier ships
 - DGA-SHL-003 Table of Contents: the RTL variants use 8px inline padding against 16px in LTR; 16px is used in both
 - DGA-SHL-003 Table of Contents: the guide line sits in the middle of its 16px column; its position inside the column was not read
 - DGA-SHL-003 Table of Contents: the current item uses aria-current=location, the value for a position within a page
@@ -256,7 +261,8 @@ Values read from the Figma export for components that are not built yet. They ar
 - DGA-NAV-002 Menu: Menu list item variant properties: RTL, Trail element (None, Text, Icon, Button, Tag, Switch), State (Default, Hovered, Pressed, Selected, Focused, Disabled).
 - DGA-NAV-002 Menu: Item 225x40, radius 4, padding 8, gap 8, 24px leading icon, label 16/24 regular. Default text #161616. Hovered fill #f3f4f6, pressed #e5e7eb, selected fill #f3fcf6 with text #1b8354, focused 2px #161616 border, disabled text #9da4ae.
 - DGA-NAV-002 Menu: Container: white, 1px #d2d6db border, radius 8, shadow 0 24 48 at 18% #101828. It holds sections, each with a group label and a #cbd5e1 divider.
-- DGA-NAV-002 Menu: 2026-12-08: the Menu list styling is implemented inside DropdownMenu (DGA-ACT-003). A standalone NAV-002 component waits on the open question about its meaning (plan Wave 1 item 5).
+- DGA-NAV-002 Menu: 2026-12-08: the Menu list styling is implemented inside DropdownMenu (DGA-ACT-003).
+- DGA-NAV-002 Menu: Decided 2026-12-08 (ADR 0009): the public Menu set is a floating list with group labels, dividers and a popover shadow, the same list DropdownMenu opens. NAV-002 is that action menu, not site navigation. Site navigation lives in the Nav Header and Nav Drawer sets.
 - DGA-NAV-003 Pagination: Pagination variant properties: RTL, Size (Small, Medium, Large; spelt "Meduim" in the file). _PaginationItem: State (Default, Hovered, Current Page, Focused, Opened), Size, Overflow.
 - DGA-NAV-003 Pagination: Items are square with radius 4: Large 40px (padding 8), Medium 32px (padding 6), Small 24px (padding 4). Gap 8. Page numbers 16/24 #161616, regular weight (Large Default reads medium weight, which looks like a stray override).
 - DGA-NAV-003 Pagination: Previous and next are Button instances at the ends of the row. Hovered fill #f3f4f6, focused 2px #161616 border.
@@ -274,6 +280,7 @@ Values read from the Figma export for components that are not built yet. They ar
 - DGA-NAV-005 Slideout Menu: Body padding 16, gap 16: an actions row (an outline button and a primary button), then groups separated by dividers. Group label 12/18 bold #1f2a37, gap 12, and rows that reuse the Menu list item (40px).
 - DGA-NAV-005 Slideout Menu: A custom 8px #d2d6db scroll thumb is drawn; the library would use native scrolling.
 - DGA-NAV-005 Slideout Menu: Unresolved: the header title reads 12/18 medium in LTR but 16/24 semibold in RTL, inside a 24px tall box; 16/24 semibold is the likely intent.
+- DGA-NAV-005 Slideout Menu: Decided 2026-12-08 (ADR 0009): Slideout Menu is not the Navigation Drawer. It is a side panel with a titled header, an actions row (outline and primary button) and grouped rows, closer to a filter or settings sheet; the drawer holds Nav Drawer Items with levels, a logo header and an Overlay option. Build them as two components on the Modal base.
 - DGA-SHL-001 Navigation Header: Parts: Nav Header (Breakpoint above 960, 600 to 960, below 600; Full-width), Header Menu Item (State, Selected), Header Action (State, Selected, Icon position Inline or Top, Icon only), Header Menu (the menu toggle; Opened, State), Nav Header Sub-Menu (Full width, Background Default or Dark green, Link style Text only, Simple icon, Boxed icon), Logo Placeholder (Size, Logo Position Side or Top).
 - DGA-SHL-001 Navigation Header: Bar 72px tall, white, padding 32 (16 below 600). A 1px #d2d6db bottom divider exists but is hidden. Above 960: logo, menu items and up to three actions. From 600 to 960: menu toggle, logo, one action and a utility menu. Below 600: menu toggle, logo with a government identifier, utility menu.
 - DGA-SHL-001 Navigation Header: Menu item and action: 72px tall, radius 4, padding 16 by 8, gap 4, 24px leading icon, optional chevron, label 16/24 medium #161616. Hovered #f3f4f6, pressed #e5e7eb, focused 2px #161616 border, disabled text #9da4ae.
@@ -281,6 +288,7 @@ Values read from the Figma export for components that are not built yet. They ar
 - DGA-SHL-001 Navigation Header: Inconsistency: a focused selected Header Action fills #14573a while a focused selected Header Menu Item keeps #1b8354.
 - DGA-SHL-001 Navigation Header: Sub-menu panel: white or #074d31, shadow 0 4 6 at 3% plus 0 12 16 at 8% #101828. Full width: padding 32, no radius. Contained: 1320px, radius 8, padding 24. Group labels 18/28 bold. Sub-menu items 64px tall, radius 8, padding 16 by 8, gap 16, label 16/24 medium #1f2a37; on dark green the label is white, hovered fill white at 20%, pressed 40%, focus border white.
 - DGA-SHL-001 Navigation Header: The logo is a placeholder slot (label #6c737f). The library would expose a slot and ship no logo.
+- DGA-SHL-001 Navigation Header: Read 2026-12-08: Nav Header 72px, white, 1px #d2d6db bottom divider, content 1664px with 32px inline padding (16px below 600). Breakpoints >960, 600 to 960, <600; below 960 a 40px Header Menu button replaces the links. Header Menu Item: padding 16 by 8, gap 4, radius 4, 24px icon, 16/24 medium #161616, hovered #f3f4f6, focused 2px #161616 border. Selected: fill #1b8354, label 16/24 semibold white, 6px #54c08a pill; hovered selected #166a45.
 - DGA-SHL-002 Navigation Drawer: Nav Drawer Item variant properties: RTL, State (Default, Hovered, Pressed, Focused, Selected, Disabled), Type (Link, Parent (Sub-menu), Divider), On Color, Level (1, 2), Expanded. Nav Drawer: Background Color (White, Gray, Green), Overlay. Nav Drawer Header: Background (Green, Gray).
 - DGA-SHL-002 Navigation Drawer: Drawer 256px wide. Header 72px, padding 32, #f9fafb (Gray) or #14573a (Green).
 - DGA-SHL-002 Navigation Drawer: Item 36px tall, radius 4, padding 16 by 8 (level 2 indents to 40), gap 8, 16px icon, 16px chevron on parents. Level 1 label 14/20 semibold #161616, level 2 regular. Hovered #f3f4f6, pressed #e5e7eb, focused 2px #161616 border, disabled text #9da4ae.

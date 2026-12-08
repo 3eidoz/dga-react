@@ -1135,20 +1135,22 @@
       "id": "DGA-NAV-002",
       "name": "Menu",
       "classification": "official-component",
-      "status": "Not started",
+      "status": "Implemented",
       "officialRef": null,
       "figmaRef": "Components Library / Menu",
       "priority": "P2",
-      "designFidelity": "figma read, not built",
-      "arabic": "no",
-      "english": "no",
-      "rtl": "no",
-      "ltr": "no",
-      "accessibility": "not assessed",
-      "responsive": "not assessed",
-      "tests": "none",
-      "docs": "none",
-      "deviations": [],
+      "designFidelity": "partial",
+      "arabic": "yes",
+      "english": "yes",
+      "rtl": "automated",
+      "ltr": "automated",
+      "accessibility": "automated only; manual screen reader testing pending",
+      "responsive": "320px fit automated",
+      "tests": "unit, browser",
+      "docs": "Storybook",
+      "deviations": [
+        "delivered as the list part of DropdownMenu (DGA-ACT-003); there is no separate Menu export"
+      ],
       "issues": [],
       "version": "PC 4.0.0 (site), Figma community export 2026-11-08",
       "lastVerified": "2026-12-08",
@@ -1156,7 +1158,8 @@
         "Menu list item variant properties: RTL, Trail element (None, Text, Icon, Button, Tag, Switch), State (Default, Hovered, Pressed, Selected, Focused, Disabled).",
         "Item 225x40, radius 4, padding 8, gap 8, 24px leading icon, label 16/24 regular. Default text #161616. Hovered fill #f3f4f6, pressed #e5e7eb, selected fill #f3fcf6 with text #1b8354, focused 2px #161616 border, disabled text #9da4ae.",
         "Container: white, 1px #d2d6db border, radius 8, shadow 0 24 48 at 18% #101828. It holds sections, each with a group label and a #cbd5e1 divider.",
-        "2026-12-08: the Menu list styling is implemented inside DropdownMenu (DGA-ACT-003). A standalone NAV-002 component waits on the open question about its meaning (plan Wave 1 item 5)."
+        "2026-12-08: the Menu list styling is implemented inside DropdownMenu (DGA-ACT-003).",
+        "Decided 2026-12-08 (ADR 0009): the public Menu set is a floating list with group labels, dividers and a popover shadow, the same list DropdownMenu opens. NAV-002 is that action menu, not site navigation. Site navigation lives in the Nav Header and Nav Drawer sets."
       ]
     },
     {
@@ -1255,30 +1258,36 @@
         "Panel 346px wide, #ffffff or #f3f4f6, with a 1px #d2d6db border on the inline edge. Header 78px, #f9fafb, padding 16, holding a close button, a 32px featured icon on #f3fcf6 and a title with a 12/18 #6c737f description.",
         "Body padding 16, gap 16: an actions row (an outline button and a primary button), then groups separated by dividers. Group label 12/18 bold #1f2a37, gap 12, and rows that reuse the Menu list item (40px).",
         "A custom 8px #d2d6db scroll thumb is drawn; the library would use native scrolling.",
-        "Unresolved: the header title reads 12/18 medium in LTR but 16/24 semibold in RTL, inside a 24px tall box; 16/24 semibold is the likely intent."
+        "Unresolved: the header title reads 12/18 medium in LTR but 16/24 semibold in RTL, inside a 24px tall box; 16/24 semibold is the likely intent.",
+        "Decided 2026-12-08 (ADR 0009): Slideout Menu is not the Navigation Drawer. It is a side panel with a titled header, an actions row (outline and primary button) and grouped rows, closer to a filter or settings sheet; the drawer holds Nav Drawer Items with levels, a logo header and an Overlay option. Build them as two components on the Modal base."
       ]
     },
     {
       "id": "DGA-SHL-001",
       "name": "Navigation Header",
       "classification": "official-component",
-      "status": "Not started",
+      "status": "Implemented",
       "officialRef": null,
       "figmaRef": "Components Library / Navigation Header",
       "priority": "P2",
-      "designFidelity": "figma read, not built",
-      "arabic": "no",
-      "english": "no",
-      "rtl": "no",
-      "ltr": "no",
-      "accessibility": "not assessed",
-      "responsive": "not assessed",
-      "tests": "none",
-      "docs": "none",
-      "deviations": [],
+      "designFidelity": "partial",
+      "arabic": "yes",
+      "english": "yes",
+      "rtl": "automated",
+      "ltr": "automated",
+      "accessibility": "automated only; manual screen reader testing pending",
+      "responsive": "960px collapse and 320px fit automated",
+      "tests": "unit, browser",
+      "docs": "Storybook",
+      "deviations": [
+        "the Header Sub-menu (mega menu) and Header Menu Item chevron are not built; links only",
+        "below 960px Figma moves actions into a utility menu; the library keeps consumer actions in the row and they wrap",
+        "Header Action is not a separate component; actions are consumer Button or Link elements",
+        "no DGA logo or government identifier ships"
+      ],
       "issues": [],
       "version": "PC 4.0.0 (site), Figma community export 2026-11-08",
-      "lastVerified": "2026-12-07",
+      "lastVerified": "2026-12-08",
       "figmaReadings": [
         "Parts: Nav Header (Breakpoint above 960, 600 to 960, below 600; Full-width), Header Menu Item (State, Selected), Header Action (State, Selected, Icon position Inline or Top, Icon only), Header Menu (the menu toggle; Opened, State), Nav Header Sub-Menu (Full width, Background Default or Dark green, Link style Text only, Simple icon, Boxed icon), Logo Placeholder (Size, Logo Position Side or Top).",
         "Bar 72px tall, white, padding 32 (16 below 600). A 1px #d2d6db bottom divider exists but is hidden. Above 960: logo, menu items and up to three actions. From 600 to 960: menu toggle, logo, one action and a utility menu. Below 600: menu toggle, logo with a government identifier, utility menu.",
@@ -1286,7 +1295,8 @@
         "Selected item: fill #1b8354, label 16/24 semibold white, hovered #166a45, pressed #104631, plus a 6px #54c08a rounded bar at the bottom. White on #1b8354 is 4.75:1.",
         "Inconsistency: a focused selected Header Action fills #14573a while a focused selected Header Menu Item keeps #1b8354.",
         "Sub-menu panel: white or #074d31, shadow 0 4 6 at 3% plus 0 12 16 at 8% #101828. Full width: padding 32, no radius. Contained: 1320px, radius 8, padding 24. Group labels 18/28 bold. Sub-menu items 64px tall, radius 8, padding 16 by 8, gap 16, label 16/24 medium #1f2a37; on dark green the label is white, hovered fill white at 20%, pressed 40%, focus border white.",
-        "The logo is a placeholder slot (label #6c737f). The library would expose a slot and ship no logo."
+        "The logo is a placeholder slot (label #6c737f). The library would expose a slot and ship no logo.",
+        "Read 2026-12-08: Nav Header 72px, white, 1px #d2d6db bottom divider, content 1664px with 32px inline padding (16px below 600). Breakpoints >960, 600 to 960, <600; below 960 a 40px Header Menu button replaces the links. Header Menu Item: padding 16 by 8, gap 4, radius 4, 24px icon, 16/24 medium #161616, hovered #f3f4f6, focused 2px #161616 border. Selected: fill #1b8354, label 16/24 semibold white, 6px #54c08a pill; hovered selected #166a45."
       ]
     },
     {

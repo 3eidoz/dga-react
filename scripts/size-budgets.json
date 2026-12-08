@@ -119,6 +119,14 @@
       "maxGzip": 31200,
       "maxIncrement": 4000
     },
+    "NavigationHeader": {
+      "maxGzip": 1100,
+      "maxIncrement": 700
+    },
+    "NavigationHeaderLink": {
+      "maxGzip": 700,
+      "maxIncrement": 500
+    },
     "Pagination": {
       "maxGzip": 1900,
       "maxIncrement": 1600
