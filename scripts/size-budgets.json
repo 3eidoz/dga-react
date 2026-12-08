@@ -91,6 +91,22 @@
       "maxGzip": 16700,
       "maxIncrement": 1300
     },
+    "Footer": {
+      "maxGzip": 500,
+      "maxIncrement": 300
+    },
+    "FooterGroup": {
+      "maxGzip": 500,
+      "maxIncrement": 300
+    },
+    "FooterLegal": {
+      "maxGzip": 500,
+      "maxIncrement": 300
+    },
+    "FooterNav": {
+      "maxGzip": 500,
+      "maxIncrement": 300
+    },
     "Link": {
       "maxGzip": 700,
       "maxIncrement": 500

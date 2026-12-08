@@ -56,7 +56,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-SHL-002 | Navigation Drawer | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
 | DGA-SHL-003 | Table of Contents | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
 | DGA-SHL-004 | Second Navigation Header | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
-| DGA-SHL-005 | Footer | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
+| DGA-SHL-005 | Footer | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-08 |
 | DGA-PAT-001 | Home template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-PAT-002 | Contact Us template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-PAT-003 | Form template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
@@ -176,6 +176,10 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-NAV-003 Pagination: previous and next are disabled buttons at either end in link mode too, so the Button disabled style applies and they leave the tab order
 - DGA-NAV-003 Pagination: Large Default reads medium weight in the export, which looks like a stray override; regular weight is used
 - DGA-NAV-003 Pagination: the Medium size is spelt "Meduim" in the file; the prop is md
+- DGA-SHL-005 Footer: the six-column grid is an auto-fill grid of equal columns, so the count follows the available width
+- DGA-SHL-005 Footer: composition only: links, icon buttons and logos are passed in; the library ships no logos, and the sample text is neutral because the Figma sample names DGA
+- DGA-SHL-005 Footer: each group gets a heading (level 2 by default) and a list, which Figma does not show
+- DGA-SHL-005 Footer: the Group Label stroke is read as a bottom rule
 - COM-001 Password Input: No standalone component found in the Figma library; would ship as a labelled community extension
 - COM-002 Combobox: No standalone component found in the Figma library; would ship as a labelled community extension
 - COM-003 Multi-select: No standalone component found in the Figma library; would ship as a labelled community extension

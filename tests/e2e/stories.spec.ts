@@ -42,6 +42,8 @@ const stories = [
   "components-pagination--sizes",
   "components-pagination--client-state",
   "components-skiplink--default",
+  "components-footer--default",
+  "components-footer--dark-green",
   "components-dropdownmenu--selection",
   "components-modal--centered",
   "components-tooltip--placements",
@@ -61,7 +63,7 @@ async function open(page: Page, story: string, locale: string) {
   await page.goto(`/iframe.html?id=${story}&viewMode=story&globals=locale:${locale};a11y.manual:!true`);
   await page
     .locator(
-      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-skip-link)",
+      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-skip-link, .msh-footer)",
     )
     .first()
     .waitFor();
@@ -550,6 +552,27 @@ test("the skip link appears on the first Tab and moves focus to the main landmar
   expect((await link.boundingBox())!.width).toBeGreaterThan(40);
   await page.keyboard.press("Enter");
   await expect(page.locator("#story-main")).toBeFocused();
+});
+
+test("footer: two columns below 600px, wrapping groups above, rules follow the tone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await open(page, "components-footer--dark-green", "ar-SA");
+  const groups = page.locator(".msh-footer__group");
+  const a = (await groups.nth(0).boundingBox())!;
+  const b = (await groups.nth(1).boundingBox())!;
+  const c = (await groups.nth(2).boundingBox())!;
+  expect(Math.abs(a.y - b.y)).toBeLessThan(1);
+  expect(c.y).toBeGreaterThan(a.y + a.height - 1);
+  await expect(page.locator(".msh-footer")).toHaveCSS("background-color", "rgb(7, 77, 49)");
+  await expect(page.locator(".msh-footer__title").first()).toHaveCSS(
+    "border-bottom-color",
+    "rgba(255, 255, 255, 0.3)",
+  );
+  await page.setViewportSize({ width: 1327, height: 800 });
+  const wide = await groups.evaluateAll(
+    (els) => new Set(els.map((e) => Math.round(e.getBoundingClientRect().y))).size,
+  );
+  expect(wide).toBe(1);
 });
 
 test("dropdown.css works with base.css alone, in either load order with the field rules", async ({

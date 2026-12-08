@@ -46,6 +46,16 @@ export {
   type DropdownMenuProps,
   type DropdownMenuSectionProps,
 } from "./dropdown-menu.js";
+export {
+  Footer,
+  FooterGroup,
+  FooterLegal,
+  FooterNav,
+  type FooterGroupProps,
+  type FooterLegalProps,
+  type FooterNavProps,
+  type FooterProps,
+} from "./footer.js";
 export { Link, type LinkProps, type LinkVariant } from "./link.js";
 export { safeUrl } from "./safe-url.js";
 export { Modal, type ModalProps } from "./modal.js";

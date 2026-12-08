@@ -1156,5 +1156,44 @@
       "$value": "3px",
       "$type": "dimension"
     }
+  },
+  "footer": {
+    "$description": "Read from the Figma Footer set (DGA-SHL-005).",
+    "background": {
+      "$value": "{color.neutral.100}",
+      "$type": "color"
+    },
+    "text": {
+      "$value": "{color.black}",
+      "$type": "color"
+    },
+    "rule": {
+      "$value": "{color.neutral.300}",
+      "$type": "color"
+    },
+    "dark-background": {
+      "$value": "{color.success.900}",
+      "$type": "color"
+    },
+    "dark-text": {
+      "$value": "{color.white}",
+      "$type": "color"
+    },
+    "dark-rule": {
+      "$value": "{color.alpha.white.30}",
+      "$type": "color"
+    },
+    "padding-inline": {
+      "$value": "{space.8}",
+      "$type": "dimension"
+    },
+    "padding-block": {
+      "$value": "2.5rem",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "3rem",
+      "$type": "dimension"
+    }
   }
 }
