@@ -3,7 +3,7 @@
   "baseline": "DropdownInput",
   "css": {
     "indexMaxGzip": 25000,
-    "baseMaxGzip": 4100,
+    "baseMaxGzip": 4600,
     "perFileMaxGzip": 2700
   },
   "components": {
@@ -146,6 +146,22 @@
     "SkipLink": {
       "maxGzip": 300,
       "maxIncrement": 200
+    },
+    "Tab": {
+      "maxGzip": 18700,
+      "maxIncrement": 2100
+    },
+    "TabList": {
+      "maxGzip": 18100,
+      "maxIncrement": 900
+    },
+    "TabPanel": {
+      "maxGzip": 12000,
+      "maxIncrement": 900
+    },
+    "Tabs": {
+      "maxGzip": 15600,
+      "maxIncrement": 900
     },
     "Tag": {
       "maxGzip": 600,

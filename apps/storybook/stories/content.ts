@@ -48,6 +48,17 @@ export const content = {
     close: "إغلاق",
     showAlert: "إظهار التنبيه مرة أخرى",
     alertActions: { details: "عرض التفاصيل", dismiss: "تجاهل" },
+    tabs: {
+      label: "تفاصيل الطلب",
+      tabs: ["البيانات", "المرفقات", "السجل", "الرسوم", "الملاحظات"],
+      panels: [
+        "رقم الطلب REF-2041، قُدِّم في 3 ديسمبر.",
+        "لا توجد مرفقات بعد.",
+        "استُلم الطلب ثم أُحيل إلى المراجعة.",
+        "لا رسوم على هذا الطلب.",
+        "لا توجد ملاحظات.",
+      ],
+    },
     footer: {
       nav: "روابط الموقع",
       groups: [
@@ -217,6 +228,17 @@ export const content = {
     close: "Close",
     showAlert: "Show the alert again",
     alertActions: { details: "View details", dismiss: "Dismiss" },
+    tabs: {
+      label: "Request details",
+      tabs: ["Details", "Attachments", "History", "Fees", "Notes"],
+      panels: [
+        "Request REF-2041, submitted on 3 December.",
+        "No attachments yet.",
+        "Received, then sent for review.",
+        "No fees for this request.",
+        "No notes.",
+      ],
+    },
     footer: {
       nav: "Site links",
       groups: [

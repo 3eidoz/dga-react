@@ -63,6 +63,16 @@ export { MashrabiyaProvider, type MashrabiyaProviderProps } from "./provider.js"
 export { Pagination, paginationRange, type PaginationProps } from "./pagination.js";
 export { Radio, RadioGroup, type RadioGroupProps, type RadioProps } from "./radio.js";
 export { SkipLink, type SkipLinkProps } from "./skip-link.js";
+export {
+  Tab,
+  TabList,
+  TabPanel,
+  Tabs,
+  type TabListProps,
+  type TabPanelProps,
+  type TabProps,
+  type TabsProps,
+} from "./tabs.js";
 export { Tag, type TagProps, type TagSize, type TagTone } from "./tag.js";
 export { Textarea, type TextareaProps } from "./textarea.js";
 export { Tooltip, type TooltipPlacement, type TooltipProps } from "./tooltip.js";

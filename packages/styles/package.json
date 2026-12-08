@@ -34,6 +34,7 @@
     "./pagination.css": "./dist/pagination.css",
     "./skip-link.css": "./dist/skip-link.css",
     "./footer.css": "./dist/footer.css",
+    "./tabs.css": "./dist/tabs.css",
     "./package.json": "./package.json"
   },
   "scripts": {

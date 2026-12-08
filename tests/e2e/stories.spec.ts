@@ -44,6 +44,8 @@ const stories = [
   "components-skiplink--default",
   "components-footer--default",
   "components-footer--dark-green",
+  "components-tabs--sizes",
+  "components-tabs--vertical",
   "components-dropdownmenu--selection",
   "components-modal--centered",
   "components-tooltip--placements",
@@ -63,7 +65,7 @@ async function open(page: Page, story: string, locale: string) {
   await page.goto(`/iframe.html?id=${story}&viewMode=story&globals=locale:${locale};a11y.manual:!true`);
   await page
     .locator(
-      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-skip-link, .msh-footer)",
+      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-skip-link, .msh-footer, .msh-tabs)",
     )
     .first()
     .waitFor();
@@ -574,6 +576,36 @@ test("footer: two columns below 600px, wrapping groups above, rules follow the t
   );
   expect(wide).toBe(1);
 });
+
+for (const { id, dir } of locales) {
+  test(`tabs ${id}: arrows follow the reading direction, indicator, list scrolls at 320px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await open(page, "components-tabs--sizes", id);
+    const tabs = page.locator(".msh-tabs").first();
+    const first = tabs.getByRole("tab").first();
+    await first.focus();
+    await page.keyboard.press(dir === "rtl" ? "ArrowLeft" : "ArrowRight");
+    const second = tabs.getByRole("tab").nth(1);
+    await expect(second).toBeFocused();
+    await expect(second).toHaveAttribute("aria-selected", "true");
+    const bar = await second.evaluate((el) => {
+      const a = getComputedStyle(el, "::after");
+      return { height: a.height, color: a.backgroundColor };
+    });
+    expect(bar).toEqual({ height: "3px", color: "rgb(27, 131, 84)" });
+    await expect(second).toHaveCSS("outline-width", "3px");
+    const list = tabs.getByRole("tablist");
+    expect(await list.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    // End selects the last enabled tab, skipping the disabled one, and scrolls it into view.
+    await page.keyboard.press("End");
+    const last = tabs.getByRole("tab").last();
+    await expect(last).toBeFocused();
+    await expect(last).toBeInViewport();
+  });
+}
 
 test("dropdown.css works with base.css alone, in either load order with the field rules", async ({
   page,
