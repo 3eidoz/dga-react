@@ -3,7 +3,7 @@
   "baseline": "DropdownInput",
   "css": {
     "indexMaxGzip": 25000,
-    "baseMaxGzip": 3200,
+    "baseMaxGzip": 3840,
     "perFileMaxGzip": 2700
   },
   "components": {
