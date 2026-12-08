@@ -251,6 +251,16 @@ the selected `.msh-tabs__panel[role=tabpanel]`.
 - focus is a 3px ring (`--msh-tabs-focus-width`) with a 1px white outer ring
 - non-React consumers must implement the tabs pattern (roving tab index, arrows reversed in RTL)
 
+## Table of contents
+
+`nav.msh-toc[aria-label]` containing `.msh-toc__header` (`.msh-toc__eyebrow`, `aria-hidden` because the label
+names the landmark; optional `.msh-toc__title`), then nested `ul.msh-toc__list > li > a.msh-toc__link`. The
+current link has `aria-current="location"`.
+
+- each nested list adds a 16px column (`--msh-toc-indent`) with a 2px guide line at its start
+- the current bar is `::before` (3px, green 600) at the start edge; CanvasText in forced colours
+- `TableOfContentsSpy` changes only `aria-current`; links stay plain in-page links
+
 ## Theming
 
 Override `--msh-*` variables on `:root` for a brand theme. To theme one subtree, override the variables the

@@ -1,0 +1,91 @@
+/* Table of contents (DGA-SHL-003). */
+.msh-toc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--msh-space-4);
+}
+
+.msh-toc__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--msh-space-2);
+}
+
+.msh-toc__eyebrow {
+  margin: 0;
+  color: var(--msh-toc-eyebrow);
+  font-size: var(--msh-font-size-sm);
+  font-weight: var(--msh-font-weight-medium);
+  line-height: var(--msh-font-line-height-sm);
+}
+
+.msh-toc__title {
+  margin: 0;
+  color: var(--msh-toc-title);
+  font-size: var(--msh-font-size-xl);
+  font-weight: var(--msh-font-weight-semibold);
+  line-height: var(--msh-font-line-height-xl);
+}
+
+.msh-toc__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each level below the first adds a 16px column holding a 2px guide line. */
+.msh-toc__list .msh-toc__list {
+  margin-inline-start: calc((var(--msh-toc-indent) - 2px) / 2);
+  padding-inline-start: calc((var(--msh-toc-indent) - 2px) / 2);
+  border-inline-start: 2px solid var(--msh-toc-guide);
+}
+
+.msh-toc__link {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  min-block-size: 2rem;
+  padding: calc(var(--msh-space-1) * 1.5) var(--msh-space-4);
+  border-radius: var(--msh-toc-radius);
+  color: var(--msh-toc-text);
+  font-size: var(--msh-font-size-sm);
+  line-height: var(--msh-font-line-height-sm);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.msh-toc__link:not([aria-current]):hover {
+  background: var(--msh-toc-hover);
+  color: var(--msh-toc-text-active);
+}
+
+.msh-toc__link:not([aria-current]):active {
+  background: var(--msh-toc-pressed);
+  color: var(--msh-toc-text-active);
+}
+
+.msh-toc__link:focus-visible {
+  outline: var(--msh-border-width-thick) solid var(--msh-toc-focus);
+  outline-offset: calc(-1 * var(--msh-border-width-thick));
+}
+
+.msh-toc__link[aria-current] {
+  color: var(--msh-toc-text-active);
+  font-weight: var(--msh-font-weight-semibold);
+}
+
+.msh-toc__link[aria-current]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 3px;
+  border-radius: var(--msh-radius-full);
+  background: var(--msh-toc-indicator);
+}
+
+@media (forced-colors: active) {
+  .msh-toc__link[aria-current]::before {
+    background: CanvasText;
+  }
+}

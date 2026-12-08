@@ -151,6 +151,14 @@
       "maxGzip": 18700,
       "maxIncrement": 2100
     },
+    "TableOfContents": {
+      "maxGzip": 700,
+      "maxIncrement": 500
+    },
+    "TableOfContentsSpy": {
+      "maxGzip": 1000,
+      "maxIncrement": 700
+    },
     "TabList": {
       "maxGzip": 18100,
       "maxIncrement": 900

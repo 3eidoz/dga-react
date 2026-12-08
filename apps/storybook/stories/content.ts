@@ -48,6 +48,19 @@ export const content = {
     close: "إغلاق",
     showAlert: "إظهار التنبيه مرة أخرى",
     alertActions: { details: "عرض التفاصيل", dismiss: "تجاهل" },
+    toc: {
+      label: "في هذه الصفحة",
+      title: "تجديد التصريح",
+      sections: [
+        { id: "about", label: "عن الخدمة", level: 1 },
+        { id: "who", label: "من يحق له التقديم", level: 2 },
+        { id: "docs", label: "المستندات المطلوبة", level: 3 },
+        { id: "steps", label: "خطوات التقديم", level: 1 },
+        { id: "fees", label: "الرسوم", level: 2 },
+        { id: "help", label: "المساعدة", level: 1 },
+      ],
+      body: "يوضح هذا القسم ما تحتاج إلى معرفته قبل المتابعة.",
+    },
     tabs: {
       label: "تفاصيل الطلب",
       tabs: ["البيانات", "المرفقات", "السجل", "الرسوم", "الملاحظات"],
@@ -228,6 +241,19 @@ export const content = {
     close: "Close",
     showAlert: "Show the alert again",
     alertActions: { details: "View details", dismiss: "Dismiss" },
+    toc: {
+      label: "On this page",
+      title: "Permit renewal",
+      sections: [
+        { id: "about", label: "About the service", level: 1 },
+        { id: "who", label: "Who can apply", level: 2 },
+        { id: "docs", label: "Documents you need", level: 3 },
+        { id: "steps", label: "How to apply", level: 1 },
+        { id: "fees", label: "Fees", level: 2 },
+        { id: "help", label: "Help", level: 1 },
+      ],
+      body: "This section explains what you need to know before you continue.",
+    },
     tabs: {
       label: "Request details",
       tabs: ["Details", "Attachments", "History", "Fees", "Notes"],

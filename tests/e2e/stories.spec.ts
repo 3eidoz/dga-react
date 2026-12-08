@@ -46,6 +46,7 @@ const stories = [
   "components-footer--dark-green",
   "components-tabs--sizes",
   "components-tabs--vertical",
+  "components-tableofcontents--static",
   "components-dropdownmenu--selection",
   "components-modal--centered",
   "components-tooltip--placements",
@@ -65,7 +66,7 @@ async function open(page: Page, story: string, locale: string) {
   await page.goto(`/iframe.html?id=${story}&viewMode=story&globals=locale:${locale};a11y.manual:!true`);
   await page
     .locator(
-      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-skip-link, .msh-footer, .msh-tabs)",
+      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-skip-link, .msh-footer, .msh-tabs, .msh-toc)",
     )
     .first()
     .waitFor();
@@ -604,6 +605,36 @@ for (const { id, dir } of locales) {
     const last = tabs.getByRole("tab").last();
     await expect(last).toBeFocused();
     await expect(last).toBeInViewport();
+  });
+}
+
+for (const { id, dir } of locales) {
+  test(`table of contents ${id}: follows the scroll, bar at the start edge, guide lines`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1024, height: 700 });
+    await open(page, "components-tableofcontents--follows-scroll", id);
+    const current = page.locator('.msh-toc__link[aria-current="location"]');
+    await expect(current).toHaveAttribute("href", "#about");
+    await page.evaluate(() => {
+      const top = document.getElementById("fees")!.getBoundingClientRect().top;
+      window.scrollBy(0, top - 10);
+    });
+    await expect(current).toHaveAttribute("href", "#fees");
+    const link = (await current.boundingBox())!;
+    const bar = await current.evaluate((el) => {
+      const b = getComputedStyle(el, "::before");
+      return { width: b.width, color: b.backgroundColor, left: b.left, right: b.right };
+    });
+    expect(bar.width).toBe("3px");
+    expect(bar.color).toBe("rgb(27, 131, 84)");
+    expect(dir === "ltr" ? bar.left : bar.right).toBe("0px");
+    expect(link.width).toBeGreaterThan(0);
+    const nested = page.locator(".msh-toc__list .msh-toc__list").first();
+    await expect(nested).toHaveCSS(dir === "ltr" ? "border-left-width" : "border-right-width", "2px");
+    // Following a link still moves focus to the heading, as plain in-page links do.
+    await page.locator('.msh-toc__link[href="#steps"]').click();
+    await expect(page.locator("#steps")).toBeFocused();
   });
 }
 

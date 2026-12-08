@@ -54,7 +54,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-NAV-005 | Slideout Menu | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
 | DGA-SHL-001 | Navigation Header | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
 | DGA-SHL-002 | Navigation Drawer | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
-| DGA-SHL-003 | Table of Contents | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
+| DGA-SHL-003 | Table of Contents | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-08 |
 | DGA-SHL-004 | Second Navigation Header | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
 | DGA-SHL-005 | Footer | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-08 |
 | DGA-PAT-001 | Home template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
@@ -180,6 +180,10 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-NAV-004 Tabs: Flush showed no difference in the export and is not exposed
 - DGA-NAV-004 Tabs: the focus ring is 3px from the Figma reading, wider than the 2px used elsewhere in the library
 - DGA-NAV-004 Tabs: icons are consumer supplied; no DGA icon set
+- DGA-SHL-003 Table of Contents: the RTL variants use 8px inline padding against 16px in LTR; 16px is used in both
+- DGA-SHL-003 Table of Contents: the guide line sits in the middle of its 16px column; its position inside the column was not read
+- DGA-SHL-003 Table of Contents: the current item uses aria-current=location, the value for a position within a page
+- DGA-SHL-003 Table of Contents: a level deeper than the previous item plus one is clamped, so the outline never skips a level
 - DGA-SHL-005 Footer: the six-column grid is an auto-fill grid of equal columns, so the count follows the available width
 - DGA-SHL-005 Footer: composition only: links, icon buttons and logos are passed in; the library ships no logos, and the sample text is neutral because the Figma sample names DGA
 - DGA-SHL-005 Footer: each group gets a heading (level 2 by default) and a list, which Figma does not show

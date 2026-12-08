@@ -1250,5 +1250,52 @@
       "$value": "3px",
       "$type": "dimension"
     }
+  },
+  "toc": {
+    "$description": "Read from the Figma Table of Contents set (DGA-SHL-003).",
+    "text": {
+      "$value": "{color.neutral.700}",
+      "$type": "color"
+    },
+    "text-active": {
+      "$value": "{color.black}",
+      "$type": "color"
+    },
+    "hover": {
+      "$value": "{color.neutral.100}",
+      "$type": "color"
+    },
+    "pressed": {
+      "$value": "{color.neutral.200}",
+      "$type": "color"
+    },
+    "indicator": {
+      "$value": "{color.green.600}",
+      "$type": "color"
+    },
+    "guide": {
+      "$value": "{color.neutral.300}",
+      "$type": "color"
+    },
+    "eyebrow": {
+      "$value": "{color.neutral.700}",
+      "$type": "color"
+    },
+    "title": {
+      "$value": "{color.neutral.800}",
+      "$type": "color"
+    },
+    "focus": {
+      "$value": "{color.black}",
+      "$type": "color"
+    },
+    "radius": {
+      "$value": "2px",
+      "$type": "dimension"
+    },
+    "indent": {
+      "$value": "1rem",
+      "$type": "dimension"
+    }
   }
 }
