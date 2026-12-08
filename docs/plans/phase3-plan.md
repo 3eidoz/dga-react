@@ -65,7 +65,7 @@ Wave 0 first. Waves 1 to 4 are sequential in their dependencies; items inside a 
 
 **Wave 0: spike and decisions (3 to 5 days, no components)**
 
-0.1 Extend `scripts/size.mjs` to measure candidates before any component exists (section 5). 0.2 Record Figma frame readings in the matrix for every Wave 1 row, then each later wave before it starts. 0.3 Accept or revise ADR candidates 0006 to 0008. 0.4 Owner decisions D1 to D4 (section 8). 0.5 Schedule the manual screen reader pass on Phase 2 components (section 6).
+0.1 Extend `scripts/size.mjs` to measure candidates before any component exists (section 5); done, see the spike report and `pnpm size`. 0.2 Record Figma frame readings in the matrix for every Wave 1 row, then each later wave before it starts. 0.3 Accept or revise ADR candidates 0006 to 0008. 0.4 Owner decisions D1 to D4 (section 8). 0.5 Schedule the manual screen reader pass on Phase 2 components (section 6).
 
 **Wave 1: overlay foundation (build first)**
 
@@ -318,7 +318,7 @@ Still not measured: our wrapper code and CSS for any Phase 3 component, `Expanda
 4. Print the difference from the previous commit's numbers in the job summary, so a 3 kB jump is visible before it hits a budget.
 5. Run the same script over `index.js` and per-component entries, to catch a barrel file that defeats tree shaking (`sideEffects: false` is set, Verified).
 
-Not built yet: none of this exists.
+Built: items 1 to 3 and 5 (`scripts/size.mjs` with `size-budgets.json`, run in CI). Item 4 is partial: `--compare` prints the change from an earlier `--json` file and the numbers go to the job summary, but CI does not yet fetch the previous commit's numbers to compare against.
 
 ### Should the budgets change?
 
