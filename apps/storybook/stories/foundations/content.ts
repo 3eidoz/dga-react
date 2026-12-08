@@ -49,7 +49,7 @@ const ar = {
     semanticNote: "ألوان لها معنى: النص والأسطح والحدود والإجراءات والتركيز.",
     palette: "لوحة الألوان",
     paletteNote:
-      "قيم ثابتة لا تتغيّر. الأخضر لون العلامة، والرمادي للنصوص والحدود، والأحمر والأصفر والأزرق تحمل معنى.",
+      "قيم ثابتة لا تتغيّر. الأخضر لون العلامة الأساسي، والذهبي والبنفسجي لونان ثانوي وثالث، والرمادي للنصوص والحدود، والأحمر والأصفر والأزرق تحمل معنى. ألوان alpha نسخ شفافة للطبقات والتراكب.",
     components: "ألوان المكوّنات",
     componentsNote: "ألوان يقرؤها مكوّن واحد. غيّرها لتخصيص ذلك المكوّن وحده.",
     onWhite: "مع الأبيض",
@@ -74,7 +74,7 @@ const ar = {
     border: "سماكة الحدود",
   },
   elevation: {
-    intro: "أربعة مستويات من الظل. استخدم الأعلى للعناصر التي تطفو فوق الصفحة فقط.",
+    intro: "سبعة مستويات من الظل. استخدم الأعلى للعناصر التي تطفو فوق الصفحة فقط، مثل النوافذ المنبثقة.",
   },
   icons: {
     intro:
@@ -105,9 +105,8 @@ const ar = {
     source: "قراءة لملف Foundations من كود المنصات (تصدير \u20662026-11-08\u2069) في \u20662026-12-08\u2069.",
     figmaName: "في Figma",
     color: [
-      "كل ألوان اللوحة الثلاثة والخمسين هنا تطابق لونًا أساسيًا في Figma بالقيمة نفسها.",
-      "تختلف الأسماء: green هنا هو Primary SA Flag، وsuccess هو Green، وwarning هو Yellow.",
-      "غير موجود بعد: عائلتا Secondary Gold وTertiary Lavender، و21 درجة إضافية من الرمادي والأحمر والأصفر والأخضر والأزرق، و40 لونًا شفافًا.",
+      "تضم اللوحة الآن كل الألوان الأساسية في Figma بالقيم نفسها: 98 لونًا و40 لونًا شفافًا.",
+      "تختلف الأسماء: green هنا هو Primary SA Flag، وsuccess هو Green، وwarning هو Yellow، وgold هو Secondary Gold، وlavender هو Tertiary Lavender.",
       "في Figma طبقة دلالية من 366 متغيّرًا بوضعين فاتح وداكن. المكتبة فيها 38 رمزًا دلاليًا ولا وضع داكن بعد (البند 7 في خارطة الطريق).",
     ],
     typography: [
@@ -120,8 +119,8 @@ const ar = {
       "التباعد يطابق Figma حتى 64px. في Figma أيضًا خطوة 6px وخطوات من 80px إلى 1920px للعروض، وحاويات بعرض أقصى 1280px وحشو 32px على سطح المكتب و16px على الجوال، وليست رموزًا هنا بعد.",
     ],
     elevation: [
-      "الظلال من xs إلى lg تطابق Figma تمامًا.",
-      "في Figma أيضًا ظلال xl و2xl و3xl وأربعة مستويات من تمويه الخلفية، وستحتاجها النوافذ المنبثقة في المرحلة الثالثة.",
+      "الظلال من xs إلى 3xl تطابق Figma تمامًا.",
+      "في Figma أيضًا أربعة مستويات من تمويه الخلفية (8 و16 و24 و40px)، وليست رموزًا بعد.",
     ],
     icons: [
       "ملف الأيقونات في Figma (تصدير \u20662026-11-08\u2069) فيه 4406 أيقونات، لكل منها نمط خطّي ونمط مصمت، في نحو ستين فئة.",
@@ -179,7 +178,7 @@ const en: typeof ar = {
     semanticNote: "Colours with a meaning: text, surfaces, borders, actions and focus.",
     palette: "Palette",
     paletteNote:
-      "Fixed values. Green is the brand colour, neutral is for text and borders, and red, yellow and blue carry meaning.",
+      "Fixed values. Green is the primary brand colour, gold and lavender the secondary and tertiary ones, neutral is for text and borders, and red, yellow and blue carry meaning. The alpha colours are translucent versions for overlays and layers.",
     components: "Component colours",
     componentsNote: "Colours read by one component. Change them to theme that component alone.",
     onWhite: "on white",
@@ -204,7 +203,8 @@ const en: typeof ar = {
     border: "Border width",
   },
   elevation: {
-    intro: "Four shadow levels. Keep the higher ones for elements that float above the page.",
+    intro:
+      "Seven shadow levels. Keep the higher ones for elements that float above the page, such as dialogs.",
   },
   icons: {
     intro:
@@ -235,9 +235,8 @@ const en: typeof ar = {
     source: "Reading of the Platforms Code Foundations file (export of 2026-11-08), made on 2026-12-08.",
     figmaName: "Figma",
     color: [
-      "All 53 palette colours here match a Figma primitive with the same value.",
-      "The names differ: green here is Primary SA Flag, success is Green and warning is Yellow.",
-      "Not in the library yet: the Secondary Gold and Tertiary Lavender families, 21 more steps of Neutral, Red, Yellow, Green and Blue, and 40 alpha colours.",
+      "The palette now holds every Figma primitive with the same values: 98 colours and 40 alpha colours.",
+      "The names differ: green here is Primary SA Flag, success is Green, warning is Yellow, gold is Secondary Gold and lavender is Tertiary Lavender.",
       "Figma has a semantic layer of 366 variables in light and dark modes. The library has 38 semantic tokens and no dark mode yet (roadmap backlog item 7).",
     ],
     typography: [
@@ -250,8 +249,8 @@ const en: typeof ar = {
       "Spacing matches Figma up to 64px. Figma also has a 6px step, steps from 80px to 1920px for widths, and containers (1280px maximum, 32px padding on desktop and 16px on mobile); these are not tokens here yet.",
     ],
     elevation: [
-      "Shadows xs to lg match Figma exactly.",
-      "Figma also has xl, 2xl and 3xl shadows and four backdrop blurs; the Phase 3 overlays will need them.",
+      "Shadows xs to 3xl match Figma exactly.",
+      "Figma also has four backdrop blurs (8, 16, 24 and 40px); these are not tokens yet.",
     ],
     icons: [
       "The Figma Icons file (export of 2026-11-08) has 4,406 icons, each in a stroke and a solid style, in about 60 categories.",

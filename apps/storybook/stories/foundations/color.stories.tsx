@@ -18,6 +18,9 @@ const dark = "#161616"; // --msh-color-black, the default text colour
 
 const palette = group("color");
 const families = [...new Set(palette.map((token) => token.path[1]!))];
+const alphaFamilies = [
+  ...new Set(palette.filter((token) => token.path[1] === "alpha").map((token) => token.path[2]!)),
+];
 const semantic = group("semantic");
 const semanticGroups = [...new Set(semantic.map((token) => token.path[1]!))];
 const components = componentGroups.map(
@@ -150,6 +153,14 @@ function ColorPage({ locale }: { locale: unknown }) {
               palette.filter((token) => token.path[1] === name && token.path.length === 3).sort(byStep),
             ),
           )}
+        {/* Translucent colours: color.alpha.<family>.<percent>. */}
+        {alphaFamilies.map((name) =>
+          block(
+            `alpha-${name}`,
+            `alpha.${name}`,
+            palette.filter((token) => token.path[1] === "alpha" && token.path[2] === name).sort(byStep),
+          ),
+        )}
       </section>
 
       <section aria-labelledby="sg-components">

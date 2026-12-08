@@ -68,15 +68,30 @@ const figmaFamilies: Record<string, string> = {
   blue: "Blue",
   warning: "Yellow",
   success: "Green",
+  gold: "Secondary-Gold",
+  lavender: "Tertiary-Lavendar", // spelt this way in the Figma file
+};
+// The brand step of a family carries "-primary" in its Figma name.
+const figmaPrimaryStep: Record<string, string> = { green: "600", gold: "600", lavender: "500" };
+// Alpha colours: Figma prefixes per family, including its capital A on yellow.
+const figmaAlpha: Record<string, string> = {
+  white: "alpha-white-",
+  black: "alpha-black-",
+  green: "alpha-600-primary-",
+  red: "alpha-red-",
+  warning: "Alpha-yellow-",
+  blue: "alpha-blue-",
+  success: "alpha-green-",
 };
 
 /** The Figma primitive a palette token copies, for example "Primary-SA-Flag/600-primary". */
 export function figmaName(token: Token): string | undefined {
   if (token.path[0] !== "color") return undefined;
-  const [, family, step] = token.path;
+  const [, family, step, alphaStep] = token.path;
+  if (family === "alpha") return figmaAlpha[step!] && `Alpha/${figmaAlpha[step!]}${alphaStep}`;
   if (step === undefined) return `Base/${family}`;
   const name = figmaFamilies[family!];
-  return name && `${name}/${step}${family === "green" && step === "600" ? "-primary" : ""}`;
+  return name && `${name}/${step}${figmaPrimaryStep[family!] === step ? "-primary" : ""}`;
 }
 
 /** Converts a rem value to pixels at the default 16px root size, for display only. */

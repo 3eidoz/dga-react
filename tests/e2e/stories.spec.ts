@@ -645,3 +645,40 @@ test("the icons page lists exactly the glyphs the components draw", async ({ pag
     await expect(page.locator(".sg-glyph .msh-breadcrumbs__separator")).toHaveCSS("transform", transform);
   }
 });
+
+test("the Figma palette additions and larger shadows reach the foundations pages", async ({ page }) => {
+  await open(page, "foundations-color-system--color-system", "en");
+  for (const token of ["--msh-color-gold-600", "--msh-color-lavender-500", "--msh-color-alpha-black-50"]) {
+    await expect(page.locator(`[data-token="${token}"]`)).toHaveCount(1);
+  }
+  await expect(page.locator('[data-token="--msh-color-gold-600"]')).toContainText(
+    "Secondary-Gold/600-primary",
+  );
+  await expect(page.locator('[data-token="--msh-color-alpha-warning-10"]')).toContainText(
+    "Alpha/Alpha-yellow-10",
+  );
+  await open(page, "foundations-elevation--elevation", "en");
+  await expect(page.locator('[data-token="--msh-shadow-3xl"] .sg-box')).toHaveCSS("box-shadow", /-12px/);
+});
+
+test("dates in Arabic text keep their order (year first, drawn on the left)", async ({ page }) => {
+  await open(page, "foundations-icons--icons", "ar-SA");
+  // Without direction isolates an RTL paragraph draws 2026-11-08 as 08-11-2026.
+  const order = await page.locator("[data-figma-note]").evaluate((note) => {
+    const found: boolean[] = [];
+    for (const el of note.querySelectorAll("p, li")) {
+      const node = el.firstChild!;
+      for (const m of node.textContent!.matchAll(/\d{4}-\d{2}-\d{2}/g)) {
+        const x = (start: number, end: number) => {
+          const range = document.createRange();
+          range.setStart(node, start);
+          range.setEnd(node, end);
+          return range.getBoundingClientRect().x;
+        };
+        found.push(x(m.index, m.index + 4) < x(m.index + 8, m.index + 10));
+      }
+    }
+    return found;
+  });
+  expect(order).toEqual([true, true, true]);
+});
