@@ -63,6 +63,8 @@ export { MashrabiyaProvider, type MashrabiyaProviderProps } from "./provider.js"
 export { Pagination, paginationRange, type PaginationProps } from "./pagination.js";
 export { Radio, RadioGroup, type RadioGroupProps, type RadioProps } from "./radio.js";
 export { SkipLink, type SkipLinkProps } from "./skip-link.js";
+export { TableOfContents, type TableOfContentsItem, type TableOfContentsProps } from "./table-of-contents.js";
+export { TableOfContentsSpy, type TableOfContentsSpyProps } from "./table-of-contents-spy.js";
 export {
   Tab,
   TabList,
