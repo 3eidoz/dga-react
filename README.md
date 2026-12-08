@@ -4,7 +4,7 @@ Unofficial React components aligned with the Saudi DGA Platforms Code design sys
 Mashrabiya UI is a working name that has not been through a trademark search.
 
 **Not affiliated with, endorsed by or maintained by the Saudi Digital Government Authority.**
-**Not published. Do not publish until the open decisions in [docs/implementation-status.md](docs/implementation-status.md) are closed.**
+**Not on npm.** Pre-release tarballs are attached to the [GitHub releases](https://github.com/3eidoz/mashrabiya-ui/releases). Open decisions, including the DGA permission request, are in [docs/implementation-status.md](docs/implementation-status.md).
 
 Status: architecture proof of concept (design tokens, Button, TextInput, Textarea, Checkbox, Radio, DropdownInput, Tag, Card, Accordion, Breadcrumbs, Link, Alert).
 Arabic: [README.ar.md](README.ar.md)
@@ -18,6 +18,25 @@ Arabic: [README.ar.md](README.ar.md)
 | `@mashrabiya-ui/components` | React components (peer: React 18.3 or 19)                                |
 
 All three are marked `private` so they cannot be published by accident.
+
+## Install a pre-release
+
+Each release attaches the three packages as tarballs. `styles` depends on `tokens`, so pin `tokens` to its tarball with `overrides` (npm) or `pnpm.overrides` (pnpm):
+
+```json
+{
+  "dependencies": {
+    "@mashrabiya-ui/components": "https://github.com/3eidoz/mashrabiya-ui/releases/download/v0.1.0/mashrabiya-ui-components-0.1.0.tgz",
+    "@mashrabiya-ui/styles": "https://github.com/3eidoz/mashrabiya-ui/releases/download/v0.1.0/mashrabiya-ui-styles-0.1.0.tgz",
+    "@mashrabiya-ui/tokens": "https://github.com/3eidoz/mashrabiya-ui/releases/download/v0.1.0/mashrabiya-ui-tokens-0.1.0.tgz"
+  },
+  "overrides": {
+    "@mashrabiya-ui/tokens": "https://github.com/3eidoz/mashrabiya-ui/releases/download/v0.1.0/mashrabiya-ui-tokens-0.1.0.tgz"
+  }
+}
+```
+
+Then import `@mashrabiya-ui/styles/index.css` once and use the components. Pre-releases may change without notice.
 
 ## Develop
 
