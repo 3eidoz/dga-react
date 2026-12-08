@@ -17,13 +17,14 @@ Development dependency advisories on 2026-12-07: cross-spawn was updated from 7.
 
 ## Decisions (owner, 2026-12-03)
 
-| Topic                                 | Decision                                                             |
-| ------------------------------------- | -------------------------------------------------------------------- |
-| Direction                             | new project                                                          |
-| Name                                  | neutral: Mashrabiya UI (ADR 0005); local folder is still `dga-react` |
-| DGA permission                        | draft prepared in governance/dga-permission-request.md, **not sent** |
-| Input border deviation                | approved (ADR 0004)                                                  |
-| React 18.3, package name `components` | keep both                                                            |
+| Topic                                 | Decision                                                                                                                                                                                               |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Direction                             | new project                                                                                                                                                                                            |
+| Name                                  | neutral: Mashrabiya UI (ADR 0005); local folder is still `dga-react`                                                                                                                                   |
+| DGA permission                        | draft prepared in governance/dga-permission-request.md, **not sent**                                                                                                                                   |
+| Input border deviation                | approved (ADR 0004)                                                                                                                                                                                    |
+| React 18.3, package name `components` | keep both                                                                                                                                                                                              |
+| Publication (2026-12-08)              | `main` pushed to the public github.com/3eidoz/mashrabiya-ui (first named `dga-react`, renamed the same day) before the DGA permission request was sent; the licensing gate is overridden, not resolved |
 
 ## Decisions (owner, 2026-12-07, Phase 3 plan D1 to D3)
 
@@ -35,7 +36,7 @@ Development dependency advisories on 2026-12-07: cross-spawn was updated from 7.
 
 ## Still open
 
-Send the DGA request; reserve the npm scope and GitHub name; trademark search; the manual screen reader pass (now a Wave 1 prerequisite, D3); Phase 3 decisions D4 to D9.
+Send the DGA request (the repository is already public); reserve the npm scope; trademark search; the manual screen reader pass (now a Wave 1 prerequisite, D3); Phase 3 decisions D4 to D9.
 
 ## Phase 2
 
