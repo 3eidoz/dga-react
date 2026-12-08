@@ -109,6 +109,29 @@
         "$value": "{color.white}",
         "$type": "color"
       }
+    },
+    "layer": {
+      "$description": "Stacking order for overlays (ADR 0006). Not read from Figma: the export has no z-index. Values leave gaps so a consumer can slot a layer between two.",
+      "sticky": {
+        "$value": 100,
+        "$type": "number"
+      },
+      "modal": {
+        "$value": 200,
+        "$type": "number"
+      },
+      "popover": {
+        "$value": 300,
+        "$type": "number"
+      },
+      "tooltip": {
+        "$value": 400,
+        "$type": "number"
+      },
+      "toast": {
+        "$value": 500,
+        "$type": "number"
+      }
     }
   }
 }

@@ -65,7 +65,7 @@ Wave 0 first. Waves 1 to 4 are sequential in their dependencies; items inside a 
 
 **Wave 0: spike and decisions (3 to 5 days, no components)**
 
-0.1 Extend `scripts/size.mjs` to measure candidates before any component exists (section 5); done, see the spike report and `pnpm size`. 0.2 Record Figma frame readings in the matrix for every Wave 1 row, then each later wave before it starts. 0.3 Accept or revise ADR candidates 0006 to 0008; accepted 2026-12-08 (docs/adr). 0.4 Owner decisions D1 to D4 (section 8). 0.5 Schedule the manual screen reader pass on Phase 2 components (section 6).
+0.1 Extend `scripts/size.mjs` to measure candidates before any component exists (section 5); done, see the spike report and `pnpm size`. 0.2 Record Figma frame readings in the matrix for every Wave 1 row, then each later wave before it starts. 0.3 Accept or revise ADR candidates 0006 to 0008; accepted 2026-12-08 (docs/adr). 0.4 Owner decisions D1 to D4 (section 8). 0.5 Schedule the manual screen reader pass on Phase 2 components (section 6). Revised by the owner on 2026-12-08: Wave 1 starts now and the pass runs alongside it, no longer before it (D3).
 
 **Wave 1: overlay foundation (build first)**
 

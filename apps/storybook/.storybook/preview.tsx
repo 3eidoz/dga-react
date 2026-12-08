@@ -6,7 +6,7 @@ import "@fontsource/ibm-plex-sans-arabic/600.css";
 import "@fontsource/ibm-plex-sans-arabic/700.css";
 import type { Preview } from "@storybook/react-vite";
 import { useEffect } from "react";
-import { I18nProvider } from "react-aria-components";
+import { MashrabiyaProvider } from "@mashrabiya-ui/components";
 
 function Frame({ locale, wide, children }: { locale: string; wide: boolean; children: React.ReactNode }) {
   const arabic = locale.startsWith("ar");
@@ -15,10 +15,10 @@ function Frame({ locale, wide, children }: { locale: string; wide: boolean; chil
     document.documentElement.dir = arabic ? "rtl" : "ltr";
   }, [locale, arabic]);
   return (
-    <I18nProvider locale={locale}>
+    <MashrabiyaProvider locale={locale}>
       {/* Foundations pages set `wide`: their swatch and token grids need more than a component column. */}
       <div style={{ maxInlineSize: wide ? "72rem" : "40rem", display: "grid", gap: "1rem" }}>{children}</div>
-    </I18nProvider>
+    </MashrabiyaProvider>
   );
 }
 

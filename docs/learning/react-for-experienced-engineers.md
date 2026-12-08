@@ -199,6 +199,22 @@ Pitfall: a docs page that hard-codes what the library ships is a second source o
 
 Exercise 16: add a dark-mode column to the colour page. Decide where the dark values come from (there are none yet: roadmap backlog item 7), how a reader switches modes, and what the contrast ratios should be computed against in each mode.
 
+## Milestone: overlay foundation (Phase 3 Wave 1)
+
+| Concept                           | Where                                       | Point                                                                                                                                                                      |
+| --------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Portals                           | `UNSTABLE_portalContainer` on `Popover`     | an overlay is rendered into another DOM node but stays in the React tree: context and events still flow from where it was written, while CSS inherits from where it lands  |
+| Context for a value, not state    | `OverlayContainerContext` in `provider.tsx` | a provider passes one element down; components read it with a hook. No store, no re-render storm, because the value changes once                                           |
+| `useState` as a ref callback      | `ref={setContainer}`                        | a `useRef` change does not re-render, so consumers would keep the body. Storing the element in state re-renders them once it exists                                        |
+| Wrapping an unstable upstream API | `useOverlayContainer()`                     | the `UNSTABLE_` prop appears in our code only next to that hook, so an upstream rename is a one-file change                                                                |
+| Defaults derived from a parent    | `useLocale()` inside `I18nProvider`         | direction comes from the locale unless a prop overrides it; the inner component exists because a hook reads the nearest provider above it, never one in the same component |
+| Slot props through `Focusable`    | `tooltip.tsx`                               | React Aria merges `onFocus`, `aria-describedby` and a ref into the child; the child must spread props onto its DOM node and forward the ref, or the tooltip never opens    |
+| A type narrower than the runtime  | `children as ReactElement<..., string>`     | `Focusable` is typed for DOM elements only, but works with any component that forwards; the cast is local, commented and covered by a test that checks `aria-describedby`  |
+
+Pitfall: a provider placed inside an element with `transform`, `filter` or `contain` traps `position: fixed`, so overlays rendered into it are positioned and clipped by that ancestor. Body mount avoids it, which is why the provider is optional.
+
+Exercise 17: render a `DropdownInput` inside `<div style="--msh-semantic-surface-default: lightyellow">`, once with and once without `MashrabiyaProvider`. Predict which popover turns yellow, then check in Storybook and explain using the two trees (React and DOM).
+
 ## Pitfalls
 
 A timer after an event is a window in which the page is wrong: `useTabStop` fixed the tab stops in a `setTimeout` after focus, and a fast second Tab ran inside that window (an intermittent Chromium failure, fixed on `fix/radio-tab-stop-flake`). Do the work in the event itself when the state it needs is already settled; defer only when it is not (form reset). A flaky test is usually a real race the test happens to be fast enough to hit, so reproduce it before you retry it. Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).
