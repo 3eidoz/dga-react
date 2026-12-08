@@ -8,7 +8,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-FRM-001 | Text Input | official-component | Partially aligned | P0 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
 | DGA-FDB-001 | Inline Alert | official-component | Partially aligned | P0 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
 | DGA-ACT-002 | Floating Button | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-ACT-003 | Dropdown Menu | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-06 |
+| DGA-ACT-003 | Dropdown Menu | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-08 |
 | DGA-ACT-004 | Link | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
 | DGA-ACT-005 | Chip | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-002 | Textarea | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
@@ -40,15 +40,15 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-DSP-014 | Structured List | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FDB-002 | Notification | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FDB-003 | Notification Toast | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-FDB-004 | Modal | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-06 |
-| DGA-FDB-005 | Tooltip | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-06 |
+| DGA-FDB-004 | Modal | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-08 |
+| DGA-FDB-005 | Tooltip | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-08 |
 | DGA-FDB-006 | Rating | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-STS-001 | Loading | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-STS-002 | Progress Bar | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
 | DGA-STS-003 | Radial Stepper | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
 | DGA-STS-004 | Skeleton | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-NAV-001 | Breadcrumb | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-06 |
-| DGA-NAV-002 | Menu | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-06 |
+| DGA-NAV-002 | Menu | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-08 |
 | DGA-NAV-003 | Pagination | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
 | DGA-NAV-004 | Tabs | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
 | DGA-NAV-005 | Slideout Menu | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
@@ -175,6 +175,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 Values read from the Figma export for components that are not built yet. They are inputs for the build, not claims of alignment.
 
 - DGA-ACT-003 Dropdown Menu: The Dropdown frame has variant properties Type (Icon, Button, Avatar) and Open. It appears to be the trigger for the same Menu list as DGA-NAV-002. Evidence only: it is not confirmed that the two rows are separate components.
+- DGA-ACT-003 Dropdown Menu: Re-read 2026-12-08: the "Dropdown" set (Type Icon 20x20, Button 110x40, Avatar 40x40; Open) is on "Internal Only Canvas". The public trigger is "Button-menu" on the Buttons page (Style, Size, State, RTL, Icon only, lead icon). Build the trigger from Button-menu and the list from the NAV-002 Menu; treating ACT-003 and NAV-002 as one Menu component remains an Assumption.
 - DGA-FRM-008 Date Picker: Parts: Date Picker (RTL, Range, Picker), _Date field (RTL, State Default, Hovered, Pressed, Focused, Read-only, Disabled; Filled; Error; Size Large; Style Default, Filled Darker, Filled Lighter), Date cell (Selected, Today, Next/Prev month, State, Null), _Year Dropdown.
 - DGA-FRM-008 Date Picker: Field: 40px, white, 1px #9da4ae border, radius 4, padding 16, optional prefix, suffix and leading icon, placeholder "DD/MM/YY". The three styles match the field appearances already built. Helper text under the field reads "Date will automatically detect Hijri or Georgian date".
 - DGA-FRM-008 Date Picker: Popover: white, radius 8, padding 16, shadow 0 24 48 at 18% #101828, 424px wide. Month name 16/24 medium #161616 with a year dropdown, and two 40px previous and next buttons. Weekday row starts on Sunday ("Su" to "Sa", 16/24 #64748b).
@@ -203,8 +204,9 @@ Values read from the Figma export for components that are not built yet. They ar
 - DGA-DSP-011 Table: Accessibility note: the 20px sort and filter controls are below the 24px target size in WCAG 2.2 (2.5.8) unless the spacing exception applies; check when built.
 - DGA-DSP-011 Table: The sort control is separate from the header text in the drawing; whether the whole header is the sort button (the usual accessible pattern with aria-sort) is not shown.
 - DGA-FDB-004 Modal: Variant properties: RTL, Mobile. Parts: header (Center align), body (Content: Text or Placeholder), actions (Fill container, Stack, Center align).
-- DGA-FDB-004 Modal: Desktop 600px wide, mobile 320px wide. White fill, radius 8, padding 24, gap 8, shadow 0 32 64 at 14% #101828. The mobile actions row is 112px tall against 32px on desktop, which suggests stacked buttons (inferred, not read).
-- DGA-FDB-004 Modal: Unresolved: a Background overlay frame exists (1440x960) but its fill did not resolve in the export, so the scrim colour and opacity are unverified.
+- DGA-FDB-004 Modal: Desktop 600px wide, mobile 320px wide. White fill, radius 8, padding 24, gap 8, shadow 0 32 64 spread -12 at 14% #101828. The mobile actions row is 112px tall against 32px on desktop, which suggests stacked buttons (inferred, not read).
+- DGA-FDB-004 Modal: Scrim (re-read 2026-12-08): the public Modal set (Modals page) has no overlay. Every "Background overlay" frame in the file (78, desktop 1440x960 and mobile 375x812) sits in the internal-only Modal sets and is a 16px background blur with no fill, so Figma gives no scrim colour or opacity. The colour is an Assumption until a reading exists.
+- DGA-FDB-004 Modal: A second Modal set (props Type, Breakpoint; 544px desktop, 343px mobile, radius 12, two-layer shadow) lives on "Internal Only Canvas"; it is not the reference.
 - DGA-FDB-005 Tooltip: Variant properties: RTL, Inverted (False, True), Beak placement (None, Top, Bottom, Left, Right), Beak alignment (Start, Center, End). The trigger frame "Help Icon" has Open, Placement (Top, Bottom, Left, Right) and Alignment (Start, Center, End).
 - DGA-FDB-005 Tooltip: Box 240px wide, radius 4, padding 8, gap 8, optional 18px icon. Beak 28x6.
 - DGA-FDB-005 Tooltip: Light: white fill, title #1f2a37 12/18 semibold, text #384250 12/18 regular. Inverted: fill #1f2a37, title #f9fafb, text #f3f4f6.

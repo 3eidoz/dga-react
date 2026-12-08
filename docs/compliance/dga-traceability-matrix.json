@@ -129,9 +129,10 @@
       "deviations": [],
       "issues": [],
       "version": "PC 4.0.0 (site), Figma community export 2026-11-08",
-      "lastVerified": "2026-12-06",
+      "lastVerified": "2026-12-08",
       "figmaReadings": [
-        "The Dropdown frame has variant properties Type (Icon, Button, Avatar) and Open. It appears to be the trigger for the same Menu list as DGA-NAV-002. Evidence only: it is not confirmed that the two rows are separate components."
+        "The Dropdown frame has variant properties Type (Icon, Button, Avatar) and Open. It appears to be the trigger for the same Menu list as DGA-NAV-002. Evidence only: it is not confirmed that the two rows are separate components.",
+        "Re-read 2026-12-08: the \"Dropdown\" set (Type Icon 20x20, Button 110x40, Avatar 40x40; Open) is on \"Internal Only Canvas\". The public trigger is \"Button-menu\" on the Buttons page (Style, Size, State, RTL, Icon only, lead icon). Build the trigger from Button-menu and the list from the NAV-002 Menu; treating ACT-003 and NAV-002 as one Menu component remains an Assumption."
       ]
     },
     {
@@ -909,7 +910,7 @@
       "classification": "official-component",
       "status": "Not started",
       "officialRef": null,
-      "figmaRef": "Components Library / Modal",
+      "figmaRef": "Components Library / Modals / Modal",
       "priority": "P2",
       "designFidelity": "figma read, not built",
       "arabic": "no",
@@ -923,11 +924,12 @@
       "deviations": [],
       "issues": [],
       "version": "PC 4.0.0 (site), Figma community export 2026-11-08",
-      "lastVerified": "2026-12-06",
+      "lastVerified": "2026-12-08",
       "figmaReadings": [
         "Variant properties: RTL, Mobile. Parts: header (Center align), body (Content: Text or Placeholder), actions (Fill container, Stack, Center align).",
-        "Desktop 600px wide, mobile 320px wide. White fill, radius 8, padding 24, gap 8, shadow 0 32 64 at 14% #101828. The mobile actions row is 112px tall against 32px on desktop, which suggests stacked buttons (inferred, not read).",
-        "Unresolved: a Background overlay frame exists (1440x960) but its fill did not resolve in the export, so the scrim colour and opacity are unverified."
+        "Desktop 600px wide, mobile 320px wide. White fill, radius 8, padding 24, gap 8, shadow 0 32 64 spread -12 at 14% #101828. The mobile actions row is 112px tall against 32px on desktop, which suggests stacked buttons (inferred, not read).",
+        "Scrim (re-read 2026-12-08): the public Modal set (Modals page) has no overlay. Every \"Background overlay\" frame in the file (78, desktop 1440x960 and mobile 375x812) sits in the internal-only Modal sets and is a 16px background blur with no fill, so Figma gives no scrim colour or opacity. The colour is an Assumption until a reading exists.",
+        "A second Modal set (props Type, Breakpoint; 544px desktop, 343px mobile, radius 12, two-layer shadow) lives on \"Internal Only Canvas\"; it is not the reference."
       ]
     },
     {
@@ -950,7 +952,7 @@
       "deviations": [],
       "issues": [],
       "version": "PC 4.0.0 (site), Figma community export 2026-11-08",
-      "lastVerified": "2026-12-06",
+      "lastVerified": "2026-12-08",
       "figmaReadings": [
         "Variant properties: RTL, Inverted (False, True), Beak placement (None, Top, Bottom, Left, Right), Beak alignment (Start, Center, End). The trigger frame \"Help Icon\" has Open, Placement (Top, Bottom, Left, Right) and Alignment (Start, Center, End).",
         "Box 240px wide, radius 4, padding 8, gap 8, optional 18px icon. Beak 28x6.",
@@ -1131,7 +1133,7 @@
       "deviations": [],
       "issues": [],
       "version": "PC 4.0.0 (site), Figma community export 2026-11-08",
-      "lastVerified": "2026-12-06",
+      "lastVerified": "2026-12-08",
       "figmaReadings": [
         "Menu list item variant properties: RTL, Trail element (None, Text, Icon, Button, Tag, Switch), State (Default, Hovered, Pressed, Selected, Focused, Disabled).",
         "Item 225x40, radius 4, padding 8, gap 8, 24px leading icon, label 16/24 regular. Default text #161616. Hovered fill #f3f4f6, pressed #e5e7eb, selected fill #f3fcf6 with text #1b8354, focused 2px #161616 border, disabled text #9da4ae.",
