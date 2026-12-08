@@ -65,7 +65,7 @@ Wave 0 first. Waves 1 to 4 are sequential in their dependencies; items inside a 
 
 **Wave 0: spike and decisions (3 to 5 days, no components)**
 
-0.1 Extend `scripts/size.mjs` to measure candidates before any component exists (section 5); done, see the spike report and `pnpm size`. 0.2 Record Figma frame readings in the matrix for every Wave 1 row, then each later wave before it starts. 0.3 Accept or revise ADR candidates 0006 to 0008. 0.4 Owner decisions D1 to D4 (section 8). 0.5 Schedule the manual screen reader pass on Phase 2 components (section 6).
+0.1 Extend `scripts/size.mjs` to measure candidates before any component exists (section 5); done, see the spike report and `pnpm size`. 0.2 Record Figma frame readings in the matrix for every Wave 1 row, then each later wave before it starts. 0.3 Accept or revise ADR candidates 0006 to 0008; accepted 2026-12-08 (docs/adr). 0.4 Owner decisions D1 to D4 (section 8). 0.5 Schedule the manual screen reader pass on Phase 2 components (section 6).
 
 **Wave 1: overlay foundation (build first)**
 
@@ -136,7 +136,7 @@ Notes behind the choices:
 
 ## 4. Architecture decisions (ADR candidates)
 
-Numbered from 0006, since 0001 to 0005 exist. Existing ADRs are short; these are fuller because they are proposals. None is accepted. Status for all: proposed, owner approval needed.
+Numbered from 0006, since 0001 to 0005 exist. Existing ADRs are short; these are fuller because they are proposals. 0006 to 0008 were accepted on 2026-12-08 and live in docs/adr; 0009 to 0012 are still proposed.
 
 ### ADR 0006 candidate: overlay and portal strategy
 
