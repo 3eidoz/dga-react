@@ -1,0 +1,129 @@
+/* Footer (DGA-SHL-005). Links and icon buttons are the Link and Button components: load their CSS too. */
+.msh-footer {
+  --_bg: var(--msh-footer-background);
+  --_fg: var(--msh-footer-text);
+  --_rule: var(--msh-footer-rule);
+  padding-inline: var(--msh-footer-padding-inline);
+  background: var(--_bg);
+  color: var(--_fg);
+}
+
+.msh-footer[data-tone="dark"] {
+  --_bg: var(--msh-footer-dark-background);
+  --_fg: var(--msh-footer-dark-text);
+  --_rule: var(--msh-footer-dark-rule);
+}
+
+.msh-footer__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--msh-footer-gap);
+  padding-block: var(--msh-footer-padding-block) var(--msh-space-6);
+}
+
+/* Figma: groups of equal width that wrap; six across at 1263px, two across below 600px. */
+.msh-footer__nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr));
+  gap: var(--msh-space-6);
+  padding-block: var(--msh-space-4) var(--msh-footer-padding-block);
+}
+
+.msh-footer__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--msh-space-2);
+  min-inline-size: 0;
+}
+
+.msh-footer__title {
+  margin: 0;
+  padding-block-end: var(--msh-space-2);
+  border-block-end: var(--msh-border-width-thin) solid var(--_rule);
+  color: inherit;
+  font-size: var(--msh-font-size-md);
+  font-weight: var(--msh-font-weight-medium);
+  line-height: var(--msh-font-line-height-md);
+}
+
+.msh-footer__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--msh-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.msh-footer__group[data-layout="inline"] .msh-footer__list {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.msh-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--msh-space-6);
+  padding-block: var(--msh-space-4);
+}
+
+.msh-footer__legal-main {
+  display: flex;
+  flex: 1 1 20rem;
+  flex-direction: column;
+  gap: var(--msh-space-10);
+  min-inline-size: 0;
+}
+
+.msh-footer__legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--msh-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.msh-footer__legal-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--msh-space-2);
+}
+
+.msh-footer__caption {
+  margin: 0;
+  font-size: var(--msh-font-size-sm);
+  font-weight: var(--msh-font-weight-semibold);
+  line-height: var(--msh-font-line-height-sm);
+}
+
+.msh-footer__logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--msh-space-4);
+  margin-inline-start: auto;
+}
+
+@media (max-width: 37.5rem) {
+  .msh-footer__content {
+    gap: var(--msh-space-10);
+  }
+
+  .msh-footer__nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .msh-footer__title {
+    font-weight: var(--msh-font-weight-semibold);
+  }
+}
+
+@media (forced-colors: active) {
+  .msh-footer {
+    border-block-start: var(--msh-border-width-thin) solid CanvasText;
+  }
+}

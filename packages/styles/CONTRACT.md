@@ -227,6 +227,17 @@ arrow inside `.msh-pagination__arrow`.
 `a.msh-skip-link[href^="#"]`, clipped to 1px until `:focus`, then fixed at the start corner above every layer.
 A community extension (COM-010), not a DGA design. The target needs `tabindex="-1"` unless it is focusable.
 
+## Footer
+
+`footer.msh-footer[data-tone="default|dark"] > .msh-footer__content`, holding `nav.msh-footer__nav[aria-label]`
+of `section.msh-footer__group[data-layout="stack|inline"]` (`.msh-footer__title` heading, then
+`ul.msh-footer__list`) and `.msh-footer__legal` (`.msh-footer__legal-main` with `ul.msh-footer__legal-links`
+and `.msh-footer__legal-info` holding `p.msh-footer__caption`, then the optional `.msh-footer__logos`).
+
+- groups are an auto-fill grid of equal columns (11rem minimum), two columns below 37.5rem
+- colours and spacing are `--msh-footer-*`; on `dark`, use on-colour links and buttons
+- `footer.css` needs `link.css` and `button.css` for its contents
+
 ## Theming
 
 Override `--msh-*` variables on `:root` for a brand theme. To theme one subtree, override the variables the

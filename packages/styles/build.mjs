@@ -29,6 +29,7 @@ for (const name of [
   "modal",
   "pagination",
   "skip-link",
+  "footer",
 ]) {
   const css = wrap("msh.components", await source(name));
   // Per-component files require base.css to be loaded first.

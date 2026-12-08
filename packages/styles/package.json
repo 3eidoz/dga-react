@@ -33,6 +33,7 @@
     "./menu.css": "./dist/menu.css",
     "./pagination.css": "./dist/pagination.css",
     "./skip-link.css": "./dist/skip-link.css",
+    "./footer.css": "./dist/footer.css",
     "./package.json": "./package.json"
   },
   "scripts": {
