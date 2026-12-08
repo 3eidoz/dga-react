@@ -20,6 +20,10 @@ Selected color, spacing, radius, type and shadow values, component dimensions an
 entered by hand from the Figma exports. No artwork, icons, fonts, documentation text, `.fig` files or DGA code.
 Whether even these values may be redistributed is unresolved. A request to DS-DGA@dga.gov.sa is drafted in ../governance/dga-permission-request.md (not sent).
 
+## Publication (2026-12-08)
+
+The owner pushed `main` to the public repository https://github.com/3eidoz/dga-react on 2026-12-08, before the DGA permission request was sent. The "Blocks publication" gate above was overridden by an owner decision, not resolved: the DGA-derived values listed in the previous section are now public. The repository was first named `dga-react`; the same day it was renamed to https://github.com/3eidoz/mashrabiya-ui to match the neutral name in ADR 0005, because the naming check below flags "dga" as readable as official. GitHub redirects the old URL until another repository takes that name.
+
 ## Naming
 
 | Check (2026-12-03)                                             | Result                                                         |
