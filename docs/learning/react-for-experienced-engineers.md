@@ -221,14 +221,15 @@ Exercise 17: render a `DropdownInput` inside `<div style="--msh-semantic-surface
 
 ## Milestone: native navigation (Phase 3 Wave 2)
 
-| Concept                           | Where                                  | Point                                                                                                                                                                    |
-| --------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Server components by default      | `pagination.tsx` has no `"use client"` | link mode passes only strings and a function called during render, so it renders on the server and works without JavaScript; button mode needs a client parent           |
-| Discriminated unions for modes    | `getHref` or `onPageChange`            | each branch sets the other to `never`, so passing both, or neither, is a type error rather than a runtime surprise                                                       |
-| Pure helpers, tested alone        | `paginationRange()`                    | the tricky part (when to collapse pages) is a pure function with table tests; the component only maps its output to markup                                               |
-| An API that prevents a WCAG fail  | `pageLabel(text, page)`                | given only the number, a consumer wrote Western digits into the name while showing Arabic-Indic ones (2.5.3 Label in Name); passing the visible text fixes it by design  |
-| Composition over configuration    | `Footer`, `FooterGroup`, `FooterLegal` | the footer takes `Link` and `Button` elements instead of arrays of objects, so consumers keep full control of each link and the library adds no prop for every attribute |
-| `Children.toArray` for list items | `FooterGroup`                          | each child is wrapped in an `li` with a stable key; `toArray` also drops `null` and flattens fragments, so conditional links do not leave empty items                    |
+| Concept                                     | Where                                  | Point                                                                                                                                                                         |
+| ------------------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Server components by default                | `pagination.tsx` has no `"use client"` | link mode passes only strings and a function called during render, so it renders on the server and works without JavaScript; button mode needs a client parent                |
+| Discriminated unions for modes              | `getHref` or `onPageChange`            | each branch sets the other to `never`, so passing both, or neither, is a type error rather than a runtime surprise                                                            |
+| Pure helpers, tested alone                  | `paginationRange()`                    | the tricky part (when to collapse pages) is a pure function with table tests; the component only maps its output to markup                                                    |
+| An API that prevents a WCAG fail            | `pageLabel(text, page)`                | given only the number, a consumer wrote Western digits into the name while showing Arabic-Indic ones (2.5.3 Label in Name); passing the visible text fixes it by design       |
+| Composition over configuration              | `Footer`, `FooterGroup`, `FooterLegal` | the footer takes `Link` and `Button` elements instead of arrays of objects, so consumers keep full control of each link and the library adds no prop for every attribute      |
+| `Children.toArray` for list items           | `FooterGroup`                          | each child is wrapped in an `li` with a stable key; `toArray` also drops `null` and flattens fragments, so conditional links do not leave empty items                         |
+| `min-inline-size: 0` on flex and grid items | `.msh-tabs`, `.msh-tabs__list`         | an item may not shrink below its content by default, so an `overflow: auto` child never scrolls and the page grows instead; the browser test at 320px caught it, jsdom cannot |
 
 Pitfall: WebKit on macOS does not stop on links with Tab unless the user turns that on. A keyboard test that passes in Chromium can fail there for a reason that is not a bug; know the platform before you "fix" the component.
 

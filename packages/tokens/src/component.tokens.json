@@ -1195,5 +1195,60 @@
       "$value": "3rem",
       "$type": "dimension"
     }
+  },
+  "tabs": {
+    "$description": "Read from the Figma Tabs sets (DGA-NAV-004).",
+    "text": {
+      "$value": "{color.neutral.700}",
+      "$type": "color"
+    },
+    "text-active": {
+      "$value": "{color.black}",
+      "$type": "color"
+    },
+    "text-disabled": {
+      "$value": "{color.neutral.400}",
+      "$type": "color"
+    },
+    "hover": {
+      "$value": "{color.neutral.100}",
+      "$type": "color"
+    },
+    "pressed": {
+      "$value": "{color.neutral.200}",
+      "$type": "color"
+    },
+    "indicator": {
+      "$value": "{color.green.600}",
+      "$type": "color"
+    },
+    "divider": {
+      "$value": "{color.neutral.300}",
+      "$type": "color"
+    },
+    "focus": {
+      "$value": "{color.black}",
+      "$type": "color"
+    },
+    "focus-outer": {
+      "$value": "{color.white}",
+      "$type": "color"
+    },
+    "radius": {
+      "$value": "{radius.sm}",
+      "$type": "dimension"
+    },
+    "indicator-size": {
+      "$value": "3px",
+      "$type": "dimension"
+    },
+    "icon-size": {
+      "$value": "1rem",
+      "$type": "dimension"
+    },
+    "focus-width": {
+      "$value": "3px",
+      "$type": "dimension"
+    }
   }
 }

@@ -238,6 +238,19 @@ and `.msh-footer__legal-info` holding `p.msh-footer__caption`, then the optional
 - colours and spacing are `--msh-footer-*`; on `dark`, use on-colour links and buttons
 - `footer.css` needs `link.css` and `button.css` for its contents
 
+## Tabs
+
+`.msh-tabs[data-size="sm|md|lg"][data-orientation="horizontal|vertical"]` containing
+`.msh-tabs__list[role=tablist]` of `.msh-tabs__tab[role=tab]` (optional `.msh-tabs__icon`, `aria-hidden`), then
+the selected `.msh-tabs__panel[role=tabpanel]`.
+
+- tab state attributes: `data-selected`, `data-hovered`, `data-pressed`, `data-focus-visible`, `data-disabled`
+- the indicator is `::after` (3px, green 600; a 3 by 16 bar at the start edge when vertical); the list divider is
+  an inset shadow
+- the list scrolls horizontally when the tabs do not fit; the component sets `min-inline-size: 0` so it does
+- focus is a 3px ring (`--msh-tabs-focus-width`) with a 1px white outer ring
+- non-React consumers must implement the tabs pattern (roving tab index, arrows reversed in RTL)
+
 ## Theming
 
 Override `--msh-*` variables on `:root` for a brand theme. To theme one subtree, override the variables the
