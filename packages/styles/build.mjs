@@ -32,6 +32,7 @@ for (const name of [
   "footer",
   "tabs",
   "toc",
+  "nav-header",
 ]) {
   const css = wrap("msh.components", await source(name));
   // Per-component files require base.css to be loaded first.

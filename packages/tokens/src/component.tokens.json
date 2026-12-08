@@ -1297,5 +1297,64 @@
       "$value": "1rem",
       "$type": "dimension"
     }
+  },
+  "nav-header": {
+    "$description": "Read from the Figma UI Shell - Nav Header sets (DGA-SHL-001).",
+    "background": {
+      "$value": "{color.white}",
+      "$type": "color"
+    },
+    "divider": {
+      "$value": "{color.neutral.300}",
+      "$type": "color"
+    },
+    "text": {
+      "$value": "{color.black}",
+      "$type": "color"
+    },
+    "hover": {
+      "$value": "{color.neutral.100}",
+      "$type": "color"
+    },
+    "pressed": {
+      "$value": "{color.neutral.200}",
+      "$type": "color"
+    },
+    "current-background": {
+      "$value": "{color.green.600}",
+      "$type": "color"
+    },
+    "current-hover": {
+      "$value": "{color.green.700}",
+      "$type": "color"
+    },
+    "current-text": {
+      "$value": "{color.white}",
+      "$type": "color"
+    },
+    "indicator": {
+      "$value": "{color.green.400}",
+      "$type": "color"
+    },
+    "focus": {
+      "$value": "{color.black}",
+      "$type": "color"
+    },
+    "block-size": {
+      "$value": "4.5rem",
+      "$type": "dimension"
+    },
+    "max-inline-size": {
+      "$value": "104rem",
+      "$type": "dimension"
+    },
+    "indicator-size": {
+      "$value": "6px",
+      "$type": "dimension"
+    },
+    "radius": {
+      "$value": "{radius.sm}",
+      "$type": "dimension"
+    }
   }
 }

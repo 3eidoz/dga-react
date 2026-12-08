@@ -261,6 +261,18 @@ current link has `aria-current="location"`.
 - the current bar is `::before` (3px, green 600) at the start edge; CanvasText in forced colours
 - `TableOfContentsSpy` changes only `aria-current`; links stay plain in-page links
 
+## Navigation header
+
+`header.msh-nav-header[data-full-width?] > .msh-nav-header__content` holding, in order,
+`button.msh-nav-header__toggle[aria-expanded][aria-controls]`, `.msh-nav-header__logo`,
+`nav.msh-nav-header__nav[aria-label] > ul.msh-nav-header__list > li.msh-nav-header__item > a.msh-nav-header__link`,
+and an optional `.msh-nav-header__actions`. The current link has `aria-current="page"`.
+
+- 72px tall (`--msh-nav-header-block-size`), content capped at 1664px unless `data-full-width`
+- the current link is filled green 600 with white semibold text and a 6px green 400 pill (`::after`) at the bottom
+- below 960px the toggle shows and hides the `nav` (`:has()` on its `aria-expanded`); the toggle renders `hidden`
+  until hydrated, so without JavaScript the links stay visible and wrap
+
 ## Theming
 
 Override `--msh-*` variables on `:root` for a brand theme. To theme one subtree, override the variables the

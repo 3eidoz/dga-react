@@ -136,7 +136,7 @@ Notes behind the choices:
 
 ## 4. Architecture decisions (ADR candidates)
 
-Numbered from 0006, since 0001 to 0005 exist. Existing ADRs are short; these are fuller because they are proposals. 0006 to 0008 were accepted on 2026-12-08 and live in docs/adr; 0009 to 0012 are still proposed.
+Numbered from 0006, since 0001 to 0005 exist. Existing ADRs are short; these are fuller because they are proposals. 0006 to 0009 were accepted on 2026-12-08 and live in docs/adr; 0010 to 0012 are still proposed.
 
 ### ADR 0006 candidate: overlay and portal strategy
 

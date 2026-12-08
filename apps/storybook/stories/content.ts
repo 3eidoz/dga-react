@@ -48,6 +48,14 @@ export const content = {
     close: "إغلاق",
     showAlert: "إظهار التنبيه مرة أخرى",
     alertActions: { details: "عرض التفاصيل", dismiss: "تجاهل" },
+    navHeader: {
+      label: "الرئيسية",
+      menu: "القائمة",
+      logo: "الصفحة الرئيسية للخدمة",
+      links: ["الرئيسية", "الخدمات", "الأخبار", "عن الجهة", "اتصل بنا"],
+      language: "English",
+      signIn: "تسجيل الدخول",
+    },
     toc: {
       label: "في هذه الصفحة",
       title: "تجديد التصريح",
@@ -241,6 +249,14 @@ export const content = {
     close: "Close",
     showAlert: "Show the alert again",
     alertActions: { details: "View details", dismiss: "Dismiss" },
+    navHeader: {
+      label: "Main",
+      menu: "Menu",
+      logo: "Service home page",
+      links: ["Home", "Services", "News", "About", "Contact us"],
+      language: "العربية",
+      signIn: "Sign in",
+    },
     toc: {
       label: "On this page",
       title: "Permit renewal",

@@ -59,6 +59,12 @@ export {
 export { Link, type LinkProps, type LinkVariant } from "./link.js";
 export { safeUrl } from "./safe-url.js";
 export { Modal, type ModalProps } from "./modal.js";
+export {
+  NavigationHeader,
+  NavigationHeaderLink,
+  type NavigationHeaderLinkProps,
+  type NavigationHeaderProps,
+} from "./navigation-header.js";
 export { MashrabiyaProvider, type MashrabiyaProviderProps } from "./provider.js";
 export { Pagination, paginationRange, type PaginationProps } from "./pagination.js";
 export { Radio, RadioGroup, type RadioGroupProps, type RadioProps } from "./radio.js";

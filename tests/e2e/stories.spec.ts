@@ -47,6 +47,8 @@ const stories = [
   "components-tabs--sizes",
   "components-tabs--vertical",
   "components-tableofcontents--static",
+  "components-navigationheader--default",
+  "components-navigationheader--full-width",
   "components-dropdownmenu--selection",
   "components-modal--centered",
   "components-tooltip--placements",
@@ -66,7 +68,7 @@ async function open(page: Page, story: string, locale: string) {
   await page.goto(`/iframe.html?id=${story}&viewMode=story&globals=locale:${locale};a11y.manual:!true`);
   await page
     .locator(
-      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-skip-link, .msh-footer, .msh-tabs, .msh-toc)",
+      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-skip-link, .msh-footer, .msh-tabs, .msh-toc, .msh-nav-header)",
     )
     .first()
     .waitFor();
@@ -920,4 +922,31 @@ test("dates in Arabic text keep their order (year first, drawn on the left)", as
     return found;
   });
   expect(order).toEqual([true, true, true]);
+});
+
+test("navigation header collapses below 960px into a disclosure that Escape closes", async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 700 });
+  await open(page, "components-navigationheader--default", "ar-SA");
+  const toggle = page.locator(".msh-nav-header__toggle");
+  const nav = page.locator(".msh-nav-header__nav");
+  await expect(toggle).toBeVisible();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(nav).toBeHidden();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(nav).toBeVisible();
+  // The open links stack, each at least 48px tall (WCAG 2.5.8 needs 24).
+  const box = await nav.locator("a").first().boundingBox();
+  expect(box?.height).toBeGreaterThanOrEqual(47.5); // Firefox reports 47.99996.
+  await nav.locator("a").nth(1).focus();
+  await page.keyboard.press("Escape");
+  await expect(nav).toBeHidden();
+  await expect(toggle).toBeFocused();
+
+  await page.setViewportSize({ width: 1280, height: 700 });
+  await expect(toggle).toBeHidden();
+  await expect(nav).toBeVisible();
+  const current = nav.locator('[aria-current="page"]');
+  await expect(current).toHaveCSS("background-color", "rgb(27, 131, 84)");
+  expect((await current.boundingBox())?.height).toBe(72);
 });
