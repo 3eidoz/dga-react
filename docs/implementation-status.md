@@ -34,9 +34,20 @@ Development dependency advisories on 2026-12-07: cross-spawn was updated from 7.
 | D2 DropdownInput size         | accept it: components built on React Aria Select sit in their own tier of about 65 kB gzip, ratcheted as today; no lighter build |
 | D3 Screen reader pass         | manual pass on the Phase 2 components before Wave 1 starts                                                                       |
 
+## Decisions (owner, 2026-12-08, Phase 3 plan D4 to D9)
+
+| Topic             | Decision                                                                                      |
+| ----------------- | --------------------------------------------------------------------------------------------- |
+| D4 Phase 3 scope  | the proposed 18 components plus Skip Link; Wave 4 is the cut line                             |
+| D5 Date API       | ISO `YYYY-MM-DD` Gregorian value; optional Hijri display; numerals follow the provider locale |
+| D6 Provider       | optional                                                                                      |
+| D7 Figma readings | local Figma exports are the reference; readings go in the matrix before each wave             |
+| D8 Table          | native table with sort and selection                                                          |
+| D9 Budgets        | per-component budgets as in plan section 5, confirmed once with real wrappers                 |
+
 ## Still open
 
-Send the DGA request (the repository is already public); reserve the npm scope; trademark search; the manual screen reader pass (now a Wave 1 prerequisite, D3); Phase 3 decisions D4 to D9.
+Send the DGA request (the repository is already public); reserve the npm scope; trademark search; the manual screen reader pass (now a Wave 1 prerequisite, D3).
 
 ## Phase 2
 
