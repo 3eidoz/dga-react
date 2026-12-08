@@ -2,11 +2,13 @@ import "@mashrabiya-ui/styles/index.css";
 import "@fontsource/ibm-plex-sans-arabic/400.css";
 import "@fontsource/ibm-plex-sans-arabic/500.css";
 import "@fontsource/ibm-plex-sans-arabic/600.css";
+// Card titles use --msh-font-weight-bold; without this file the browser fakes the bold.
+import "@fontsource/ibm-plex-sans-arabic/700.css";
 import type { Preview } from "@storybook/react-vite";
 import { useEffect } from "react";
 import { I18nProvider } from "react-aria-components";
 
-function Frame({ locale, children }: { locale: string; children: React.ReactNode }) {
+function Frame({ locale, wide, children }: { locale: string; wide: boolean; children: React.ReactNode }) {
   const arabic = locale.startsWith("ar");
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -14,7 +16,8 @@ function Frame({ locale, children }: { locale: string; children: React.ReactNode
   }, [locale, arabic]);
   return (
     <I18nProvider locale={locale}>
-      <div style={{ maxInlineSize: "40rem", display: "grid", gap: "1rem" }}>{children}</div>
+      {/* Foundations pages set `wide`: their swatch and token grids need more than a component column. */}
+      <div style={{ maxInlineSize: wide ? "72rem" : "40rem", display: "grid", gap: "1rem" }}>{children}</div>
     </I18nProvider>
   );
 }
@@ -36,12 +39,23 @@ const preview: Preview = {
     },
   },
   initialGlobals: { locale: "ar-SA" },
-  parameters: { a11y: { test: "error" } },
+  parameters: {
+    a11y: { test: "error" },
+    options: {
+      storySort: {
+        order: [
+          "Foundations",
+          ["Overview", "Color system", "Typography", "Spacing and radius", "Elevation", "Icons"],
+          "Components",
+        ],
+      },
+    },
+  },
   decorators: [
     (Story, context) => {
       const locale = String(context.globals.locale);
       return (
-        <Frame locale={locale}>
+        <Frame locale={locale} wide={context.parameters.wide === true}>
           <Story />
         </Frame>
       );

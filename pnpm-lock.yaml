@@ -84,6 +84,9 @@ importers:
       '@mashrabiya-ui/styles':
         specifier: workspace:*
         version: link:../../packages/styles
+      '@mashrabiya-ui/tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
     devDependencies:
       '@fontsource/ibm-plex-sans-arabic':
         specifier: ^5.0.0

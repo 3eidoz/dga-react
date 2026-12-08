@@ -4,7 +4,7 @@ Architecture checkpoint passed on 2026-12-03.
 
 ## Done
 
-Tokens, styles with contract, Button, TextInput, Textarea, Checkbox, Radio, DropdownInput, Tag, Card, Accordion, Breadcrumbs, Link, Alert, bilingual Storybook, unit, SSR and browser tests, Next.js consumer test, initial CI definition (never run on GitHub; no remote exists).
+Tokens, styles with contract, Button, TextInput, Textarea, Checkbox, Radio, DropdownInput, Tag, Card, Accordion, Breadcrumbs, Link, Alert, bilingual Storybook with Foundations pages (overview of all matrix rows, colour, typography, spacing and radius, elevation, icons; compared with the Figma Foundations file in `docs/compliance/figma-foundations-reading.md`), unit, SSR and browser tests, Next.js consumer test, initial CI definition (never run on GitHub; no remote exists).
 
 ## Results on the development machine (macOS, Node 22.19)
 

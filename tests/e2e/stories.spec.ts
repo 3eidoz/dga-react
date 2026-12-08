@@ -36,6 +36,12 @@ const stories = [
   "components-radio--clearing-the-value",
   "components-button--pending-on-press",
   "components-alert--live-alerts",
+  "foundations-overview--overview",
+  "foundations-color-system--color-system",
+  "foundations-typography--typography",
+  "foundations-spacing-and-radius--spacing-and-radius",
+  "foundations-elevation--elevation",
+  "foundations-icons--icons",
 ];
 const locales = [
   { id: "ar-SA", dir: "rtl" },
@@ -46,7 +52,7 @@ async function open(page: Page, story: string, locale: string) {
   await page.goto(`/iframe.html?id=${story}&viewMode=story&globals=locale:${locale};a11y.manual:!true`);
   await page
     .locator(
-      "#storybook-root :is(.msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs)",
+      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs)",
     )
     .first()
     .waitFor();
@@ -563,4 +569,79 @@ test("an expandable card opens its panel from the toggle, keyboard included", as
   await expect(panel).toBeVisible();
   await page.keyboard.press("Enter");
   await expect(panel).toBeHidden();
+});
+
+test("the foundations overview counts and links come from the traceability matrix", async ({
+  page,
+  request,
+}) => {
+  const matrix = JSON.parse(readFileSync("docs/compliance/dga-traceability-matrix.json", "utf8")) as {
+    components: { id: string; status: string }[];
+  };
+  const count = (status: string) => matrix.components.filter((row) => row.status === status).length;
+  await open(page, "foundations-overview--overview", "en");
+  for (const status of ["Partially aligned", "Not started", "Blocked"]) {
+    await expect(page.locator(`[data-status="${status}"] [data-count]`)).toHaveText(String(count(status)));
+  }
+  await expect(page.locator("[data-total]")).toHaveText(String(matrix.components.length));
+  await expect(page.locator("[data-row]")).toHaveCount(matrix.components.length);
+  // Every built row links to its Storybook page, and every link points at a page that exists.
+  const links = page.locator(".sg-row__name a");
+  await expect(links).toHaveCount(count("Partially aligned"));
+  const index = (await (await request.get("/index.json")).json()) as { entries: Record<string, unknown> };
+  const hrefs = await page
+    .locator(".sg-row__name a, .sg-nav a")
+    .evaluateAll((all) => all.map((a) => a.getAttribute("href")));
+  expect(hrefs).toHaveLength(count("Partially aligned") + 5);
+  for (const href of hrefs) {
+    const id = /path=\/(?:docs|story)\/(.+)$/.exec(href ?? "")?.[1];
+    expect(id && id in index.entries, `${href} is not a Storybook page`).toBe(true);
+  }
+});
+
+test("the colour filter narrows the swatches and a status region reports the count", async ({ page }) => {
+  await open(page, "foundations-color-system--color-system", "en");
+  const status = page.getByRole("status");
+  const swatches = page.locator("[data-token]");
+  // The region must be on the page before the count changes, or screen readers do not announce it.
+  await expect(status).toHaveText(`${await swatches.count()} colours`);
+  await page.getByRole("searchbox", { name: "Filter by name or value" }).fill("green-600");
+  await expect(swatches).not.toHaveCount(0);
+  for (const token of await swatches.evaluateAll((all) => all.map((el) => el.getAttribute("data-token")))) {
+    expect(token).toContain("green-600");
+  }
+  await expect(status).toHaveText(`${await swatches.count()} colours`);
+  // The chip paints the variable, so the value on screen is the built token.
+  await expect(page.locator('[data-token="--msh-color-green-600"] .sg-chip')).toHaveCSS(
+    "background-image",
+    /^linear-gradient\(rgb\(27, 131, 84\), rgb\(27, 131, 84\)\)/,
+  );
+});
+
+test("the icons page lists exactly the glyphs the components draw", async ({ page }) => {
+  const paths = (selector: string) =>
+    page.locator(selector).evaluateAll((all) => all.map((el) => el.getAttribute("d")!));
+  const drawn = new Set<string>();
+  for (const story of [
+    "components-alert--tones",
+    "components-alert--dismiss",
+    "components-card--expandable",
+  ]) {
+    await open(page, story, "en");
+    for (const d of await paths(".msh-alert__icon path, .msh-alert__dismiss path, .msh-card__chevron path")) {
+      drawn.add(d);
+    }
+  }
+  for (const [locale, transform] of [
+    ["en", "none"],
+    ["ar-SA", "matrix(-1, 0, 0, 1, 0, 0)"],
+  ] as const) {
+    await open(page, "foundations-icons--icons", locale);
+    expect(new Set(await paths('[data-glyph-source="svg"] path'))).toEqual(drawn);
+    // The CSS glyphs use the components' own classes, so a renamed class would leave an empty tile.
+    for (const glyph of await page.locator('[data-glyph-source="css"] .sg-glyph > span').all()) {
+      await expect(glyph).not.toHaveCSS("clip-path", "none");
+    }
+    await expect(page.locator(".sg-glyph .msh-breadcrumbs__separator")).toHaveCSS("transform", transform);
+  }
 });

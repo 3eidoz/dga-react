@@ -9,7 +9,8 @@
   },
   "dependencies": {
     "@mashrabiya-ui/components": "workspace:*",
-    "@mashrabiya-ui/styles": "workspace:*"
+    "@mashrabiya-ui/styles": "workspace:*",
+    "@mashrabiya-ui/tokens": "workspace:*"
   },
   "devDependencies": {
     "@fontsource/ibm-plex-sans-arabic": "^5.0.0",

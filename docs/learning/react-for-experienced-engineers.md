@@ -183,6 +183,22 @@ Pitfall: when two rules set the same variable at equal specificity, source order
 
 Exercise 11 was this modifier. The library now has one answer (a prop, with a type that refuses `neutral`). If you built your own, compare the two: what does yours do for the pair the design does not allow?
 
+## Milestone: Foundations pages in Storybook
+
+| Concept                            | Where                                           | Point                                                                                                                                                                   |
+| ---------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pages generated from build outputs | `stories/foundations/data.ts`                   | the colour, type and spacing pages import `@mashrabiya-ui/tokens/json`, and the overview imports the traceability matrix, so a new token or status appears with no edit |
+| Deriving a public name             | `flatten()`                                     | a token path `color.green.600` becomes `--msh-color-green-600`; the page shows the same name the stylesheet uses, so a reader can copy it                               |
+| Painting the variable, not a value | `--sg-color: var(--msh-...)` on the swatch chip | the chip follows a theme override. Writing the hex inline would show the default even after a consumer changed it                                                       |
+| Custom properties in `style`       | `{ "--sg-size": ... } as CSSProperties`         | React passes unknown `--*` keys through to the element, but the type has no such keys, hence the cast                                                                   |
+| JSON imports and side-effect CSS   | `resolveJsonModule`, `stories/css.d.ts`         | TypeScript 6 checks that `import "./x.css"` resolves; Vite bundles it, so the declaration only tells the checker the import is real                                     |
+| Tests that catch drift             | "the icons page lists exactly the glyphs..."    | the page copies the SVG paths from two components, so an e2e test compares them with what the components render. A copy without such a test goes stale silently         |
+| Direction isolates                 | dates in the Arabic text of `content.ts`        | `2026-11-08` has no letters, so in RTL it showed as `08-11-2026`. U+2066 and U+2069 keep its order without changing the sentence                                        |
+
+Pitfall: a docs page that hard-codes what the library ships is a second source of truth, and it will be wrong after the next change. Read the build output or test the copy against the real thing.
+
+Exercise 16: add a dark-mode column to the colour page. Decide where the dark values come from (there are none yet: roadmap backlog item 7), how a reader switches modes, and what the contrast ratios should be computed against in each mode.
+
 ## Pitfalls
 
 A timer after an event is a window in which the page is wrong: `useTabStop` fixed the tab stops in a `setTimeout` after focus, and a fast second Tab ran inside that window (an intermittent Chromium failure, fixed on `fix/radio-tab-stop-flake`). Do the work in the event itself when the state it needs is already settled; defer only when it is not (form reset). A flaky test is usually a real race the test happens to be fast enough to hit, so reproduce it before you retry it. Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).

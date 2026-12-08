@@ -1,0 +1,224 @@
+/* Layout of the Foundations pages only. Not part of the styles package or its contract. */
+.sg-page {
+  display: grid;
+  gap: var(--msh-space-8);
+  color: var(--msh-semantic-text-default);
+  font-family: var(--msh-font-family-sans);
+}
+.sg-page h2 {
+  margin: 0 0 var(--msh-space-2);
+  color: var(--msh-semantic-text-display);
+  font-size: var(--msh-font-size-xl);
+  line-height: var(--msh-font-line-height-xl);
+  font-weight: var(--msh-font-weight-semibold);
+}
+.sg-page h3 {
+  margin: 0 0 var(--msh-space-2);
+  font-size: var(--msh-font-size-md);
+  line-height: var(--msh-font-line-height-md);
+  font-weight: var(--msh-font-weight-semibold);
+}
+.sg-page p,
+.sg-page ul {
+  margin: 0;
+  color: var(--msh-semantic-text-paragraph);
+  font-size: var(--msh-font-size-sm);
+  line-height: var(--msh-font-line-height-sm);
+}
+.sg-page section {
+  display: grid;
+  gap: var(--msh-space-3);
+}
+.sg-page code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--msh-font-size-xs);
+  overflow-wrap: anywhere;
+}
+.sg-muted {
+  color: var(--msh-semantic-text-secondary);
+  font-size: var(--msh-font-size-xs);
+  line-height: var(--msh-font-line-height-xs);
+}
+.sg-list {
+  display: grid;
+  gap: var(--msh-space-1);
+  padding-inline-start: var(--msh-space-5);
+}
+
+/* Overview */
+.sg-counts,
+.sg-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--msh-space-2) var(--msh-space-4);
+  align-items: center;
+  padding: 0;
+  list-style: none;
+}
+.sg-rows {
+  display: grid;
+  padding: 0;
+  list-style: none;
+  border-block-start: var(--msh-border-width-thin) solid var(--msh-semantic-border-subtle);
+}
+.sg-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--msh-space-1) var(--msh-space-3);
+  align-items: center;
+  padding-block: var(--msh-space-2);
+  border-block-end: var(--msh-border-width-thin) solid var(--msh-semantic-border-subtle);
+}
+.sg-row__name {
+  flex: 1 1 12rem;
+  color: var(--msh-semantic-text-default);
+  font-weight: var(--msh-font-weight-medium);
+}
+
+/* Swatches */
+.sg-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--msh-space-3);
+  align-items: end;
+}
+.sg-toolbar .msh-field {
+  flex: 1 1 14rem;
+}
+.sg-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: var(--msh-space-3);
+  padding: 0;
+  list-style: none;
+}
+.sg-swatch {
+  display: grid;
+  gap: var(--msh-space-1);
+  align-content: start;
+  min-inline-size: 0;
+  font-size: var(--msh-font-size-xs);
+  line-height: var(--msh-font-line-height-xs);
+}
+.sg-chip {
+  block-size: 3.5rem;
+  border: var(--msh-border-width-thin) solid var(--msh-semantic-border-subtle);
+  border-radius: var(--msh-radius-sm);
+  /* Translucent colours are shown over a checkerboard so their transparency is visible. */
+  background-image:
+    linear-gradient(var(--sg-color), var(--sg-color)),
+    repeating-conic-gradient(var(--msh-color-neutral-200) 0% 25%, var(--msh-color-white) 0% 50%);
+  background-size:
+    auto,
+    1rem 1rem;
+}
+.sg-swatch__name {
+  color: var(--msh-semantic-text-default);
+  font-weight: var(--msh-font-weight-medium);
+  overflow-wrap: anywhere;
+}
+.sg-ratios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--msh-space-1) var(--msh-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--msh-semantic-text-secondary);
+}
+
+/* Typography */
+.sg-type {
+  display: grid;
+  gap: var(--msh-space-1);
+  padding-block: var(--msh-space-3);
+  border-block-end: var(--msh-border-width-thin) solid var(--msh-semantic-border-subtle);
+}
+.sg-type__sample {
+  margin: 0;
+  color: var(--msh-semantic-text-display);
+  overflow-wrap: anywhere;
+}
+
+/* Spacing, radius, elevation */
+.sg-scale {
+  display: grid;
+  gap: var(--msh-space-2);
+  padding: 0;
+  list-style: none;
+}
+.sg-scale li {
+  display: grid;
+  grid-template-columns: minmax(7rem, 9rem) 1fr;
+  gap: var(--msh-space-3);
+  align-items: center;
+  font-size: var(--msh-font-size-xs);
+}
+.sg-bar {
+  block-size: 1rem;
+  inline-size: var(--sg-size);
+  max-inline-size: 100%;
+  background: var(--msh-color-green-600);
+  border-radius: var(--msh-radius-xs);
+}
+.sg-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: var(--msh-space-6);
+  padding: 0;
+  list-style: none;
+}
+.sg-tile {
+  display: grid;
+  gap: var(--msh-space-2);
+  justify-items: start;
+  font-size: var(--msh-font-size-xs);
+}
+.sg-box {
+  display: block;
+  inline-size: 5rem;
+  block-size: 5rem;
+  background: var(--msh-semantic-surface-default);
+  border: var(--msh-border-width-thin) solid var(--msh-semantic-border-default);
+}
+
+/* Icons */
+.sg-pairs {
+  display: grid;
+  gap: var(--msh-space-2);
+  padding: 0;
+  list-style: none;
+  font-size: var(--msh-font-size-xs);
+}
+.sg-pairs li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--msh-space-1) var(--msh-space-3);
+}
+.sg-glyph {
+  display: grid;
+  place-items: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  color: var(--msh-semantic-text-default);
+  background: var(--msh-semantic-surface-hover);
+  border-radius: var(--msh-radius-md);
+}
+.sg-glyph svg {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+.sg-glyph > span {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+.sg-row-of-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--msh-space-3);
+  align-items: center;
+}
+/* How a consumer mirrors a directional icon: the library does the same for its breadcrumb separator. */
+.sg-flip:dir(rtl) {
+  transform: scaleX(-1);
+}
