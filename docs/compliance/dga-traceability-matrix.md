@@ -41,7 +41,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-FDB-002 | Notification | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FDB-003 | Notification Toast | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FDB-004 | Modal | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-08 |
-| DGA-FDB-005 | Tooltip | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-08 |
+| DGA-FDB-005 | Tooltip | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-08 |
 | DGA-FDB-006 | Rating | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-STS-001 | Loading | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-STS-002 | Progress Bar | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
@@ -151,6 +151,11 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-DSP-002 Card: featured icon and image are consumer supplied placeholders, no DGA icon set or imagery
 - DGA-DSP-002 Card: rating and custom-element slots are plain children, no dedicated parts
 - DGA-DSP-008 Digital Stamp: Reserved identity element; no asset may be shipped
+- DGA-FDB-005 Tooltip: placement is logical (top, bottom, start, end) and flips when there is no room; the Figma Beak alignment (Start, Center, End) and the trigger's Alignment are not exposed, the beak follows the trigger centre
+- DGA-FDB-005 Tooltip: Beak placement None is showArrow={false}
+- DGA-FDB-005 Tooltip: the icon is consumer supplied and hidden from assistive technology; no DGA icon set
+- DGA-FDB-005 Tooltip: no stroke in Figma, so the border is transparent; it is painted in forced colours, where the beak is hidden
+- DGA-FDB-005 Tooltip: the layer (z-index) is a library token; Figma has none
 - DGA-NAV-001 Breadcrumb: the current page uses the secondary text colour (#6c737f); Figma uses the Link disabled colour (#9da4ae), which measures about 2.6:1 on white
 - DGA-NAV-001 Breadcrumb: folding reveals the whole trail in place, as the website describes; Figma shows a menu of the folded items, which needs a Menu component that does not exist yet
 - DGA-NAV-001 Breadcrumb: the compact mobile form (back link only) is not built; the trail wraps instead

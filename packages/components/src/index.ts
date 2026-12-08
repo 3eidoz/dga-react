@@ -40,7 +40,9 @@ export {
 } from "./dropdown-input.js";
 export { Link, type LinkProps, type LinkVariant } from "./link.js";
 export { safeUrl } from "./safe-url.js";
+export { MashrabiyaProvider, type MashrabiyaProviderProps } from "./provider.js";
 export { Radio, RadioGroup, type RadioGroupProps, type RadioProps } from "./radio.js";
 export { Tag, type TagProps, type TagSize, type TagTone } from "./tag.js";
 export { Textarea, type TextareaProps } from "./textarea.js";
+export { Tooltip, type TooltipPlacement, type TooltipProps } from "./tooltip.js";
 export { TextInput, type TextInputProps } from "./text-input.js";

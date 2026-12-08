@@ -36,6 +36,8 @@ const stories = [
   "components-radio--clearing-the-value",
   "components-button--pending-on-press",
   "components-alert--live-alerts",
+  "components-tooltip--styles",
+  "components-tooltip--placements",
   "foundations-overview--overview",
   "foundations-color-system--color-system",
   "foundations-typography--typography",
@@ -401,6 +403,33 @@ for (const { id, dir } of locales) {
     await expect(trigger).toBeFocused();
     await expect(trigger).toHaveText(id === "en" ? "Arar" : "عرعر");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  });
+}
+
+for (const { id, dir } of locales) {
+  test(`tooltip ${id}: keyboard, direction, provider container, axe and fit at 320px`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await open(page, "components-tooltip--placements", id);
+    const trigger = page.locator(".msh-button").last();
+    await trigger.focus();
+    const tooltip = page.getByRole("tooltip");
+    await expect(tooltip).toBeVisible();
+    await expect(tooltip).toHaveCSS("direction", dir);
+    await expect(tooltip).toHaveAttribute("data-inverted", "true");
+    // Rendered by the Storybook frame's MashrabiyaProvider, not at the end of the body.
+    await expect(page.locator(".msh-overlay-root .msh-tooltip")).toHaveCount(1);
+    expect(await trigger.getAttribute("aria-describedby")).toBe(await tooltip.getAttribute("id"));
+    const box = (await tooltip.boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(320);
+    const result = await new AxeBuilder({ page })
+      .include(".msh-tooltip")
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(result.violations.map((v) => v.id)).toEqual([]);
+    await page.keyboard.press("Escape");
+    await expect(tooltip).toBeHidden();
+    await expect(trigger).toBeFocused();
   });
 }
 

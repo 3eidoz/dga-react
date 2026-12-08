@@ -13,6 +13,7 @@ import {
 } from "react-aria-components";
 import { cx } from "./cx.js";
 import { appearanceAttribute, FieldLabel, FieldMessages, type FieldAppearance } from "./field-parts.js";
+import { useOverlayContainer } from "./provider.js";
 
 export interface DropdownInputProps extends Omit<
   SelectProps,
@@ -45,6 +46,7 @@ export const DropdownInput = forwardRef(function DropdownInput(
   }: DropdownInputProps,
   ref: Ref<HTMLButtonElement>,
 ) {
+  const overlayContainer = useOverlayContainer();
   return (
     <Select
       {...props}
@@ -63,7 +65,7 @@ export const DropdownInput = forwardRef(function DropdownInput(
         <span className="msh-dropdown__chevron" aria-hidden="true" />
       </Button>
       <FieldMessages description={description} errorMessage={errorMessage} />
-      <Popover className="msh-dropdown__popover">
+      <Popover className="msh-popover msh-dropdown__popover" UNSTABLE_portalContainer={overlayContainer}>
         <ListBox className="msh-dropdown__list">{children}</ListBox>
       </Popover>
     </Select>

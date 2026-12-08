@@ -93,17 +93,50 @@
       }
     },
     "destructive": {
-      "soft-background": { "$value": "{color.red.50}", "$type": "color" },
-      "soft-background-hover": { "$value": "{color.red.100}", "$type": "color" },
-      "soft-background-pressed": { "$value": "{color.red.200}", "$type": "color" },
-      "border": { "$value": "{color.red.200}", "$type": "color" },
-      "text": { "$value": "{color.red.700}", "$type": "color" },
-      "text-transparent": { "$value": "{color.red.600}", "$type": "color" },
-      "text-transparent-hover": { "$value": "{color.red.700}", "$type": "color" },
-      "text-transparent-pressed": { "$value": "{color.red.900}", "$type": "color" },
-      "on-color-text": { "$value": "{color.red.200}", "$type": "color" },
-      "on-color-text-hover-transparent": { "$value": "{color.red.300}", "$type": "color" },
-      "on-color-text-pressed-transparent": { "$value": "{color.red.400}", "$type": "color" }
+      "soft-background": {
+        "$value": "{color.red.50}",
+        "$type": "color"
+      },
+      "soft-background-hover": {
+        "$value": "{color.red.100}",
+        "$type": "color"
+      },
+      "soft-background-pressed": {
+        "$value": "{color.red.200}",
+        "$type": "color"
+      },
+      "border": {
+        "$value": "{color.red.200}",
+        "$type": "color"
+      },
+      "text": {
+        "$value": "{color.red.700}",
+        "$type": "color"
+      },
+      "text-transparent": {
+        "$value": "{color.red.600}",
+        "$type": "color"
+      },
+      "text-transparent-hover": {
+        "$value": "{color.red.700}",
+        "$type": "color"
+      },
+      "text-transparent-pressed": {
+        "$value": "{color.red.900}",
+        "$type": "color"
+      },
+      "on-color-text": {
+        "$value": "{color.red.200}",
+        "$type": "color"
+      },
+      "on-color-text-hover-transparent": {
+        "$value": "{color.red.300}",
+        "$type": "color"
+      },
+      "on-color-text-pressed-transparent": {
+        "$value": "{color.red.400}",
+        "$type": "color"
+      }
     },
     "on-color": {
       "solid-background": {
@@ -195,7 +228,10 @@
       "$value": "{space.3}",
       "$type": "dimension"
     },
-    "placeholder-on-filled": { "$value": "{color.neutral.600}", "$type": "color" },
+    "placeholder-on-filled": {
+      "$value": "{color.neutral.600}",
+      "$type": "color"
+    },
     "filled-darker": {
       "$value": "{color.neutral.100}",
       "$type": "color"
@@ -218,9 +254,18 @@
     }
   },
   "alert": {
-    "white-background": { "$value": "{color.white}", "$type": "color" },
-    "white-border": { "$value": "{color.neutral.300}", "$type": "color" },
-    "white-title": { "$value": "{semantic.text.display}", "$type": "color" },
+    "white-background": {
+      "$value": "{color.white}",
+      "$type": "color"
+    },
+    "white-border": {
+      "$value": "{color.neutral.300}",
+      "$type": "color"
+    },
+    "white-title": {
+      "$value": "{semantic.text.display}",
+      "$type": "color"
+    },
     "radius": {
       "$value": "{radius.md}",
       "$type": "dimension"
@@ -707,9 +752,18 @@
     }
   },
   "card": {
-    "hover-background": { "$value": "{color.neutral.50}", "$type": "color" },
-    "disabled-background": { "$value": "{color.neutral.200}", "$type": "color" },
-    "disabled-border": { "$value": "{color.neutral.400}", "$type": "color" },
+    "hover-background": {
+      "$value": "{color.neutral.50}",
+      "$type": "color"
+    },
+    "disabled-background": {
+      "$value": "{color.neutral.200}",
+      "$type": "color"
+    },
+    "disabled-border": {
+      "$value": "{color.neutral.400}",
+      "$type": "color"
+    },
     "radius": {
       "$value": "{radius.lg}",
       "$type": "dimension"
@@ -889,6 +943,53 @@
     "target-size": {
       "$value": "1.5rem",
       "$type": "dimension"
+    }
+  },
+  "tooltip": {
+    "$description": "Read from the Figma Tooltip set (DGA-FDB-005).",
+    "background": {
+      "$value": "{color.white}",
+      "$type": "color"
+    },
+    "title": {
+      "$value": "{color.neutral.800}",
+      "$type": "color"
+    },
+    "text": {
+      "$value": "{color.neutral.700}",
+      "$type": "color"
+    },
+    "inverted-background": {
+      "$value": "{color.neutral.800}",
+      "$type": "color"
+    },
+    "inverted-title": {
+      "$value": "{color.neutral.50}",
+      "$type": "color"
+    },
+    "inverted-text": {
+      "$value": "{color.neutral.100}",
+      "$type": "color"
+    },
+    "max-width": {
+      "$value": "15rem",
+      "$type": "dimension"
+    },
+    "radius": {
+      "$value": "{radius.sm}",
+      "$type": "dimension"
+    },
+    "padding": {
+      "$value": "{space.2}",
+      "$type": "dimension"
+    },
+    "icon-size": {
+      "$value": "1.125rem",
+      "$type": "dimension"
+    },
+    "shadow": {
+      "$value": "{shadow.lg}",
+      "$type": "other"
     }
   }
 }

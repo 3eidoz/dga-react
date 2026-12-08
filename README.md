@@ -58,8 +58,8 @@ import "@mashrabiya-ui/styles/index.css";
 import { Alert, Button, TextInput } from "@mashrabiya-ui/components";
 ```
 
-Set `lang` and `dir` on your document. Wrap the app in React Aria's `I18nProvider` if the
-locale differs from the browser's. No text is built in: every label is a prop.
+Set `lang` and `dir` on your document. Wrap the app in `MashrabiyaProvider` (`locale`, optional `direction`)
+if the locale differs from the browser's, or to theme overlays on a subtree. No text is built in: every label is a prop.
 IBM Plex Sans Arabic is referenced but not bundled; load it in your application.
 
 ## License

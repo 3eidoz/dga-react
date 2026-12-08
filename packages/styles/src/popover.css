@@ -1,0 +1,30 @@
+/* Shared rules for content React Aria renders at the end of the document (ADR 0006). Component files add their
+   own size and spacing. The layer is a token so a page can slot its own layers between ours. */
+.msh-popover {
+  z-index: var(--msh-semantic-layer-popover);
+  box-sizing: border-box;
+  max-inline-size: calc(100vw - 2 * var(--msh-space-4));
+  border: var(--msh-border-width-thin) solid var(--msh-semantic-border-default);
+  border-radius: var(--msh-radius-md);
+  background: var(--msh-semantic-surface-default);
+  box-shadow: var(--msh-shadow-md);
+  color: var(--msh-semantic-text-default);
+}
+
+.msh-popover:focus-visible {
+  outline: var(--msh-border-width-thick) solid var(--msh-semantic-text-default);
+}
+
+/* Shadows disappear in forced colours; the border keeps the edge visible. */
+@media (forced-colors: active) {
+  .msh-popover {
+    border-color: CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .msh-popover {
+    transition: none;
+    animation: none;
+  }
+}

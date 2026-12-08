@@ -1,7 +1,7 @@
 # Localization
 
 - The application owns translations. Any i18n library works because text arrives as props.
-- Set `lang` and `dir` on `<html>`; use React Aria `I18nProvider` when the locale differs from the browser.
+- Set `lang` and `dir` on `<html>`; use `MashrabiyaProvider` (it wraps React Aria `I18nProvider`) when the locale differs from the browser or overlays must be themed on a subtree.
 - React Aria takes keyboard direction from that locale, not from the DOM `dir` attribute, so the two must match.
 - Forms use ARIA validation so error text is never the browser's own language.
 - Phone numbers, identifiers and email use `inputDirection="ltr"`.

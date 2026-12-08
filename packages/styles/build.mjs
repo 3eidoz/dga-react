@@ -16,17 +16,31 @@ await writeFile(at("./dist/base.css"), base);
 
 let all = base;
 const source = (name) => readFile(at(`./src/${name}.css`), "utf8");
-for (const name of ["button", "text-input", "alert", "link", "tag", "card", "accordion", "breadcrumbs"]) {
+for (const name of [
+  "button",
+  "text-input",
+  "alert",
+  "link",
+  "tag",
+  "card",
+  "accordion",
+  "breadcrumbs",
+  "popover",
+]) {
   const css = wrap("msh.components", await source(name));
   // Per-component files require base.css to be loaded first.
   await writeFile(at(`./dist/${name}.css`), layers + css);
   all += css;
 }
-// These reuse the field label and message rules, so each file carries them and works without text-input.css.
+// Field components reuse the label and message rules, so each file carries them and works without text-input.css.
 const field = wrap("msh.components", await source("text-input"));
-for (const name of ["textarea", "checkbox", "radio", "dropdown"]) {
+for (const name of ["textarea", "checkbox", "radio", "dropdown", "tooltip"]) {
   const css = wrap("msh.components", await source(name));
-  await writeFile(at(`./dist/${name}.css`), layers + field + css);
+  // Overlay files carry the shared popover rules too; the tooltip needs no field rules.
+  const popover = ["dropdown", "tooltip"].includes(name)
+    ? wrap("msh.components", await source("popover"))
+    : "";
+  await writeFile(at(`./dist/${name}.css`), layers + (name === "tooltip" ? "" : field) + popover + css);
   all += css;
 }
 await writeFile(at("./dist/index.css"), all);
