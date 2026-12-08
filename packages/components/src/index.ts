@@ -38,6 +38,14 @@ export {
   type DropdownInputProps,
   type DropdownItemProps,
 } from "./dropdown-input.js";
+export {
+  DropdownMenu,
+  DropdownMenuItem,
+  DropdownMenuSection,
+  type DropdownMenuItemProps,
+  type DropdownMenuProps,
+  type DropdownMenuSectionProps,
+} from "./dropdown-menu.js";
 export { Link, type LinkProps, type LinkVariant } from "./link.js";
 export { safeUrl } from "./safe-url.js";
 export { Modal, type ModalProps } from "./modal.js";

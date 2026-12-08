@@ -30,6 +30,7 @@
     "./popover.css": "./dist/popover.css",
     "./tooltip.css": "./dist/tooltip.css",
     "./modal.css": "./dist/modal.css",
+    "./menu.css": "./dist/menu.css",
     "./package.json": "./package.json"
   },
   "scripts": {
