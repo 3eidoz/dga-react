@@ -82,7 +82,9 @@ for (const story of stories) {
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
         .analyze();
       expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
-      await page.screenshot({ path: info.outputPath(`${story}-${locale.id}.png`), fullPage: true });
+      // Browsers cap screenshots at 32767px; long foundation pages (the color tokens) can exceed it.
+      const tall = await page.evaluate(() => document.documentElement.scrollHeight > 32000);
+      await page.screenshot({ path: info.outputPath(`${story}-${locale.id}.png`), fullPage: !tall });
       await page.setViewportSize({ width: 320, height: 800 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
     });
