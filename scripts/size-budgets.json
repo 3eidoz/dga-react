@@ -3,7 +3,7 @@
   "baseline": "DropdownInput",
   "css": {
     "indexMaxGzip": 25000,
-    "baseMaxGzip": 3840,
+    "baseMaxGzip": 4100,
     "perFileMaxGzip": 2700
   },
   "components": {
@@ -74,6 +74,18 @@
     "DropdownItem": {
       "maxGzip": 67700,
       "maxIncrement": 2800
+    },
+    "DropdownMenu": {
+      "maxGzip": 53200,
+      "maxIncrement": 2900
+    },
+    "DropdownMenuItem": {
+      "maxGzip": 21700,
+      "maxIncrement": 3800
+    },
+    "DropdownMenuSection": {
+      "maxGzip": 9900,
+      "maxIncrement": 1100
     },
     "ExpandableCard": {
       "maxGzip": 16700,

@@ -197,6 +197,19 @@ optional `.msh-modal__actions` (tertiary action first, then `.msh-modal__actions
   technology and stop it scrolling
 - `modal.css` needs `button.css` for the close button and actions
 
+## Dropdown menu
+
+`.msh-popover.msh-menu-popover` containing `.msh-menu[role=menu]`, which holds `.msh-menu__item` elements or
+`section.msh-menu__section` groups (`.msh-menu__label`, then items). An item holds the optional
+`.msh-menu__icon` (`aria-hidden`), `.msh-menu__label-text` and the optional `.msh-menu__trail`.
+
+- item state attributes: `data-hovered`, `data-focused`, `data-pressed`, `data-selected`, `data-focus-visible`,
+  `data-disabled`
+- colours, radii, minimum width (14rem, or the trigger width if larger), icon size and shadow are `--msh-menu-*`
+- the trigger is the consumer's element; it gets `aria-haspopup` and `aria-expanded`
+- non-React consumers must implement the menu button pattern themselves
+- `menu.css` includes the shared popover rules
+
 ## Theming
 
 Override `--msh-*` variables on `:root` for a brand theme. To theme one subtree, override the variables the

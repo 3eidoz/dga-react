@@ -8,7 +8,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-FRM-001 | Text Input | official-component | Partially aligned | P0 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
 | DGA-FDB-001 | Inline Alert | official-component | Partially aligned | P0 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
 | DGA-ACT-002 | Floating Button | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-ACT-003 | Dropdown Menu | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-08 |
+| DGA-ACT-003 | Dropdown Menu | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-08 |
 | DGA-ACT-004 | Link | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
 | DGA-ACT-005 | Chip | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-002 | Textarea | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
@@ -106,6 +106,11 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-FDB-001 Inline Alert: the action row takes the consumer's Buttons; Figma shows secondary-solid and transparent at md, which the component does not enforce
 - DGA-FDB-001 Inline Alert: stacking of actions under 40rem is my breakpoint, not read from Figma
 - DGA-FDB-001 Inline Alert: white style: icon glyph colour assumed to stay the tone colour (Figma export shows only the disc fill)
+- DGA-ACT-003 Dropdown Menu: built as DropdownMenu: a consumer Button (Figma Button-menu, chevron as endIcon) opening the Menu list styled from DGA-NAV-002; whether DGA means these as one component is still an Assumption
+- DGA-ACT-003 Dropdown Menu: the Figma section divider #cbd5e1 is not in the palette; neutral 300 (#d2d6db) is used
+- DGA-ACT-003 Dropdown Menu: the Button and Switch trail elements are not offered: a control inside a menu item is not accessible. Text, icon and tag trails are, announced as the item description
+- DGA-ACT-003 Dropdown Menu: the Icon and Avatar trigger types are any consumer element that forwards its ref; there is no Avatar component yet
+- DGA-ACT-003 Dropdown Menu: icons are consumer supplied; no DGA icon set
 - DGA-ACT-004 Link: hover and pressed colours darker than Figma (primary hover #54c08a, pressed #88d8ad, neutral pressed #9da4ae) for WCAG 1.4.3
 - DGA-ACT-004 Link: on-color states stay opaque white instead of 60 to 90 percent
 - DGA-ACT-004 Link: standalone links underline on hover; links are underlined by default
@@ -234,6 +239,7 @@ Values read from the Figma export for components that are not built yet. They ar
 - DGA-NAV-002 Menu: Menu list item variant properties: RTL, Trail element (None, Text, Icon, Button, Tag, Switch), State (Default, Hovered, Pressed, Selected, Focused, Disabled).
 - DGA-NAV-002 Menu: Item 225x40, radius 4, padding 8, gap 8, 24px leading icon, label 16/24 regular. Default text #161616. Hovered fill #f3f4f6, pressed #e5e7eb, selected fill #f3fcf6 with text #1b8354, focused 2px #161616 border, disabled text #9da4ae.
 - DGA-NAV-002 Menu: Container: white, 1px #d2d6db border, radius 8, shadow 0 24 48 at 18% #101828. It holds sections, each with a group label and a #cbd5e1 divider.
+- DGA-NAV-002 Menu: 2026-12-08: the Menu list styling is implemented inside DropdownMenu (DGA-ACT-003). A standalone NAV-002 component waits on the open question about its meaning (plan Wave 1 item 5).
 - DGA-NAV-003 Pagination: Pagination variant properties: RTL, Size (Small, Medium, Large; spelt "Meduim" in the file). _PaginationItem: State (Default, Hovered, Current Page, Focused, Opened), Size, Overflow.
 - DGA-NAV-003 Pagination: Items are square with radius 4: Large 40px (padding 8), Medium 32px (padding 6), Small 24px (padding 4). Gap 8. Page numbers 16/24 #161616, regular weight (Large Default reads medium weight, which looks like a stray override).
 - DGA-NAV-003 Pagination: Previous and next are Button instances at the ends of the row. Hovered fill #f3f4f6, focused 2px #161616 border.

@@ -1,0 +1,128 @@
+/* Dropdown Menu (DGA-ACT-003) using the Menu list (DGA-NAV-002). Also carries .msh-popover. */
+.msh-menu-popover {
+  min-inline-size: max(var(--msh-menu-min-width), var(--trigger-width, 0px));
+  max-block-size: var(--visual-viewport-height, 100vh);
+  overflow: auto;
+  border-color: var(--msh-menu-border);
+  border-radius: var(--msh-menu-radius);
+  background: var(--msh-menu-surface);
+  box-shadow: var(--msh-menu-shadow);
+}
+
+.msh-menu {
+  display: flex;
+  flex-direction: column;
+  padding: var(--msh-space-2);
+  outline: none;
+}
+
+/* With sections, each section carries the padding and the divider. */
+.msh-menu:has(> .msh-menu__section) {
+  padding: 0;
+}
+
+/* Figma puts 12px between the group label and the items, which sit flush with each other. */
+.msh-menu__section {
+  display: flex;
+  flex-direction: column;
+  padding: var(--msh-space-2);
+}
+
+.msh-menu__section + .msh-menu__section {
+  border-block-start: var(--msh-border-width-thin) solid var(--msh-menu-divider);
+}
+
+.msh-menu__label {
+  margin-block-end: var(--msh-space-3);
+  padding: var(--msh-space-2) var(--msh-space-2) 0;
+  color: var(--msh-menu-label);
+  font-size: var(--msh-font-size-xs);
+  font-weight: var(--msh-font-weight-bold);
+  line-height: var(--msh-font-line-height-xs);
+}
+
+.msh-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--msh-space-2);
+  min-block-size: 2.5rem;
+  box-sizing: border-box;
+  padding: var(--msh-space-2);
+  border-radius: var(--msh-menu-item-radius);
+  color: var(--msh-menu-item-text);
+  font-size: var(--msh-font-size-md);
+  line-height: var(--msh-font-line-height-md);
+  text-align: start;
+  outline: none;
+  cursor: pointer;
+}
+
+.msh-menu__item[data-hovered],
+.msh-menu__item[data-focused] {
+  background: var(--msh-menu-item-hover);
+}
+
+.msh-menu__item[data-pressed] {
+  background: var(--msh-menu-item-pressed);
+}
+
+.msh-menu__item[data-selected] {
+  background: var(--msh-menu-item-selected);
+  color: var(--msh-menu-item-selected-text);
+}
+
+.msh-menu__item[data-focus-visible] {
+  outline: var(--msh-border-width-thick) solid var(--msh-menu-focus);
+  outline-offset: calc(-1 * var(--msh-border-width-thick));
+}
+
+.msh-menu__item[data-disabled] {
+  background: none;
+  color: var(--msh-menu-item-disabled-text);
+  cursor: default;
+}
+
+.msh-menu__icon {
+  display: inline-flex;
+  flex: none;
+  inline-size: var(--msh-menu-icon-size);
+  block-size: var(--msh-menu-icon-size);
+}
+
+.msh-menu__icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.msh-menu__label-text {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.msh-menu__trail {
+  flex: none;
+  color: var(--msh-menu-trail);
+  font-size: var(--msh-font-size-sm);
+  line-height: var(--msh-font-line-height-sm);
+}
+
+.msh-menu__item[data-selected] .msh-menu__trail {
+  color: inherit;
+}
+
+@media (forced-colors: active) {
+  .msh-menu__item[data-focused],
+  .msh-menu__item[data-hovered] {
+    outline: var(--msh-border-width-thin) solid Highlight;
+    outline-offset: calc(-1 * var(--msh-border-width-thin));
+  }
+
+  .msh-menu__item[data-focus-visible] {
+    outline-width: var(--msh-border-width-thick);
+  }
+
+  .msh-menu__item[data-disabled] {
+    color: GrayText;
+  }
+}

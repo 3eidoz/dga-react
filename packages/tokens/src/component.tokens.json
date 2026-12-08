@@ -1038,5 +1038,76 @@
       "$value": "{shadow.3xl}",
       "$type": "other"
     }
+  },
+  "menu": {
+    "$description": "Read from the Figma Menu and Menu list item sets (DGA-ACT-003, DGA-NAV-002). The divider is #cbd5e1 in Figma, which is not in the palette; neutral 300 is used.",
+    "surface": {
+      "$value": "{color.white}",
+      "$type": "color"
+    },
+    "border": {
+      "$value": "{color.neutral.300}",
+      "$type": "color"
+    },
+    "divider": {
+      "$value": "{color.neutral.300}",
+      "$type": "color"
+    },
+    "item-text": {
+      "$value": "{color.black}",
+      "$type": "color"
+    },
+    "item-hover": {
+      "$value": "{color.neutral.100}",
+      "$type": "color"
+    },
+    "item-pressed": {
+      "$value": "{color.neutral.200}",
+      "$type": "color"
+    },
+    "item-selected": {
+      "$value": "{color.green.50}",
+      "$type": "color"
+    },
+    "item-selected-text": {
+      "$value": "{color.green.600}",
+      "$type": "color"
+    },
+    "item-disabled-text": {
+      "$value": "{color.neutral.400}",
+      "$type": "color"
+    },
+    "focus": {
+      "$value": "{color.black}",
+      "$type": "color"
+    },
+    "label": {
+      "$value": "{color.neutral.800}",
+      "$type": "color"
+    },
+    "trail": {
+      "$value": "{color.neutral.500}",
+      "$type": "color"
+    },
+    "radius": {
+      "$value": "{radius.md}",
+      "$type": "dimension"
+    },
+    "item-radius": {
+      "$value": "{radius.sm}",
+      "$type": "dimension"
+    },
+    "min-width": {
+      "$value": "14rem",
+      "$type": "dimension"
+    },
+    "icon-size": {
+      "$value": "1.5rem",
+      "$type": "dimension"
+    },
+    "shadow": {
+      "$value": "{shadow.2xl}",
+      "$type": "other"
+    }
   }
 }

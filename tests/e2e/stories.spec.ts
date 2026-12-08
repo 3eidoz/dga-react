@@ -38,6 +38,8 @@ const stories = [
   "components-alert--live-alerts",
   "components-tooltip--styles",
   "components-modal--confirmation",
+  "components-dropdownmenu--sections",
+  "components-dropdownmenu--selection",
   "components-modal--centered",
   "components-tooltip--placements",
   "foundations-overview--overview",
@@ -464,6 +466,41 @@ for (const { id, dir } of locales) {
     expect(result.violations.map((v) => v.id)).toEqual([]);
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+  });
+}
+
+for (const { id, dir } of locales) {
+  test(`dropdown menu ${id}: keyboard, direction, edge alignment, axe and fit at 320px`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await open(page, "components-dropdownmenu--sections", id);
+    const trigger = page.locator(".msh-button").first();
+    await trigger.focus();
+    await page.keyboard.press("ArrowDown");
+    const menu = page.getByRole("menu");
+    await expect(menu).toBeVisible();
+    await expect(page.locator(".msh-menu-popover")).not.toHaveAttribute("data-entering", /.*/);
+    await expect(menu).toHaveCSS("direction", dir);
+    await expect(page.locator(".msh-overlay-root .msh-menu")).toHaveCount(1);
+    const items = page.getByRole("menuitem");
+    await expect(items.first()).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    // The disabled item is skipped.
+    await expect(items.nth(2)).toBeFocused();
+    const t = (await trigger.boundingBox())!;
+    const m = (await page.locator(".msh-menu-popover").boundingBox())!;
+    // "bottom start": the menu's start edge lines up with the trigger's.
+    if (dir === "ltr") expect(Math.abs(m.x - t.x)).toBeLessThan(2);
+    else expect(Math.abs(m.x + m.width - (t.x + t.width))).toBeLessThan(2);
+    expect(m.x).toBeGreaterThanOrEqual(0);
+    expect(m.x + m.width).toBeLessThanOrEqual(320);
+    const result = await new AxeBuilder({ page })
+      .include(".msh-menu-popover")
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(result.violations.map((v) => v.id)).toEqual([]);
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeHidden();
     await expect(trigger).toBeFocused();
   });
 }

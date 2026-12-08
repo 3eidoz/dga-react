@@ -113,20 +113,26 @@
       "id": "DGA-ACT-003",
       "name": "Dropdown Menu",
       "classification": "official-component",
-      "status": "Not started",
+      "status": "Implemented",
       "officialRef": null,
-      "figmaRef": "Components Library / Dropdown Menu",
+      "figmaRef": "Components Library / Buttons / Button-menu and Menu / Menu",
       "priority": "P2",
-      "designFidelity": "figma read, not built",
-      "arabic": "no",
-      "english": "no",
-      "rtl": "no",
-      "ltr": "no",
-      "accessibility": "not assessed",
-      "responsive": "not assessed",
-      "tests": "none",
-      "docs": "none",
-      "deviations": [],
+      "designFidelity": "partial",
+      "arabic": "yes",
+      "english": "yes",
+      "rtl": "automated",
+      "ltr": "automated",
+      "accessibility": "automated only; manual screen reader testing pending",
+      "responsive": "320px fit automated",
+      "tests": "unit, browser",
+      "docs": "Storybook",
+      "deviations": [
+        "built as DropdownMenu: a consumer Button (Figma Button-menu, chevron as endIcon) opening the Menu list styled from DGA-NAV-002; whether DGA means these as one component is still an Assumption",
+        "the Figma section divider #cbd5e1 is not in the palette; neutral 300 (#d2d6db) is used",
+        "the Button and Switch trail elements are not offered: a control inside a menu item is not accessible. Text, icon and tag trails are, announced as the item description",
+        "the Icon and Avatar trigger types are any consumer element that forwards its ref; there is no Avatar component yet",
+        "icons are consumer supplied; no DGA icon set"
+      ],
       "issues": [],
       "version": "PC 4.0.0 (site), Figma community export 2026-11-08",
       "lastVerified": "2026-12-08",
@@ -1149,7 +1155,8 @@
       "figmaReadings": [
         "Menu list item variant properties: RTL, Trail element (None, Text, Icon, Button, Tag, Switch), State (Default, Hovered, Pressed, Selected, Focused, Disabled).",
         "Item 225x40, radius 4, padding 8, gap 8, 24px leading icon, label 16/24 regular. Default text #161616. Hovered fill #f3f4f6, pressed #e5e7eb, selected fill #f3fcf6 with text #1b8354, focused 2px #161616 border, disabled text #9da4ae.",
-        "Container: white, 1px #d2d6db border, radius 8, shadow 0 24 48 at 18% #101828. It holds sections, each with a group label and a #cbd5e1 divider."
+        "Container: white, 1px #d2d6db border, radius 8, shadow 0 24 48 at 18% #101828. It holds sections, each with a group label and a #cbd5e1 divider.",
+        "2026-12-08: the Menu list styling is implemented inside DropdownMenu (DGA-ACT-003). A standalone NAV-002 component waits on the open question about its meaning (plan Wave 1 item 5)."
       ]
     },
     {
