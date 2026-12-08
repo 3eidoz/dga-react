@@ -79,7 +79,7 @@ document.
 
 - item state attributes: `data-selected`, `data-hovered`, `data-pressed`, `data-focus-visible`, `data-disabled`
 - `--trigger-width` sizes the popover; React Aria sets it
-- variables overridden on a subtree do not reach the popover; theme it at the root
+- the popover also has `.msh-popover` (see Overlays); variables overridden on a subtree reach it only inside a `MashrabiyaProvider`
 - non-React consumers must implement the listbox behaviour themselves
 - `dropdown.css` includes the shared field rules
 
@@ -157,6 +157,31 @@ or `button.msh-breadcrumbs__more` (the fold). Every item except the last ends wi
 - the fold button needs its own accessible name (React: `expandLabel`); revealing the trail and moving focus is up to non-React consumers
 - the list wraps onto further lines when it is too wide
 - the compact mobile form (a back link only) is not provided
+
+## Overlays
+
+`.msh-popover` holds the shared rules for anything rendered at the end of the document: layer, border, radius,
+surface, shadow, a forced colours border and no motion under reduced motion. Component classes add size and
+spacing. `popover.css` is standalone; `dropdown.css` includes it.
+
+- layers, low to high: `--msh-semantic-layer-sticky` (100), `-modal` (200), `-popover` (300), `-tooltip` (400),
+  `-toast` (500, reserved). Not read from Figma; leave gaps for your own layers
+- without a provider, overlays render at the end of `body`, so theme them at `:root`
+- inside `MashrabiyaProvider` they render into `div.msh-overlay-root[lang][dir]` at the end of the provider, so
+  subtree variables reach them; `overlayClassName` adds a class to that element. An ancestor with `transform`,
+  `filter` or `contain` traps fixed positioning, so do not put the provider inside one
+
+## Tooltip
+
+`.msh-popover.msh-tooltip[data-inverted?][data-placement]` containing `.msh-tooltip__arrow > svg` (optional),
+`.msh-tooltip__icon` (optional, `aria-hidden`) and `.msh-tooltip__body` (`.msh-tooltip__title` optional,
+`.msh-tooltip__text`). Rendered at the end of the document or in the provider's overlay root.
+
+- layer `--msh-semantic-layer-tooltip`; colours, width (15rem), radius, padding, icon size and shadow are
+  `--msh-tooltip-*`
+- the arrow is hidden in forced colours; the transparent border is painted there instead
+- non-React consumers must show it on hover and focus, hide it on Escape, and link it with `aria-describedby`
+- `tooltip.css` includes the shared popover rules
 
 ## Theming
 

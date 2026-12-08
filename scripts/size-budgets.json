@@ -83,6 +83,10 @@
       "maxGzip": 700,
       "maxIncrement": 500
     },
+    "MashrabiyaProvider": {
+      "maxGzip": 1400,
+      "maxIncrement": 300
+    },
     "Radio": {
       "maxGzip": 21600,
       "maxIncrement": 2900
@@ -90,6 +94,10 @@
     "RadioGroup": {
       "maxGzip": 21600,
       "maxIncrement": 2900
+    },
+    "safeUrl": {
+      "maxGzip": 400,
+      "maxIncrement": 200
     },
     "SelectableCard": {
       "maxGzip": 19800,
@@ -99,17 +107,17 @@
       "maxGzip": 600,
       "maxIncrement": 300
     },
-    "TextInput": {
-      "maxGzip": 13700,
-      "maxIncrement": 1400
-    },
     "Textarea": {
       "maxGzip": 13500,
       "maxIncrement": 1300
     },
-    "safeUrl": {
-      "maxGzip": 400,
-      "maxIncrement": 200
+    "TextInput": {
+      "maxGzip": 13700,
+      "maxIncrement": 1400
+    },
+    "Tooltip": {
+      "maxGzip": 16500,
+      "maxIncrement": 2500
     }
   }
 }

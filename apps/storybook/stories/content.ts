@@ -48,6 +48,14 @@ export const content = {
     close: "إغلاق",
     showAlert: "إظهار التنبيه مرة أخرى",
     alertActions: { details: "عرض التفاصيل", dismiss: "تجاهل" },
+    tooltip: {
+      trigger: "رقم الهوية",
+      title: "أين أجد رقم الهوية؟",
+      text: "عشرة أرقام تبدأ بالرقم 1 للمواطنين و2 للمقيمين.",
+      short: "يحفظ مسودة",
+      save: "حفظ",
+      placements: { top: "أعلى", bottom: "أسفل", start: "البداية", end: "النهاية" },
+    },
     tones: { info: "معلومة", success: "نجاح", warning: "تحذير", danger: "خطأ", neutral: "ملاحظة" },
     tags: {
       neutral: "مسودة",
@@ -158,6 +166,14 @@ export const content = {
     close: "Close",
     showAlert: "Show the alert again",
     alertActions: { details: "View details", dismiss: "Dismiss" },
+    tooltip: {
+      trigger: "National ID",
+      title: "Where is my ID number?",
+      text: "Ten digits, starting with 1 for citizens and 2 for residents.",
+      short: "Saves a draft",
+      save: "Save",
+      placements: { top: "Top", bottom: "Bottom", start: "Start", end: "End" },
+    },
     tones: { info: "Information", success: "Success", warning: "Warning", danger: "Error", neutral: "Note" },
     tags: {
       neutral: "Draft",
