@@ -1,0 +1,130 @@
+/* Modal (DGA-FDB-004). The scrim covers the viewport; the dialog sits centred in it. */
+.msh-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--msh-semantic-layer-modal);
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: var(--msh-space-4);
+  overflow-y: auto;
+  background: var(--msh-modal-scrim);
+}
+
+.msh-modal {
+  box-sizing: border-box;
+  inline-size: min(var(--msh-modal-width), 100%);
+  max-block-size: calc(100dvh - 2 * var(--msh-space-4));
+  overflow-y: auto;
+  border-radius: var(--msh-modal-radius);
+  background: var(--msh-modal-surface);
+  box-shadow: var(--msh-modal-shadow);
+}
+
+.msh-modal__dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--msh-modal-gap);
+  padding: var(--msh-modal-padding);
+  outline: none;
+}
+
+.msh-modal__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--msh-space-2);
+}
+
+.msh-modal__top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--msh-space-2);
+}
+
+.msh-modal__icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--msh-modal-icon-size);
+  block-size: var(--msh-modal-icon-size);
+  border-radius: var(--msh-radius-full);
+  background: var(--msh-modal-icon-background);
+}
+
+.msh-modal__icon > svg {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+.msh-modal__close {
+  margin-inline-start: auto;
+}
+
+.msh-modal__title {
+  margin: 0;
+  color: var(--msh-modal-title);
+  font-size: var(--msh-font-size-lg);
+  font-weight: var(--msh-font-weight-semibold);
+  line-height: var(--msh-font-line-height-lg);
+}
+
+.msh-modal__body {
+  padding-block-end: var(--msh-space-4);
+  color: var(--msh-modal-text);
+  font-size: var(--msh-font-size-sm);
+  line-height: var(--msh-font-line-height-sm);
+}
+
+.msh-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--msh-space-2);
+}
+
+.msh-modal__actions-end {
+  display: flex;
+  gap: var(--msh-space-2);
+  margin-inline-start: auto;
+}
+
+.msh-modal[data-align="center"] :is(.msh-modal__header, .msh-modal__body) {
+  align-items: center;
+  text-align: center;
+}
+
+.msh-modal[data-align="center"] .msh-modal__actions {
+  justify-content: center;
+}
+
+.msh-modal[data-align="center"] .msh-modal__actions-end {
+  margin-inline-start: 0;
+}
+
+/* Figma Mobile (320px): actions stack and fill the width. DOM order is kept, so the primary action is last. */
+@media (max-width: 30rem) {
+  .msh-modal__actions,
+  .msh-modal__actions-end {
+    flex-direction: column;
+    align-items: stretch;
+    inline-size: 100%;
+  }
+
+  .msh-modal__actions-end {
+    margin-inline-start: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .msh-modal {
+    border: var(--msh-border-width-thin) solid CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .msh-modal-overlay,
+  .msh-modal {
+    transition: none;
+    animation: none;
+  }
+}

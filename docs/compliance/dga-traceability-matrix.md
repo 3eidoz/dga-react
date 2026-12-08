@@ -40,7 +40,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-DSP-014 | Structured List | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FDB-002 | Notification | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FDB-003 | Notification Toast | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-FDB-004 | Modal | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-08 |
+| DGA-FDB-004 | Modal | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-08 |
 | DGA-FDB-005 | Tooltip | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-08 |
 | DGA-FDB-006 | Rating | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-STS-001 | Loading | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
@@ -151,6 +151,11 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-DSP-002 Card: featured icon and image are consumer supplied placeholders, no DGA icon set or imagery
 - DGA-DSP-002 Card: rating and custom-element slots are plain children, no dedicated parts
 - DGA-DSP-008 Digital Stamp: Reserved identity element; no asset may be shipped
+- DGA-FDB-004 Modal: scrim colour is an Assumption (alpha black 50%, no blur): Figma has no overlay in the public Modal set
+- DGA-FDB-004 Modal: on narrow screens the actions stack in DOM order, so the primary action is last; the Figma Mobile variant puts it first, which would make the visual and focus orders differ
+- DGA-FDB-004 Modal: the featured icon and close glyph are consumer supplied or placeholders; no DGA icon set
+- DGA-FDB-004 Modal: Body Content: Placeholder (custom content) is the children prop; there is no fixed slot shape
+- DGA-FDB-004 Modal: the layer (z-index) and the forced colours border are library choices
 - DGA-FDB-005 Tooltip: placement is logical (top, bottom, start, end) and flips when there is no room; the Figma Beak alignment (Start, Center, End) and the trigger's Alignment are not exposed, the beak follows the trigger centre
 - DGA-FDB-005 Tooltip: Beak placement None is showArrow={false}
 - DGA-FDB-005 Tooltip: the icon is consumer supplied and hidden from assistive technology; no DGA icon set

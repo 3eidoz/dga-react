@@ -37,6 +37,8 @@ const stories = [
   "components-button--pending-on-press",
   "components-alert--live-alerts",
   "components-tooltip--styles",
+  "components-modal--confirmation",
+  "components-modal--centered",
   "components-tooltip--placements",
   "foundations-overview--overview",
   "foundations-color-system--color-system",
@@ -429,6 +431,39 @@ for (const { id, dir } of locales) {
     expect(result.violations.map((v) => v.id)).toEqual([]);
     await page.keyboard.press("Escape");
     await expect(tooltip).toBeHidden();
+    await expect(trigger).toBeFocused();
+  });
+}
+
+for (const { id, dir } of locales) {
+  test(`modal ${id}: focus, inert background, scroll lock, axe and fit at 320px`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await open(page, "components-modal--confirmation", id);
+    const trigger = page.locator(".msh-button").first();
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    const dialog = page.getByRole("alertdialog");
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveCSS("direction", dir);
+    await expect(page.locator(".msh-overlay-root .msh-modal")).toHaveCount(1);
+    expect(await dialog.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+    for (let i = 0; i < 5; i++) {
+      await page.keyboard.press("Tab");
+      expect(await dialog.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+    }
+    // The trigger is hidden from assistive technology while the modal is open.
+    expect(await trigger.evaluate((el) => !!el.closest("[aria-hidden=true], [inert]"))).toBe(true);
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe("hidden");
+    const box = (await page.locator(".msh-modal").boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(320);
+    const result = await new AxeBuilder({ page })
+      .include(".msh-modal")
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(result.violations.map((v) => v.id)).toEqual([]);
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
     await expect(trigger).toBeFocused();
   });
 }

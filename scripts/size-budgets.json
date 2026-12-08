@@ -87,6 +87,10 @@
       "maxGzip": 1400,
       "maxIncrement": 300
     },
+    "Modal": {
+      "maxGzip": 31200,
+      "maxIncrement": 4000
+    },
     "Radio": {
       "maxGzip": 21600,
       "maxIncrement": 2900
