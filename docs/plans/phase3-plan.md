@@ -405,7 +405,9 @@ Ranked by likelihood times impact. Likelihood and impact are my judgement, not m
 
 Reversal cost is relative and applies before any publication; everything gets more expensive after the first release.
 
-Owner answers, 2026-12-07: D1 keep the toggle first; D2 accept the DropdownInput cost as its own tier (about 65 kB gzip, the current ratchet) with no lighter build; D3 the manual screen reader pass runs before Wave 1. D4 to D9 are still open.
+Owner answers, 2026-12-07: D1 keep the toggle first; D2 accept the DropdownInput cost as its own tier (about 65 kB gzip, the current ratchet) with no lighter build; D3 the manual screen reader pass runs before Wave 1.
+
+Owner answers, 2026-12-08: D4 the proposed 18 components plus Skip Link, with Wave 4 as the cut line; D5 an ISO `YYYY-MM-DD` Gregorian value, optional Hijri display, numerals following the provider locale; D6 an optional provider; D7 settled by the standing rule that the local Figma exports are the reference (readings recorded in the matrix before each wave); D8 a native table with sort and selection; D9 per-component budgets as proposed in section 5, confirmed once with real wrappers.
 
 **D1. ExpandableCard panel order.** The matrix already records the deviation and marks it "owner approval pending" (Verified at the Card row).
 
