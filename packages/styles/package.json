@@ -31,6 +31,8 @@
     "./tooltip.css": "./dist/tooltip.css",
     "./modal.css": "./dist/modal.css",
     "./menu.css": "./dist/menu.css",
+    "./pagination.css": "./dist/pagination.css",
+    "./skip-link.css": "./dist/skip-link.css",
     "./package.json": "./package.json"
   },
   "scripts": {

@@ -210,6 +210,23 @@ optional `.msh-modal__actions` (tertiary action first, then `.msh-modal__actions
 - non-React consumers must implement the menu button pattern themselves
 - `menu.css` includes the shared popover rules
 
+## Pagination
+
+`nav.msh-pagination[data-size="lg|md|sm"][aria-label] > ul.msh-pagination__list > li`, each holding a page
+(`a.msh-pagination__page` or `button.msh-pagination__page`, the current one with `aria-current="page"`), a
+decorative `.msh-pagination__ellipsis` inside an `aria-hidden` item, or previous and next, which use the Button
+contract (`.msh-button[data-variant="subtle"][data-icon-only]`, a disabled `button` at either end) with the
+arrow inside `.msh-pagination__arrow`.
+
+- the current page bar (24 by 3, green 600) is `::after`; it becomes CanvasText in forced colours
+- arrows mirror under `[dir="rtl"]`
+- `pagination.css` needs `button.css`
+
+## Skip link
+
+`a.msh-skip-link[href^="#"]`, clipped to 1px until `:focus`, then fixed at the start corner above every layer.
+A community extension (COM-010), not a DGA design. The target needs `tabindex="-1"` unless it is focusable.
+
 ## Theming
 
 Override `--msh-*` variables on `:root` for a brand theme. To theme one subtree, override the variables the

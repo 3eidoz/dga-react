@@ -48,6 +48,13 @@ export const content = {
     close: "إغلاق",
     showAlert: "إظهار التنبيه مرة أخرى",
     alertActions: { details: "عرض التفاصيل", dismiss: "تجاهل" },
+    pagination: {
+      label: "صفحات النتائج",
+      previous: "الصفحة السابقة",
+      next: "الصفحة التالية",
+      page: (text: string) => `الصفحة ${text}`,
+    },
+    skip: { link: "تخطَّ إلى المحتوى الرئيسي", main: "المحتوى الرئيسي", hint: "اضغط Tab لإظهار الرابط." },
     menu: {
       actions: "الإجراءات",
       request: "الطلب",
@@ -193,6 +200,13 @@ export const content = {
     close: "Close",
     showAlert: "Show the alert again",
     alertActions: { details: "View details", dismiss: "Dismiss" },
+    pagination: {
+      label: "Results pages",
+      previous: "Previous page",
+      next: "Next page",
+      page: (text: string) => `Page ${text}`,
+    },
+    skip: { link: "Skip to main content", main: "Main content", hint: "Press Tab to show the link." },
     menu: {
       actions: "Actions",
       request: "Request",

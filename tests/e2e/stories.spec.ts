@@ -39,6 +39,9 @@ const stories = [
   "components-tooltip--styles",
   "components-modal--confirmation",
   "components-dropdownmenu--sections",
+  "components-pagination--sizes",
+  "components-pagination--client-state",
+  "components-skiplink--default",
   "components-dropdownmenu--selection",
   "components-modal--centered",
   "components-tooltip--placements",
@@ -58,7 +61,7 @@ async function open(page: Page, story: string, locale: string) {
   await page.goto(`/iframe.html?id=${story}&viewMode=story&globals=locale:${locale};a11y.manual:!true`);
   await page
     .locator(
-      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs)",
+      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-skip-link)",
     )
     .first()
     .waitFor();
@@ -504,6 +507,50 @@ for (const { id, dir } of locales) {
     await expect(trigger).toBeFocused();
   });
 }
+
+for (const { id, dir } of locales) {
+  test(`pagination ${id}: arrows follow the reading direction, current bar, fit at 320px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await open(page, "components-pagination--client-state", id);
+    const nav = page.locator(".msh-pagination");
+    const prev = nav.locator(".msh-button").first();
+    const next = nav.locator(".msh-button").last();
+    await expect(prev).toBeDisabled();
+    // Previous sits at the start edge and its arrow points to the start.
+    const p = (await prev.boundingBox())!;
+    const n = (await next.boundingBox())!;
+    expect(dir === "ltr" ? p.x < n.x : p.x > n.x).toBe(true);
+    const scale = await prev.locator("svg").evaluate((el) => getComputedStyle(el).scale);
+    expect(scale).toBe(dir === "rtl" ? "-1 1" : "none");
+    await next.click();
+    const current = nav.locator('[aria-current="page"]');
+    await expect(current).toHaveText("2");
+    const bar = await current.evaluate((el) => {
+      const after = getComputedStyle(el, "::after");
+      return { width: after.width, height: after.height, color: after.backgroundColor };
+    });
+    expect(bar).toEqual({ width: "24px", height: "3px", color: "rgb(27, 131, 84)" });
+    await expect(prev).toBeEnabled();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  });
+}
+
+test("the skip link appears on the first Tab and moves focus to the main landmark", async ({
+  page,
+  browserName,
+}) => {
+  await open(page, "components-skiplink--default", "en");
+  const link = page.locator(".msh-skip-link");
+  expect((await link.boundingBox())!.width).toBeLessThanOrEqual(1);
+  // WebKit on macOS skips links on Tab unless the user turns that on; Option+Tab reaches them.
+  await page.keyboard.press(browserName === "webkit" && process.platform === "darwin" ? "Alt+Tab" : "Tab");
+  await expect(link).toBeFocused();
+  expect((await link.boundingBox())!.width).toBeGreaterThan(40);
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#story-main")).toBeFocused();
+});
 
 test("dropdown.css works with base.css alone, in either load order with the field rules", async ({
   page,

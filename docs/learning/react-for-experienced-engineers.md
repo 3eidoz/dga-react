@@ -219,6 +219,19 @@ Pitfall: a provider placed inside an element with `transform`, `filter` or `cont
 
 Exercise 17: render a `DropdownInput` inside `<div style="--msh-semantic-surface-default: lightyellow">`, once with and once without `MashrabiyaProvider`. Predict which popover turns yellow, then check in Storybook and explain using the two trees (React and DOM).
 
+## Milestone: native navigation (Phase 3 Wave 2)
+
+| Concept                          | Where                                  | Point                                                                                                                                                                   |
+| -------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Server components by default     | `pagination.tsx` has no `"use client"` | link mode passes only strings and a function called during render, so it renders on the server and works without JavaScript; button mode needs a client parent          |
+| Discriminated unions for modes   | `getHref` or `onPageChange`            | each branch sets the other to `never`, so passing both, or neither, is a type error rather than a runtime surprise                                                      |
+| Pure helpers, tested alone       | `paginationRange()`                    | the tricky part (when to collapse pages) is a pure function with table tests; the component only maps its output to markup                                              |
+| An API that prevents a WCAG fail | `pageLabel(text, page)`                | given only the number, a consumer wrote Western digits into the name while showing Arabic-Indic ones (2.5.3 Label in Name); passing the visible text fixes it by design |
+
+Pitfall: WebKit on macOS does not stop on links with Tab unless the user turns that on. A keyboard test that passes in Chromium can fail there for a reason that is not a bug; know the platform before you "fix" the component.
+
+Exercise 18: add an `aria-label` to the ellipsis instead of hiding it, and argue with a screen reader in hand whether it helps or adds noise.
+
 ## Pitfalls
 
 A timer after an event is a window in which the page is wrong: `useTabStop` fixed the tab stops in a `setTimeout` after focus, and a fast second Tab ran inside that window (an intermittent Chromium failure, fixed on `fix/radio-tab-stop-flake`). Do the work in the event itself when the state it needs is already settled; defer only when it is not (form reset). A flaky test is usually a real race the test happens to be fast enough to hit, so reproduce it before you retry it. Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).

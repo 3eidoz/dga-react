@@ -103,6 +103,14 @@
       "maxGzip": 31200,
       "maxIncrement": 4000
     },
+    "Pagination": {
+      "maxGzip": 1900,
+      "maxIncrement": 1600
+    },
+    "paginationRange": {
+      "maxGzip": 400,
+      "maxIncrement": 300
+    },
     "Radio": {
       "maxGzip": 21600,
       "maxIncrement": 2900
@@ -118,6 +126,10 @@
     "SelectableCard": {
       "maxGzip": 19800,
       "maxIncrement": 3300
+    },
+    "SkipLink": {
+      "maxGzip": 300,
+      "maxIncrement": 200
     },
     "Tag": {
       "maxGzip": 600,
