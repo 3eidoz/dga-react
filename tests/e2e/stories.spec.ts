@@ -83,8 +83,11 @@ for (const story of stories) {
         .analyze();
       expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
       // Browsers cap screenshots at 32767px; long foundation pages (the color tokens) can exceed it.
-      const tall = await page.evaluate(() => document.documentElement.scrollHeight > 32000);
-      await page.screenshot({ path: info.outputPath(`${story}-${locale.id}.png`), fullPage: !tall });
+      const path = info.outputPath(`${story}-${locale.id}.png`);
+      await page.screenshot({ path, fullPage: true }).catch(async (error: Error) => {
+        if (!error.message.includes("32767")) throw error;
+        await page.screenshot({ path });
+      });
       await page.setViewportSize({ width: 320, height: 800 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
     });
