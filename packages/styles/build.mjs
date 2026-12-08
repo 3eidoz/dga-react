@@ -26,6 +26,7 @@ for (const name of [
   "accordion",
   "breadcrumbs",
   "popover",
+  "modal",
 ]) {
   const css = wrap("msh.components", await source(name));
   // Per-component files require base.css to be loaded first.

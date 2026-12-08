@@ -210,6 +210,8 @@ Exercise 16: add a dark-mode column to the colour page. Decide where the dark va
 | Defaults derived from a parent    | `useLocale()` inside `I18nProvider`         | direction comes from the locale unless a prop overrides it; the inner component exists because a hook reads the nearest provider above it, never one in the same component |
 | Slot props through `Focusable`    | `tooltip.tsx`                               | React Aria merges `onFocus`, `aria-describedby` and a ref into the child; the child must spread props onto its DOM node and forward the ref, or the tooltip never opens    |
 | A type narrower than the runtime  | `children as ReactElement<..., string>`     | `Focusable` is typed for DOM elements only, but works with any component that forwards; the cast is local, commented and covered by a test that checks `aria-describedby`  |
+| Render props for `close`          | `actions={(close) => ...}` in `modal.tsx`   | the dialog owns its open state; a function child receives `close` so buttons inside can end it without the page holding state                                              |
+| Async focus restore               | `waitFor` in `modal.test.tsx`               | React Aria returns focus on the next frame after closing; asserting synchronously tests timing, not behaviour                                                              |
 
 Pitfall: a provider placed inside an element with `transform`, `filter` or `contain` traps `position: fixed`, so overlays rendered into it are positioned and clipped by that ancestor. Body mount avoids it, which is why the provider is optional.
 

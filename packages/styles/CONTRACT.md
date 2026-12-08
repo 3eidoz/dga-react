@@ -183,6 +183,20 @@ spacing. `popover.css` is standalone; `dropdown.css` includes it.
 - non-React consumers must show it on hover and focus, hide it on Escape, and link it with `aria-describedby`
 - `tooltip.css` includes the shared popover rules
 
+## Modal
+
+`.msh-modal-overlay` (fixed, full viewport, the scrim) containing `.msh-modal[data-align="start|center"]` and
+`.msh-modal__dialog[role=dialog|alertdialog]`, which holds `.msh-modal__header` (`.msh-modal__top` with the
+optional `.msh-modal__icon` and `.msh-modal__close`, then `.msh-modal__title`), `.msh-modal__body` and the
+optional `.msh-modal__actions` (tertiary action first, then `.msh-modal__actions-end`).
+
+- layer `--msh-semantic-layer-modal`; surface, text, width (37.5rem), radius, padding, gap, icon and shadow are
+  `--msh-modal-*`; `--msh-modal-scrim` is an Assumption (black at 50%), not a Figma reading
+- below 30rem the actions stack at full width in DOM order
+- non-React consumers must trap focus, close on Escape, restore focus, hide the page from assistive
+  technology and stop it scrolling
+- `modal.css` needs `button.css` for the close button and actions
+
 ## Theming
 
 Override `--msh-*` variables on `:root` for a brand theme. To theme one subtree, override the variables the

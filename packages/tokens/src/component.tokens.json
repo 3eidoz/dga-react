@@ -991,5 +991,52 @@
       "$value": "{shadow.lg}",
       "$type": "other"
     }
+  },
+  "modal": {
+    "$description": "Read from the Figma Modals set (DGA-FDB-004), except scrim, which Figma does not specify on a public page (Assumption).",
+    "surface": {
+      "$value": "{color.white}",
+      "$type": "color"
+    },
+    "title": {
+      "$value": "{color.neutral.800}",
+      "$type": "color"
+    },
+    "text": {
+      "$value": "{color.neutral.700}",
+      "$type": "color"
+    },
+    "icon-background": {
+      "$value": "{color.neutral.50}",
+      "$type": "color"
+    },
+    "scrim": {
+      "$value": "{color.alpha.black.50}",
+      "$type": "color"
+    },
+    "width": {
+      "$value": "37.5rem",
+      "$type": "dimension"
+    },
+    "radius": {
+      "$value": "{radius.md}",
+      "$type": "dimension"
+    },
+    "padding": {
+      "$value": "{space.6}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.2}",
+      "$type": "dimension"
+    },
+    "icon-size": {
+      "$value": "2.5rem",
+      "$type": "dimension"
+    },
+    "shadow": {
+      "$value": "{shadow.3xl}",
+      "$type": "other"
+    }
   }
 }
