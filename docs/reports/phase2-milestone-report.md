@@ -94,7 +94,7 @@ Answered 2026-12-07 (Phase 3 plan D1 to D3, recorded in `docs/implementation-sta
 
 ## Open items
 
-- ~~Apply the cross-spawn update.~~ Done 2026-12-07: 7.1.2 in the lockfile; The glob and minimatch moderates followed through two overrides in `pnpm-workspace.yaml`; `pnpm audit` now reports 1 low finding (minimatch through ESLint), waiting for its fix to clear the release quarantine.
+- ~~Apply the cross-spawn update.~~ Done 2026-12-07: 7.1.2 in the lockfile; the glob and minimatch moderates followed through two overrides in `pnpm-workspace.yaml`. The last low finding (minimatch through ESLint) was fixed on 2026-12-08 with minimatch 11.0.10 in the lockfile, after its release cleared the quarantine; `pnpm audit` now reports no known vulnerabilities.
 - The DGA permission request is drafted and not sent; the npm scope, GitHub name and trademark search are still open. These are in `docs/implementation-status.md`.
 - Phase 1 gaps remain: Changesets, secret and code scanning, visual regression, and a first CI run on GitHub.
 - Not built from the Figma variants listed in the matrix: Textarea read-only and character count, Dropdown multiple selection, search and icons, Text Input end icon, Tag removable (a separate DGA component), Card rating and tag slots in `SelectableCard`.
