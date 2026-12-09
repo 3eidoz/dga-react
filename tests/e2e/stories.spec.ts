@@ -1027,6 +1027,8 @@ for (const { id, dir } of locales) {
       page,
     }) => {
       await page.setViewportSize({ width: 320, height: 640 });
+      // Reduced motion shows the panel in place, so its position can be measured without racing the slide.
+      await page.emulateMedia({ reducedMotion: "reduce" });
       await open(page, `components-slideoutmenu--${tone}`, id);
       const trigger = page.locator(".msh-button").first();
       await trigger.focus();
@@ -1034,7 +1036,7 @@ for (const { id, dir } of locales) {
       const dialog = page.getByRole("dialog");
       await expect(dialog).toBeVisible();
       await expect(dialog).toHaveCSS("direction", dir);
-      await expect(page.locator(".msh-slideout")).not.toHaveAttribute("data-entering", /.*/);
+
       const box = (await page.locator(".msh-slideout").boundingBox())!;
       expect(box.width).toBeLessThanOrEqual(320);
       if (dir === "ltr") expect(Math.round(box.x)).toBe(0);
