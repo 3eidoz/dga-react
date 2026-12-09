@@ -985,7 +985,6 @@ for (const { id, dir } of locales) {
     await expect(dialog).toBeVisible();
     await expect(dialog).toHaveCSS("direction", dir);
     await expect(page.locator(".msh-modal-overlay, .msh-nav-drawer-overlay")).toHaveCount(1);
-
     const box = (await page.locator(".msh-nav-drawer-modal").boundingBox())!;
     expect(box.width).toBeLessThanOrEqual(320);
     if (dir === "ltr") expect(Math.round(box.x)).toBe(0);
@@ -1036,7 +1035,6 @@ for (const { id, dir } of locales) {
       const dialog = page.getByRole("dialog");
       await expect(dialog).toBeVisible();
       await expect(dialog).toHaveCSS("direction", dir);
-
       const box = (await page.locator(".msh-slideout").boundingBox())!;
       expect(box.width).toBeLessThanOrEqual(320);
       if (dir === "ltr") expect(Math.round(box.x)).toBe(0);
@@ -1056,4 +1054,52 @@ for (const { id, dir } of locales) {
       await expect(trigger).toBeFocused();
     });
   }
+}
+
+for (const { id, dir } of locales) {
+  test(`page shell ${id}: landmarks, skip link, axe and fit at 320px and 1280px`, async ({
+    page,
+    browserName,
+  }) => {
+    await open(page, "patterns-page-shell--page", id);
+    await expect(page.locator("html")).toHaveAttribute("dir", dir);
+    for (const width of [1280, 320]) {
+      await page.setViewportSize({ width, height: 800 });
+      // One banner, one main and one contentinfo; every navigation has its own label (ADR 0009).
+      await expect(page.getByRole("banner")).toHaveCount(1);
+      await expect(page.getByRole("main")).toHaveCount(1);
+      await expect(page.getByRole("contentinfo")).toHaveCount(1);
+      const labels = await page
+        .getByRole("navigation")
+        .evaluateAll((els) => els.map((e) => e.getAttribute("aria-label")));
+      // Below 960px the main navigation is collapsed behind its menu button and leaves the accessibility tree.
+      const expected = width >= 960 ? 5 : 4;
+      expect(labels).toHaveLength(expected);
+      expect(new Set(labels).size).toBe(expected);
+      const result = await new AxeBuilder({ page })
+        .include("#storybook-root")
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+        .withRules([
+          "landmark-unique",
+          "landmark-one-main",
+          "landmark-no-duplicate-banner",
+          "landmark-no-duplicate-contentinfo",
+          "landmark-banner-is-top-level",
+          "landmark-contentinfo-is-top-level",
+          "landmark-main-is-top-level",
+          "region",
+          "page-has-heading-one",
+        ])
+        .analyze();
+      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
+    // The first Tab stop is the skip link, and activating it moves focus into main.
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.keyboard.press(browserName === "webkit" && process.platform === "darwin" ? "Alt+Tab" : "Tab");
+    const skip = page.locator(".msh-skip-link");
+    await expect(skip).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("main")).toBeFocused();
+  });
 }
