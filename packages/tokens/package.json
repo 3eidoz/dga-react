@@ -18,6 +18,8 @@
     },
     "./css": "./dist/tokens.css",
     "./tokens.css": "./dist/tokens.css",
+    "./core.css": "./dist/core.css",
+    "./components/*.css": "./dist/components/*.css",
     "./json": "./dist/tokens.json",
     "./package.json": "./package.json"
   },

@@ -1,4 +1,5 @@
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
@@ -9,9 +10,43 @@ const wrap = (layer, css) => `@layer ${layer} {\n${css}}\n`;
 await rm(at("./dist"), { recursive: true, force: true });
 await mkdir(at("./dist"));
 
-const tokens = await readFile(require.resolve("@mashrabiya-ui/tokens/css"), "utf8");
-const base =
-  layers + wrap("msh.tokens", tokens) + wrap("msh.base", await readFile(at("./src/base.css"), "utf8"));
+// Core tokens (primitive and semantic) go in base.css. Component tokens go in the stylesheets that use them (ADR 0013):
+// each file gets the groups it references, plus any group those reference in turn.
+const core = await readFile(require.resolve("@mashrabiya-ui/tokens/core.css"), "utf8");
+const groupsDir = join(dirname(require.resolve("@mashrabiya-ui/tokens/core.css")), "components");
+const groupCss = new Map();
+for (const file of (await readdir(groupsDir)).filter((f) => f.endsWith(".css"))) {
+  groupCss.set(file.slice(0, -4), await readFile(join(groupsDir, file), "utf8"));
+}
+const declarations = (css) => css.slice(css.indexOf("{") + 1, css.lastIndexOf("}"));
+function tokensFor(css) {
+  const used = new Set();
+  const queue = [css];
+  while (queue.length) {
+    const text = queue.pop();
+    for (const [group, groupSource] of groupCss) {
+      if (!used.has(group) && text.includes(`var(--msh-${group}-`)) {
+        used.add(group);
+        queue.push(groupSource);
+      }
+    }
+  }
+  return used;
+}
+const tokenLayer = (groups) =>
+  groups.size === 0
+    ? ""
+    : wrap(
+        "msh.tokens",
+        `:where(:root) {${[...groups]
+          .sort()
+          .map((g) => declarations(groupCss.get(g)))
+          .join("")}}\n`,
+      );
+
+const baseRules = await readFile(at("./src/base.css"), "utf8");
+const baseGroups = tokensFor(baseRules);
+const base = layers + wrap("msh.tokens", core) + tokenLayer(baseGroups) + wrap("msh.base", baseRules);
 await writeFile(at("./dist/base.css"), base);
 
 let all = base;
@@ -39,7 +74,7 @@ for (const name of [
 ]) {
   const css = wrap("msh.components", await source(name));
   // Per-component files require base.css to be loaded first.
-  await writeFile(at(`./dist/${name}.css`), layers + css);
+  await writeFile(at(`./dist/${name}.css`), layers + tokenLayer(tokensFor(css)) + css);
   all += css;
 }
 // Field components reuse the label and message rules, so each file carries them and works without text-input.css.
@@ -50,10 +85,20 @@ for (const name of ["textarea", "checkbox", "radio", "dropdown", "tooltip", "men
   const popover = ["dropdown", "tooltip", "menu"].includes(name)
     ? wrap("msh.components", await source("popover"))
     : "";
-  await writeFile(
-    at(`./dist/${name}.css`),
-    layers + (["tooltip", "menu"].includes(name) ? "" : field) + popover + css,
-  );
+  const body = (["tooltip", "menu"].includes(name) ? "" : field) + popover + css;
+  await writeFile(at(`./dist/${name}.css`), layers + tokenLayer(tokensFor(body)) + body);
   all += css;
 }
-await writeFile(at("./dist/index.css"), all);
+// index.css is everything: every component token group once, then all the component rules.
+await writeFile(at("./dist/index.css"), base + tokenLayer(new Set(groupCss.keys())) + all.slice(base.length));
+
+// Guard for ADR 0013: every --msh-* variable a stylesheet reads must be defined by base.css or by the file itself.
+const defined = (css) => new Set([...css.matchAll(/(--msh-[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
+const read = (css) => new Set([...css.matchAll(/var\((--msh-[a-z0-9-]+)/g)].map((m) => m[1]));
+const baseDefined = defined(base);
+for (const file of (await readdir(at("./dist"))).filter((f) => f.endsWith(".css") && f !== "base.css")) {
+  const css = await readFile(at(`./dist/${file}`), "utf8");
+  const own = file === "index.css" ? new Set() : baseDefined;
+  const missing = [...read(css)].filter((name) => !own.has(name) && !defined(css).has(name));
+  if (missing.length) throw new Error(`${file} reads undefined variables: ${missing.join(", ")}`);
+}
