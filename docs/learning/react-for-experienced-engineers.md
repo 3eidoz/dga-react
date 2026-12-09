@@ -250,6 +250,8 @@ Exercise 20: Figma's selected drawer item failed contrast twice (white and green
 
 Exercise 21: both overlay panels (drawer and slideout) copy the same animation CSS. Extract the shared part, then decide whether per-component CSS files can still be imported alone. What does the one-file-per-component rule cost here?
 
+Exercise 22: the styles build now throws when a stylesheet reads a `--msh-*` variable that neither `base.css` nor the file defines. Break it on purpose with a typo in a token name to see the message, then find a case the check cannot catch (hint: a variable set by JavaScript at runtime).
+
 ## Pitfalls
 
 A timer after an event is a window in which the page is wrong: `useTabStop` fixed the tab stops in a `setTimeout` after focus, and a fast second Tab ran inside that window (an intermittent Chromium failure, fixed on `fix/radio-tab-stop-flake`). Do the work in the event itself when the state it needs is already settled; defer only when it is not (form reset). A flaky test is usually a real race the test happens to be fast enough to hit, so reproduce it before you retry it. Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).

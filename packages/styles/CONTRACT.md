@@ -3,7 +3,7 @@
 These class names, data attributes, DOM structure and `--msh-*` variables are public API.
 Changing them is a breaking change. Variables starting with `--_` are private.
 
-Load `index.css`, or `base.css` followed by per-component files.
+Load `index.css`, or `base.css` followed by per-component files. `base.css` holds only the primitive and semantic tokens and the base rules; each component file carries the component tokens it uses (ADR 0013).
 
 ## Button
 
