@@ -252,6 +252,12 @@ Exercise 21: both overlay panels (drawer and slideout) copy the same animation C
 
 Exercise 22: the styles build now throws when a stylesheet reads a `--msh-*` variable that neither `base.css` nor the file defines. Break it on purpose with a typo in a token name to see the message, then find a case the check cannot catch (hint: a variable set by JavaScript at runtime).
 
+## Milestone: first Wave 3 component, a server-only ProgressBar
+
+`progress-bar.tsx` has no "use client" and no hooks except `useId`, which is allowed in a server component and gives the label and helper text stable ids that match between server and browser. The fill width travels as a CSS custom property (`--_value`) in the `style` prop, so React sets one value and the stylesheet decides how it is used. An indeterminate bar is the absence of a value, not a flag: `value` undefined means no `aria-valuenow`. The discriminated union on `status` makes helper text required whenever a colour-only state would otherwise be the only signal.
+
+Exercise 23: the success fill had to be darkened because white 12px text on `#079455` fails 4.5:1. Compute the contrast ratio by hand from the two relative luminances, then change `value-text` to dark instead and compare which choice keeps the bar readable in forced colors.
+
 ## Pitfalls
 
 A timer after an event is a window in which the page is wrong: `useTabStop` fixed the tab stops in a `setTimeout` after focus, and a fast second Tab ran inside that window (an intermittent Chromium failure, fixed on `fix/radio-tab-stop-flake`). Do the work in the event itself when the state it needs is already settled; defer only when it is not (form reset). A flaky test is usually a real race the test happens to be fast enough to hit, so reproduce it before you retry it. Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).

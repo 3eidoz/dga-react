@@ -1,0 +1,113 @@
+.msh-progress {
+  --_h: var(--msh-progress-height-md);
+  --_fill: var(--msh-progress-fill-primary);
+  --_track: var(--msh-progress-track-background);
+  --_helper: var(--msh-progress-helper-text);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--msh-progress-gap);
+  box-sizing: border-box;
+  inline-size: 100%;
+  font-family: var(--msh-font-family-sans);
+  font-size: var(--msh-font-size-sm);
+  line-height: var(--msh-font-line-height-sm);
+}
+
+.msh-progress[data-size="sm"] {
+  --_h: var(--msh-progress-height-sm);
+}
+.msh-progress[data-size="lg"] {
+  --_h: var(--msh-progress-height-lg);
+}
+.msh-progress[data-tone="neutral"] {
+  --_fill: var(--msh-progress-fill-neutral);
+}
+.msh-progress[data-status="error"] {
+  --_fill: var(--msh-progress-fill-error);
+  --_track: var(--msh-progress-track-background-status);
+  --_helper: var(--msh-progress-helper-text-error);
+}
+.msh-progress[data-status="success"] {
+  --_fill: var(--msh-progress-fill-success);
+  --_track: var(--msh-progress-track-background-status);
+  --_helper: var(--msh-progress-helper-text-success);
+}
+
+.msh-progress__label {
+  color: var(--msh-progress-label-text);
+  font-weight: var(--msh-font-weight-medium);
+}
+
+.msh-progress__track {
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: var(--_h);
+  overflow: hidden;
+  border-radius: var(--msh-progress-radius);
+  background: var(--_track);
+}
+
+.msh-progress__fill {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  block-size: 100%;
+  inline-size: var(--_value, 0%);
+  border-radius: var(--msh-progress-radius);
+  background: var(--_fill);
+  transition: inline-size 200ms ease;
+}
+
+/* The figure sits inside the fill in the large size only. */
+.msh-progress__value {
+  padding-inline: var(--msh-progress-value-padding-inline);
+  color: var(--msh-progress-value-text);
+  font-size: var(--msh-font-size-xs);
+  font-weight: var(--msh-font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.msh-progress__helper {
+  color: var(--_helper);
+}
+
+/* Unknown duration: a segment that travels along the track. It stops when motion is reduced. */
+.msh-progress[data-indeterminate] .msh-progress__fill {
+  inline-size: 40%;
+  animation: msh-progress-slide 1.4s ease-in-out infinite;
+}
+@keyframes msh-progress-slide {
+  from {
+    margin-inline-start: -40%;
+  }
+  to {
+    margin-inline-start: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .msh-progress__fill {
+    transition: none;
+  }
+  .msh-progress[data-indeterminate] .msh-progress__fill {
+    animation: none;
+    inline-size: 100%;
+    opacity: 0.5;
+  }
+}
+
+@media (forced-colors: active) {
+  .msh-progress__track {
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+  .msh-progress__fill {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .msh-progress__value {
+    color: HighlightText;
+  }
+}

@@ -63,6 +63,7 @@ for (const name of [
   "popover",
   "modal",
   "pagination",
+  "progress-bar",
   "skip-link",
   "footer",
   "tabs",
