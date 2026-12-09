@@ -258,6 +258,10 @@ Exercise 22: the styles build now throws when a stylesheet reads a `--msh-*` var
 
 Exercise 23: the success fill had to be darkened because white 12px text on `#079455` fails 4.5:1. Compute the contrast ratio by hand from the two relative luminances, then change `value-text` to dark instead and compare which choice keeps the bar readable in forced colors.
 
+Second Wave 3 component, `ProgressIndicator`: a compound server component cannot share state through context (context needs a client component), so each step takes its own `status` instead of reading its index from the parent. The number in each circle is not React at all: a CSS counter on the list counts the steps, and `:lang(ar)` switches the counter style to Arabic-Indic digits. Choosing CSS for that kept the component free of props like `index` and `locale`.
+
+Exercise 24: add an optional `href` to `ProgressIndicatorStep` so completed steps can link back. Decide what happens to `aria-current`, to focus order and to the `statusLabel` text, and say which of those parts would force the component to become a client component (hint: none of them should).
+
 ## Pitfalls
 
 A timer after an event is a window in which the page is wrong: `useTabStop` fixed the tab stops in a `setTimeout` after focus, and a fast second Tab ran inside that window (an intermittent Chromium failure, fixed on `fix/radio-tab-stop-flake`). Do the work in the event itself when the state it needs is already settled; defer only when it is not (form reset). A flaky test is usually a real race the test happens to be fast enough to hit, so reproduce it before you retry it. Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).

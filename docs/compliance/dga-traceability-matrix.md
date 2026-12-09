@@ -20,7 +20,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-FRM-008 | Date Picker | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
 | DGA-FRM-009 | File Upload | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
 | DGA-FRM-010 | Slider | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-FRM-011 | Progress Indicator (Steps) | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
+| DGA-FRM-011 | Progress Indicator (Steps) | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing and forced colors pass pending | unit, browser | 2026-12-09 |
 | DGA-FRM-012 | Search Box | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-013 | Tags | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-06 |
 | DGA-FRM-014 | Filtration | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
@@ -133,6 +133,11 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-FRM-007 Dropdown Input: multiple selection, group labels, search, icons and read-only not implemented
 - DGA-FRM-007 Dropdown Input: chevron and check mark drawn in CSS
 - DGA-FRM-007 Dropdown Input: option text is a plain string
+- DGA-FRM-011 Progress Indicator (Steps): steps are not links or buttons and take no focus; the Figma hover and focus variants do not say what activating a step does
+- DGA-FRM-011 Progress Indicator (Steps): the upcoming step number is neutral 500 (#6c737f), not the Figma #d2d6db, which is 1.46:1 on white
+- DGA-FRM-011 Progress Indicator (Steps): the connector length follows the available width instead of the fixed 158px step width
+- DGA-FRM-011 Progress Indicator (Steps): the tick is drawn in CSS; no DGA icon set
+- DGA-FRM-011 Progress Indicator (Steps): a status in words is required on every step (statusLabel), so the state is not carried by colour or shape alone
 - DGA-FRM-013 Tags: follows the Figma variants (six tones, outline, rounded, three sizes); the website page describes different styles (standard and status types, selected, neutral, inverted, subtle, transparent)
 - DGA-FRM-013 Tags: font sizes set by the owner (12px md and sm, 10px xs) because the Figma export does not resolve them per variant; xs is semibold, md and sm medium
 - DGA-FRM-013 Tags: pill shape uses the full radius token, Figma export shows the same 6px radius for Rounded

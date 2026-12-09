@@ -1653,5 +1653,83 @@
       "$value": "{space.2}",
       "$type": "dimension"
     }
+  },
+  "steps": {
+    "marker-size-circles": {
+      "$value": "2rem",
+      "$type": "dimension"
+    },
+    "marker-size-dots": {
+      "$value": "1rem",
+      "$type": "dimension"
+    },
+    "ring-width": {
+      "$value": "2px",
+      "$type": "dimension"
+    },
+    "ring-width-current-dot": {
+      "$value": "4px",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.3}",
+      "$type": "dimension"
+    },
+    "connector-gap": {
+      "$value": "{space.2}",
+      "$type": "dimension"
+    },
+    "connector-width": {
+      "$value": "2px",
+      "$type": "dimension"
+    },
+    "vertical-step-height": {
+      "$value": "6rem",
+      "$type": "dimension"
+    },
+    "title-line-height": {
+      "$value": "1.5rem",
+      "$type": "dimension"
+    },
+    "marker-background": {
+      "$value": "{color.white}",
+      "$type": "color"
+    },
+    "fill-completed": {
+      "$value": "{color.green.600}",
+      "$type": "color"
+    },
+    "ring-upcoming": {
+      "$value": "{color.neutral.300}",
+      "$type": "color"
+    },
+    "number-upcoming": {
+      "$value": "{color.neutral.500}",
+      "$type": "color"
+    },
+    "connector-completed": {
+      "$value": "{color.green.600}",
+      "$type": "color"
+    },
+    "connector-upcoming": {
+      "$value": "{color.neutral.300}",
+      "$type": "color"
+    },
+    "title": {
+      "$value": "{color.neutral.800}",
+      "$type": "color"
+    },
+    "description": {
+      "$value": "{color.neutral.700}",
+      "$type": "color"
+    },
+    "title-upcoming": {
+      "$value": "{color.neutral.500}",
+      "$type": "color"
+    },
+    "description-upcoming": {
+      "$value": "{color.neutral.500}",
+      "$type": "color"
+    }
   }
 }

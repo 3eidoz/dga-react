@@ -112,6 +112,15 @@ export {
   type ProgressBarStatus,
   type ProgressBarTone,
 } from "./progress-bar.js";
+export {
+  ProgressIndicator,
+  ProgressIndicatorStep,
+  type ProgressIndicatorOrientation,
+  type ProgressIndicatorProps,
+  type ProgressIndicatorStepProps,
+  type ProgressIndicatorStepStatus,
+  type ProgressIndicatorVariant,
+} from "./progress-indicator.js";
 export { Tag, type TagProps, type TagSize, type TagTone } from "./tag.js";
 export { Textarea, type TextareaProps } from "./textarea.js";
 export { Tooltip, type TooltipPlacement, type TooltipProps } from "./tooltip.js";
