@@ -54,6 +54,29 @@ export const content = {
       search: "بحث",
       settings: "الإعدادات",
     },
+    slideout: {
+      open: "خيارات العرض",
+      title: "خيارات العرض",
+      description: "تنطبق على هذه الصفحة",
+      close: "إغلاق اللوحة",
+      cancel: "إلغاء",
+      apply: "تطبيق",
+      groups: [
+        {
+          label: "الترتيب",
+          items: [
+            { label: "الاسم", trail: "أ إلى ي" },
+            { label: "التاريخ", trail: "الأحدث" },
+            { label: "الحجم" },
+          ],
+        },
+        {
+          label: "العرض",
+          items: [{ label: "قائمة" }, { label: "شبكة" }, { label: "مضغوط", disabled: true }],
+        },
+        { label: "انتقال", items: [{ label: "المساعدة", href: "#" }] },
+      ],
+    },
     drawer: {
       label: "قائمة الموقع",
       navLabel: "الموقع",
@@ -273,6 +296,25 @@ export const content = {
       links: ["Weather", "Alerts", "Maps"],
       search: "Search",
       settings: "Settings",
+    },
+    slideout: {
+      open: "Display options",
+      title: "Display options",
+      description: "Applies to this page",
+      close: "Close panel",
+      cancel: "Cancel",
+      apply: "Apply",
+      groups: [
+        {
+          label: "Sort",
+          items: [{ label: "Name", trail: "A to Z" }, { label: "Date", trail: "Newest" }, { label: "Size" }],
+        },
+        {
+          label: "Layout",
+          items: [{ label: "List" }, { label: "Grid" }, { label: "Compact", disabled: true }],
+        },
+        { label: "Go to", items: [{ label: "Help", href: "#" }] },
+      ],
     },
     drawer: {
       label: "Site menu",

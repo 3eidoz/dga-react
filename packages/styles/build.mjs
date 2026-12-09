@@ -35,6 +35,7 @@ for (const name of [
   "nav-header",
   "second-nav",
   "nav-drawer",
+  "slideout",
 ]) {
   const css = wrap("msh.components", await source(name));
   // Per-component files require base.css to be loaded first.

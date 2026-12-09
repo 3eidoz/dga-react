@@ -298,6 +298,19 @@ dividers are `li[aria-hidden].msh-nav-drawer__divider`.
   `--msh-semantic-layer-modal` layer; it slides from the start edge (`:dir(rtl)` flips the keyframes) and honors
   `prefers-reduced-motion`
 
+## Slideout menu
+
+`.msh-slideout-overlay > .msh-slideout[data-tone=white|gray] > .msh-slideout__dialog`, a modal in the
+`--msh-semantic-layer-modal` layer. The dialog holds `.msh-slideout__header` (optional `.msh-slideout__icon`,
+`.msh-slideout__heading` with `.msh-slideout__title` and `.msh-slideout__description`, then the close button) and
+`.msh-slideout__body` with an optional `.msh-slideout__actions` row and `div[role=group][aria-labelledby].msh-slideout__group`
+elements, each with `.msh-slideout__group-label` and `ul.msh-slideout__list > li > .msh-slideout__item`
+(`button` or `a`; `.msh-slideout__item-icon`, `.msh-slideout__item-label`, `.msh-slideout__trail`).
+
+- 346px wide (`--msh-slideout-width`), 78px minimum header, rows 40px minimum
+- groups after the first are separated by a 1px divider; the body scrolls natively
+- slides from the start edge (`:dir(rtl)` flips the keyframes) and honors `prefers-reduced-motion`
+
 ## Theming
 
 Override `--msh-*` variables on `:root` for a brand theme. To theme one subtree, override the variables the

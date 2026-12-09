@@ -92,6 +92,13 @@ export {
   type TabProps,
   type TabsProps,
 } from "./tabs.js";
+export { SlideoutMenu, type SlideoutMenuProps } from "./slideout-menu.js";
+export {
+  SlideoutMenuGroup,
+  SlideoutMenuItem,
+  type SlideoutMenuGroupProps,
+  type SlideoutMenuItemProps,
+} from "./slideout-menu-parts.js";
 export {
   SecondNavigationHeader,
   SecondNavigationHeaderLink,
