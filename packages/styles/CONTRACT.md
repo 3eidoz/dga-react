@@ -273,6 +273,16 @@ and an optional `.msh-nav-header__actions`. The current link has `aria-current="
 - below 960px the toggle shows and hides the `nav` (`:has()` on its `aria-expanded`); the toggle renders `hidden`
   until hydrated, so without JavaScript the links stay visible and wrap
 
+## Second navigation header
+
+`div.msh-second-nav[data-tone=gray|primary] > .msh-second-nav__content` holding
+`nav.msh-second-nav__nav[aria-label] > ul.msh-second-nav__list > li > a.msh-second-nav__link` and an optional
+`.msh-second-nav__actions`. It is a `div`, not a `header`: the page keeps one banner (ADR 0009). The current link
+has `aria-current="page"` and is semibold.
+
+- 40px tall including the 1px bottom divider (`--msh-second-nav-block-size`)
+- `primary` sets the text, focus ring and divider through `--_text`, `--_focus` and the divider color
+
 ## Theming
 
 Override `--msh-*` variables on `:root` for a brand theme. To theme one subtree, override the variables the

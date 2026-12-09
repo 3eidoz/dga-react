@@ -48,6 +48,12 @@ export const content = {
     close: "إغلاق",
     showAlert: "إظهار التنبيه مرة أخرى",
     alertActions: { details: "عرض التفاصيل", dismiss: "تجاهل" },
+    secondNav: {
+      label: "روابط فرعية",
+      links: ["الطقس", "التنبيهات", "الخرائط"],
+      search: "بحث",
+      settings: "الإعدادات",
+    },
     navHeader: {
       label: "الرئيسية",
       menu: "القائمة",
@@ -249,6 +255,12 @@ export const content = {
     close: "Close",
     showAlert: "Show the alert again",
     alertActions: { details: "View details", dismiss: "Dismiss" },
+    secondNav: {
+      label: "Secondary",
+      links: ["Weather", "Alerts", "Maps"],
+      search: "Search",
+      settings: "Settings",
+    },
     navHeader: {
       label: "Main",
       menu: "Menu",

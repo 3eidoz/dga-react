@@ -49,6 +49,8 @@ const stories = [
   "components-tableofcontents--static",
   "components-navigationheader--default",
   "components-navigationheader--full-width",
+  "components-secondnavigationheader--gray",
+  "components-secondnavigationheader--primary",
   "components-dropdownmenu--selection",
   "components-modal--centered",
   "components-tooltip--placements",
@@ -68,7 +70,7 @@ async function open(page: Page, story: string, locale: string) {
   await page.goto(`/iframe.html?id=${story}&viewMode=story&globals=locale:${locale};a11y.manual:!true`);
   await page
     .locator(
-      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-skip-link, .msh-footer, .msh-tabs, .msh-toc, .msh-nav-header)",
+      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-skip-link, .msh-footer, .msh-tabs, .msh-toc, .msh-nav-header, .msh-second-nav)",
     )
     .first()
     .waitFor();
@@ -949,4 +951,18 @@ test("navigation header collapses below 960px into a disclosure that Escape clos
   const current = nav.locator('[aria-current="page"]');
   await expect(current).toHaveCSS("background-color", "rgb(27, 131, 84)");
   expect((await current.boundingBox())?.height).toBe(72);
+});
+
+test("second navigation header is 40px tall and follows the tone", async ({ page }) => {
+  for (const [story, background, color] of [
+    ["gray", "rgb(243, 244, 246)", "rgb(56, 66, 80)"],
+    ["primary", "rgb(27, 131, 84)", "rgb(255, 255, 255)"],
+  ] as const) {
+    await open(page, `components-secondnavigationheader--${story}`, "en");
+    const strip = page.locator(".msh-second-nav");
+    await expect(strip).toHaveCSS("background-color", background);
+    await expect(page.locator(".msh-second-nav__link").first()).toHaveCSS("color", color);
+    // Figma 40px includes the 1px divider.
+    expect((await strip.boundingBox())?.height).toBe(40);
+  }
 });

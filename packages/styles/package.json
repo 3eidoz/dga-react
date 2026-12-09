@@ -37,6 +37,7 @@
     "./tabs.css": "./dist/tabs.css",
     "./toc.css": "./dist/toc.css",
     "./nav-header.css": "./dist/nav-header.css",
+    "./second-nav.css": "./dist/second-nav.css",
     "./package.json": "./package.json"
   },
   "scripts": {
