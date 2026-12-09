@@ -1020,3 +1020,38 @@ test("navigation drawer sections expand, and the selected label keeps 4.5:1", as
   await expect(selected).toHaveCSS("color", "rgb(22, 106, 69)");
   expect((await selected.boundingBox())?.height).toBeGreaterThanOrEqual(36);
 });
+
+for (const { id, dir } of locales) {
+  for (const tone of ["white", "gray"]) {
+    test(`slideout menu ${tone} ${id}: slides in from the start edge, traps focus, axe and fit at 320px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await open(page, `components-slideoutmenu--${tone}`, id);
+      const trigger = page.locator(".msh-button").first();
+      await trigger.focus();
+      await page.keyboard.press("Enter");
+      const dialog = page.getByRole("dialog");
+      await expect(dialog).toBeVisible();
+      await expect(dialog).toHaveCSS("direction", dir);
+      await expect(page.locator(".msh-slideout")).not.toHaveAttribute("data-entering", /.*/);
+      const box = (await page.locator(".msh-slideout").boundingBox())!;
+      expect(box.width).toBeLessThanOrEqual(320);
+      if (dir === "ltr") expect(Math.round(box.x)).toBe(0);
+      else expect(Math.round(box.x + box.width)).toBe(320);
+      for (let i = 0; i < 14; i++) {
+        await page.keyboard.press("Tab");
+        expect(await dialog.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+      }
+      const result = await new AxeBuilder({ page })
+        .include(".msh-slideout")
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+        .analyze();
+      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+      await page.keyboard.press("Escape");
+      await expect(dialog).toBeHidden();
+      await expect(trigger).toBeFocused();
+    });
+  }
+}

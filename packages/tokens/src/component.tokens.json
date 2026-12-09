@@ -1498,5 +1498,88 @@
       "$value": "{shadow.3xl}",
       "$type": "other"
     }
+  },
+  "slideout": {
+    "$description": "Read from the Figma Slideout Menu sets (DGA-NAV-005). The scrim and the 16/24 title size are Assumptions, see the matrix.",
+    "width": {
+      "$value": "21.625rem",
+      "$type": "dimension"
+    },
+    "header-size": {
+      "$value": "4.875rem",
+      "$type": "dimension"
+    },
+    "surface": {
+      "$value": "{color.white}",
+      "$type": "color"
+    },
+    "surface-gray": {
+      "$value": "{color.neutral.100}",
+      "$type": "color"
+    },
+    "header-background": {
+      "$value": "{color.neutral.50}",
+      "$type": "color"
+    },
+    "border": {
+      "$value": "{color.neutral.300}",
+      "$type": "color"
+    },
+    "title": {
+      "$value": "{color.neutral.800}",
+      "$type": "color"
+    },
+    "description": {
+      "$value": "{color.neutral.500}",
+      "$type": "color"
+    },
+    "icon-background": {
+      "$value": "{color.green.50}",
+      "$type": "color"
+    },
+    "icon-size": {
+      "$value": "2rem",
+      "$type": "dimension"
+    },
+    "group-label": {
+      "$value": "{color.neutral.800}",
+      "$type": "color"
+    },
+    "item": {
+      "$value": "{color.black}",
+      "$type": "color"
+    },
+    "item-hover": {
+      "$value": "{color.neutral.100}",
+      "$type": "color"
+    },
+    "item-pressed": {
+      "$value": "{color.neutral.200}",
+      "$type": "color"
+    },
+    "item-disabled": {
+      "$value": "{color.neutral.400}",
+      "$type": "color"
+    },
+    "trail": {
+      "$value": "{color.neutral.500}",
+      "$type": "color"
+    },
+    "focus": {
+      "$value": "{color.black}",
+      "$type": "color"
+    },
+    "item-radius": {
+      "$value": "{radius.sm}",
+      "$type": "dimension"
+    },
+    "scrim": {
+      "$value": "{color.alpha.black.50}",
+      "$type": "color"
+    },
+    "shadow": {
+      "$value": "{shadow.3xl}",
+      "$type": "other"
+    }
   }
 }

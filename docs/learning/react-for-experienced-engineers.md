@@ -236,6 +236,8 @@ Exercise 17: render a `DropdownInput` inside `<div style="--msh-semantic-surface
 | Native elements before components           | `NavigationDrawerGroup`                          | a parent row is `details` and `summary`: keyboard, `aria-expanded` semantics and no-JavaScript behavior come from the browser, so the group is a server component and only the modal wrapper is a client island                                                                                                                                          |
 | Logical direction in CSS                    | `.msh-nav-drawer-overlay`, `:dir(rtl)` keyframes | `justify-content: flex-start` follows the writing direction, so the panel lands on the right in Arabic with no `[dir]` branch; only the slide animation needs `:dir()`, because `translate` is physical                                                                                                                                                  |
 | Composing, not copying                      | `NavigationDrawer` wraps `NavigationDrawerNav`   | the same panel is a docked sidebar or the modal's content, so the markup and the tests are shared                                                                                                                                                                                                                                                        |
+| Render props for an escape hatch            | `SlideoutMenu` `children(close)`                 | an item has to close the panel it lives in, but the panel owns the open state; passing `close` through a function child avoids a context or a ref, at the cost of one more type (`ReactNode` or a function)                                                                                                                                              |
+| Same shape, different semantics             | `SlideoutMenuGroup` vs `FooterGroup`             | both are a heading plus a list built with `Children.toArray`, but the slideout group is `role="group"` named by its label because it sits inside a dialog, not a page outline                                                                                                                                                                            |
 
 Pitfall: WebKit on macOS does not stop on links with Tab unless the user turns that on. A keyboard test that passes in Chromium can fail there for a reason that is not a bug; know the platform before you "fix" the component.
 
@@ -244,6 +246,8 @@ Exercise 18: add an `aria-label` to the ellipsis instead of hiding it, and argue
 Exercise 19: the header toggle listens for Escape on the whole `header`. Move the listener to the button only and find, with the keyboard, which case breaks.
 
 Exercise 20: Figma's selected drawer item failed contrast twice (white and green tones). Write the contrast check as a unit test over the token values, so the next palette change fails loudly instead of in the browser run.
+
+Exercise 21: both overlay panels (drawer and slideout) copy the same animation CSS. Extract the shared part, then decide whether per-component CSS files can still be imported alone. What does the one-file-per-component rule cost here?
 
 ## Pitfalls
 

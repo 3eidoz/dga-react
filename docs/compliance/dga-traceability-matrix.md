@@ -51,7 +51,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-NAV-002 | Menu | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-08 |
 | DGA-NAV-003 | Pagination | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-08 |
 | DGA-NAV-004 | Tabs | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-08 |
-| DGA-NAV-005 | Slideout Menu | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
+| DGA-NAV-005 | Slideout Menu | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-09 |
 | DGA-SHL-001 | Navigation Header | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-08 |
 | DGA-SHL-002 | Navigation Drawer | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-09 |
 | DGA-SHL-003 | Table of Contents | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-08 |
@@ -181,6 +181,13 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-NAV-004 Tabs: Flush showed no difference in the export and is not exposed
 - DGA-NAV-004 Tabs: the focus ring is 3px from the Figma reading, wider than the 2px used elsewhere in the library
 - DGA-NAV-004 Tabs: icons are consumer supplied; no DGA icon set
+- DGA-NAV-005 Slideout Menu: the header title is 16/24 semibold in both directions; Figma reads 12/18 medium in LTR and 16/24 semibold in RTL, so this is an Assumption
+- DGA-NAV-005 Slideout Menu: native scrolling replaces the drawn 8px scroll thumb
+- DGA-NAV-005 Slideout Menu: the scrim is an Assumption (alpha black 50%); Figma does not specify one
+- DGA-NAV-005 Slideout Menu: the Custom Style variant (swap content) is not a separate prop: any content can be passed as children
+- DGA-NAV-005 Slideout Menu: rows are buttons or links in labelled groups, not role=menu, so type-ahead and arrow-key navigation are not provided (ADR 0009)
+- DGA-NAV-005 Slideout Menu: the Figma Nav Header variant of the header is not built; the header holds an icon, title, description and close button
+- DGA-NAV-005 Slideout Menu: icons are consumer supplied; no DGA icon set
 - DGA-SHL-001 Navigation Header: the Header Sub-menu (mega menu) and Header Menu Item chevron are not built; links only
 - DGA-SHL-001 Navigation Header: below 960px Figma moves actions into a utility menu; the library keeps consumer actions in the row and they wrap
 - DGA-SHL-001 Navigation Header: Header Action is not a separate component; actions are consumer Button or Link elements
@@ -294,6 +301,7 @@ Values read from the Figma export for components that are not built yet. They ar
 - DGA-NAV-005 Slideout Menu: A custom 8px #d2d6db scroll thumb is drawn; the library would use native scrolling.
 - DGA-NAV-005 Slideout Menu: Unresolved: the header title reads 12/18 medium in LTR but 16/24 semibold in RTL, inside a 24px tall box; 16/24 semibold is the likely intent.
 - DGA-NAV-005 Slideout Menu: Decided 2026-12-08 (ADR 0009): Slideout Menu is not the Navigation Drawer. It is a side panel with a titled header, an actions row (outline and primary button) and grouped rows, closer to a filter or settings sheet; the drawer holds Nav Drawer Items with levels, a logo header and an Overlay option. Build them as two components on the Modal base.
+- DGA-NAV-005 Slideout Menu: Built 2026-12-09 as SlideoutMenu, SlideoutMenuGroup and SlideoutMenuItem. Decided 2026-12-09 (ADR 0009): the group rows are the Menu list item, so this is a side panel of actions, separate from the Navigation Drawer (DGA-SHL-002).
 - DGA-SHL-001 Navigation Header: Parts: Nav Header (Breakpoint above 960, 600 to 960, below 600; Full-width), Header Menu Item (State, Selected), Header Action (State, Selected, Icon position Inline or Top, Icon only), Header Menu (the menu toggle; Opened, State), Nav Header Sub-Menu (Full width, Background Default or Dark green, Link style Text only, Simple icon, Boxed icon), Logo Placeholder (Size, Logo Position Side or Top).
 - DGA-SHL-001 Navigation Header: Bar 72px tall, white, padding 32 (16 below 600). A 1px #d2d6db bottom divider exists but is hidden. Above 960: logo, menu items and up to three actions. From 600 to 960: menu toggle, logo, one action and a utility menu. Below 600: menu toggle, logo with a government identifier, utility menu.
 - DGA-SHL-001 Navigation Header: Menu item and action: 72px tall, radius 4, padding 16 by 8, gap 4, 24px leading icon, optional chevron, label 16/24 medium #161616. Hovered #f3f4f6, pressed #e5e7eb, focused 2px #161616 border, disabled text #9da4ae.
