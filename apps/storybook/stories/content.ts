@@ -190,6 +190,13 @@ export const content = {
       info: "طلب جديد",
       onColor: "عاجل",
     },
+    datePicker: {
+      label: "تاريخ الميلاد",
+      description: "اكتب التاريخ أو اختره من التقويم",
+      error: "اختر تاريخًا صحيحًا",
+      calendarButton: "فتح التقويم",
+      minError: "التاريخ يجب أن يكون في المستقبل",
+    },
     upload: {
       label: "صورة الهوية الوطنية",
       description: "PDF أو JPG أو PNG، بحد أقصى ٢ ميغابايت. يتحقق الخادم من الملف مرة أخرى.",
@@ -473,6 +480,13 @@ export const content = {
       warning: "Under review",
       info: "New request",
       onColor: "Urgent",
+    },
+    datePicker: {
+      label: "Date of birth",
+      description: "Type the date or choose it from the calendar",
+      error: "Choose a valid date",
+      calendarButton: "Open calendar",
+      minError: "The date must be in the future",
     },
     upload: {
       label: "National ID copy",

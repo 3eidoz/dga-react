@@ -17,7 +17,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-FRM-005 | Switch | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-006 | Number Input | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-007 | Dropdown Input | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
-| DGA-FRM-008 | Date Picker | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
+| DGA-FRM-008 | Date Picker | official-component | In progress | P2 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-09 |
 | DGA-FRM-009 | File Upload | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing of the upload flow pending | unit, browser | 2026-12-09 |
 | DGA-FRM-010 | Slider | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-011 | Progress Indicator (Steps) | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing and forced colors pass pending | unit, browser | 2026-12-09 |
@@ -133,6 +133,14 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-FRM-007 Dropdown Input: multiple selection, group labels, search, icons and read-only not implemented
 - DGA-FRM-007 Dropdown Input: chevron and check mark drawn in CSS
 - DGA-FRM-007 Dropdown Input: option text is a plain string
+- DGA-FRM-008 Date Picker: single dates only: the Figma Range, the second calendar, the quick options column and the actions footer are not built
+- DGA-FRM-008 Date Picker: no year dropdown; the calendar has previous and next month buttons only
+- DGA-FRM-008 Date Picker: no DD/MM/YY placeholder text: React Aria shows one placeholder per segment, and a two-digit year is ambiguous across calendars (owner decision D5 still open)
+- DGA-FRM-008 Date Picker: the Figma helper text about automatic Hijri or Gregorian detection is not built; how detection should work is not specified
+- DGA-FRM-008 Date Picker: value in and out is a Gregorian YYYY-MM-DD string (ADR 0010); Hijri (Umm al-Qura) is chosen with an explicit calendar prop, never from the locale
+- DGA-FRM-008 Date Picker: in a 29 day Hijri month the day segment accepts 30 and does not commit it (React Aria behaviour)
+- DGA-FRM-008 Date Picker: no claim of DGA conformance on Hijri; no DGA requirement was found
+- DGA-FRM-008 Date Picker: the calendar glyph is drawn in CSS; no DGA icon set
 - DGA-FRM-009 File Upload: UI only (ADR 0011): no upload, retry or progress logic; the consumer owns the file list and every status
 - DGA-FRM-009 File Upload: drag and drop uses native events; the Figma dashed pattern (10 on, 5 off) is the browser dash
 - DGA-FRM-009 File Upload: the single layout has no drop zone, as in Figma

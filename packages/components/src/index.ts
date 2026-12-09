@@ -135,6 +135,7 @@ export {
   type FileUploadItemStatus,
   type FileUploadProps,
 } from "./file-upload.js";
+export { DatePicker, type DatePickerCalendar, type DatePickerProps } from "./date-picker.js";
 export { Tag, type TagProps, type TagSize, type TagTone } from "./tag.js";
 export { Textarea, type TextareaProps } from "./textarea.js";
 export { Tooltip, type TooltipPlacement, type TooltipProps } from "./tooltip.js";

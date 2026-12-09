@@ -1943,5 +1943,83 @@
       "$value": "{color.red.700}",
       "$type": "color"
     }
+  },
+  "datepicker": {
+    "icon-size": {
+      "$value": "1.25rem",
+      "$type": "dimension"
+    },
+    "popover-width": {
+      "$value": "26.5rem",
+      "$type": "dimension"
+    },
+    "popover-padding": {
+      "$value": "{space.4}",
+      "$type": "dimension"
+    },
+    "popover-radius": {
+      "$value": "{radius.lg}",
+      "$type": "dimension"
+    },
+    "cell-layer-size": {
+      "$value": "3rem",
+      "$type": "dimension"
+    },
+    "nav-size": {
+      "$value": "2.5rem",
+      "$type": "dimension"
+    },
+    "segment-radius": {
+      "$value": "0.125rem",
+      "$type": "dimension"
+    },
+    "cell-hover": {
+      "$value": "{color.neutral.200}",
+      "$type": "color"
+    },
+    "cell-pressed": {
+      "$value": "{color.neutral.300}",
+      "$type": "color"
+    },
+    "cell-selected": {
+      "$value": "{color.green.600}",
+      "$type": "color"
+    },
+    "cell-selected-hover": {
+      "$value": "{color.green.700}",
+      "$type": "color"
+    },
+    "cell-selected-text": {
+      "$value": "{color.white}",
+      "$type": "color"
+    },
+    "cell-today-ring": {
+      "$value": "{color.green.600}",
+      "$type": "color"
+    },
+    "cell-outside-text": {
+      "$value": "{color.neutral.500}",
+      "$type": "color"
+    },
+    "cell-disabled-text": {
+      "$value": "{color.neutral.400}",
+      "$type": "color"
+    },
+    "weekday-text": {
+      "$value": "{color.neutral.500}",
+      "$type": "color"
+    },
+    "segment-focus-background": {
+      "$value": "{color.green.600}",
+      "$type": "color"
+    },
+    "segment-focus-text": {
+      "$value": "{color.white}",
+      "$type": "color"
+    },
+    "focus-ring": {
+      "$value": "{color.black}",
+      "$type": "color"
+    }
   }
 }

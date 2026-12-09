@@ -270,6 +270,10 @@ Fourth Wave 3 component, `FileUpload`, is the first controlled component with no
 
 Exercise 26: add a `maxFileCount` message to `onFilesRejected` so the consumer can say "3 of 5 files added". Decide whether the component or the consumer should build that sentence, and say what ADR 0011 point 5 implies.
 
+First Wave 4 component, `DatePicker`: the interesting design choice is what crosses the API. React Aria wants `DateValue` objects, but the component takes and returns plain `YYYY-MM-DD` strings, so a consumer never imports the date library and the value works in a form, in JSON and in a server component. Two React details: the calendar is chosen by wrapping the picker in `I18nProvider` with a `-u-ca-` locale extension (a context override, scoped to this subtree), and `toString()` on a Hijri date returns the Gregorian ISO string, so the hidden form input needs no conversion. The test for "does not pick the calendar from the locale" exists because Node and a browser can disagree about the `ar-SA` default, which would be a hydration mismatch.
+
+Exercise 27: the day segment accepts 30 in a 29 day Hijri month and does not commit it. Write a failing test that shows it, then decide where a fix belongs: in this component (a wrapper that clamps), upstream in React Aria, or in the docs as a known limit. Argue the tradeoff.
+
 ## Pitfalls
 
 A timer after an event is a window in which the page is wrong: `useTabStop` fixed the tab stops in a `setTimeout` after focus, and a fast second Tab ran inside that window (an intermittent Chromium failure, fixed on `fix/radio-tab-stop-flake`). Do the work in the event itself when the state it needs is already settled; defer only when it is not (form reset). A flaky test is usually a real race the test happens to be fast enough to hit, so reproduce it before you retry it. Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).
