@@ -131,10 +131,6 @@
       "maxGzip": 1900,
       "maxIncrement": 1600
     },
-    "paginationRange": {
-      "maxGzip": 400,
-      "maxIncrement": 300
-    },
     "Radio": {
       "maxGzip": 21600,
       "maxIncrement": 2900
@@ -143,9 +139,13 @@
       "maxGzip": 21600,
       "maxIncrement": 2900
     },
-    "safeUrl": {
-      "maxGzip": 400,
-      "maxIncrement": 200
+    "SecondNavigationHeader": {
+      "maxGzip": 900,
+      "maxIncrement": 600
+    },
+    "SecondNavigationHeaderLink": {
+      "maxGzip": 700,
+      "maxIncrement": 500
     },
     "SelectableCard": {
       "maxGzip": 19800,
@@ -159,14 +159,6 @@
       "maxGzip": 18700,
       "maxIncrement": 2100
     },
-    "TableOfContents": {
-      "maxGzip": 700,
-      "maxIncrement": 500
-    },
-    "TableOfContentsSpy": {
-      "maxGzip": 1000,
-      "maxIncrement": 700
-    },
     "TabList": {
       "maxGzip": 18100,
       "maxIncrement": 900
@@ -174,6 +166,14 @@
     "TabPanel": {
       "maxGzip": 12000,
       "maxIncrement": 900
+    },
+    "TableOfContents": {
+      "maxGzip": 700,
+      "maxIncrement": 500
+    },
+    "TableOfContentsSpy": {
+      "maxGzip": 1000,
+      "maxIncrement": 700
     },
     "Tabs": {
       "maxGzip": 15600,
@@ -183,17 +183,25 @@
       "maxGzip": 600,
       "maxIncrement": 300
     },
-    "Textarea": {
-      "maxGzip": 13500,
-      "maxIncrement": 1300
-    },
     "TextInput": {
       "maxGzip": 13700,
       "maxIncrement": 1400
     },
+    "Textarea": {
+      "maxGzip": 13500,
+      "maxIncrement": 1300
+    },
     "Tooltip": {
       "maxGzip": 16500,
       "maxIncrement": 2500
+    },
+    "paginationRange": {
+      "maxGzip": 400,
+      "maxIncrement": 300
+    },
+    "safeUrl": {
+      "maxGzip": 400,
+      "maxIncrement": 200
     }
   }
 }

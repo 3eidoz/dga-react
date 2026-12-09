@@ -55,7 +55,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-SHL-001 | Navigation Header | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-08 |
 | DGA-SHL-002 | Navigation Drawer | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
 | DGA-SHL-003 | Table of Contents | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-08 |
-| DGA-SHL-004 | Second Navigation Header | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
+| DGA-SHL-004 | Second Navigation Header | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-09 |
 | DGA-SHL-005 | Footer | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-08 |
 | DGA-PAT-001 | Home template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-PAT-002 | Contact Us template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
@@ -189,6 +189,10 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-SHL-003 Table of Contents: the guide line sits in the middle of its 16px column; its position inside the column was not read
 - DGA-SHL-003 Table of Contents: the current item uses aria-current=location, the value for a position within a page
 - DGA-SHL-003 Table of Contents: a level deeper than the previous item plus one is clamped, so the outline never skips a level
+- DGA-SHL-004 Second Navigation Header: the on-color (primary) divider is white at 30%; Figma names it Alpha-white without a value, so this is an Assumption
+- DGA-SHL-004 Second Navigation Header: actions are consumer icon buttons; there is no Header Action component
+- DGA-SHL-004 Second Navigation Header: renders a div with a nav, not a second header element, so the page keeps one banner (ADR 0009)
+- DGA-SHL-004 Second Navigation Header: icons are consumer supplied; no DGA icon set
 - DGA-SHL-005 Footer: the six-column grid is an auto-fill grid of equal columns, so the count follows the available width
 - DGA-SHL-005 Footer: composition only: links, icon buttons and logos are passed in; the library ships no logos, and the sample text is neutral because the Figma sample names DGA
 - DGA-SHL-005 Footer: each group gets a heading (level 2 by default) and a list, which Figma does not show
@@ -305,6 +309,7 @@ Values read from the Figma export for components that are not built yet. They ar
 - DGA-SHL-004 Second Navigation Header: Bar 40px tall, padding 32, fill #f3f4f6 (Gray) or #1b8354 (Primary), with a full-width divider at the bottom.
 - DGA-SHL-004 Second Navigation Header: Start side: items of a 24px icon and a 16/24 regular label, #384250 on Gray and white on Primary, gap 16. End side: up to four 32px icon buttons, gap 6.
 - DGA-SHL-004 Second Navigation Header: Inferred, not read: the items are informational (the sample shows weather) rather than links, because the item has no hover, focus or pressed states.
+- DGA-SHL-004 Second Navigation Header: Read 2026-12-09: Second Nav Header Style Gray (#f3f4f6) or Primary (#1b8354), 40px tall, 32px inline padding, 1px divider at the end. Items: 24px icon and 16/24 regular label, gap 16 between items; text #384250 on gray and white on primary. Actions: 32px icon buttons, gap 6, at the inline end.
 - DGA-SHL-005 Footer: Variant properties: RTL, Background Color (Default, Dark green), Breakpoint (600+, below 600).
 - DGA-SHL-005 Footer: Fill #f3f4f6 (Default) or #074d31 (Dark green), padding 32. Content padding 40 block, gap 48 (40 below 600).
 - DGA-SHL-005 Footer: Link groups: label 16/24 (medium at 600+, semibold below 600), #161616 or white, in a 32px row with a #d2d6db stroke (inferred to be the bottom border), then a list of Link instances with gap 8. Six columns at 600+, two columns below 600 (not an accordion).

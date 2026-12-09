@@ -1356,5 +1356,48 @@
       "$value": "{radius.sm}",
       "$type": "dimension"
     }
+  },
+  "second-nav": {
+    "$description": "Read from the Figma UI Shell - Second Level Nav Header sets (DGA-SHL-004). The on-color divider alpha is an Assumption.",
+    "background": {
+      "$value": "{color.neutral.100}",
+      "$type": "color"
+    },
+    "divider": {
+      "$value": "{color.neutral.300}",
+      "$type": "color"
+    },
+    "text": {
+      "$value": "{color.neutral.700}",
+      "$type": "color"
+    },
+    "primary-background": {
+      "$value": "{color.green.600}",
+      "$type": "color"
+    },
+    "primary-divider": {
+      "$value": "{color.alpha.white.30}",
+      "$type": "color"
+    },
+    "primary-text": {
+      "$value": "{color.white}",
+      "$type": "color"
+    },
+    "focus": {
+      "$value": "{color.black}",
+      "$type": "color"
+    },
+    "primary-focus": {
+      "$value": "{color.white}",
+      "$type": "color"
+    },
+    "block-size": {
+      "$value": "2.5rem",
+      "$type": "dimension"
+    },
+    "radius": {
+      "$value": "{radius.sm}",
+      "$type": "dimension"
+    }
   }
 }

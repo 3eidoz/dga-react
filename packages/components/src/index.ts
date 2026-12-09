@@ -81,6 +81,12 @@ export {
   type TabProps,
   type TabsProps,
 } from "./tabs.js";
+export {
+  SecondNavigationHeader,
+  SecondNavigationHeaderLink,
+  type SecondNavigationHeaderLinkProps,
+  type SecondNavigationHeaderProps,
+} from "./second-navigation-header.js";
 export { Tag, type TagProps, type TagSize, type TagTone } from "./tag.js";
 export { Textarea, type TextareaProps } from "./textarea.js";
 export { Tooltip, type TooltipPlacement, type TooltipProps } from "./tooltip.js";

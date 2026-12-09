@@ -1,0 +1,94 @@
+/* Second navigation header (DGA-SHL-004). */
+.msh-second-nav {
+  --_text: var(--msh-second-nav-text);
+  --_focus: var(--msh-second-nav-focus);
+  background: var(--msh-second-nav-background);
+  border-block-end: var(--msh-border-width-thin) solid var(--msh-second-nav-divider);
+  color: var(--_text);
+}
+
+.msh-second-nav[data-tone="primary"] {
+  --_text: var(--msh-second-nav-primary-text);
+  --_focus: var(--msh-second-nav-primary-focus);
+  background: var(--msh-second-nav-primary-background);
+  border-block-end-color: var(--msh-second-nav-primary-divider);
+}
+
+.msh-second-nav__content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--msh-space-1) var(--msh-space-4);
+  box-sizing: border-box;
+  min-block-size: calc(var(--msh-second-nav-block-size) - var(--msh-border-width-thin));
+  padding-inline: var(--msh-space-8);
+}
+
+.msh-second-nav__nav {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.msh-second-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--msh-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.msh-second-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--msh-space-1);
+  min-block-size: var(--msh-space-6);
+  padding-block: var(--msh-space-1);
+  border-radius: var(--msh-second-nav-radius);
+  color: inherit;
+  font-size: var(--msh-font-size-md);
+  font-weight: var(--msh-font-weight-regular);
+  line-height: var(--msh-font-line-height-md);
+  text-decoration: none;
+  outline: none;
+}
+
+.msh-second-nav__link:hover {
+  text-decoration: underline;
+}
+
+.msh-second-nav__link[aria-current="page"] {
+  font-weight: var(--msh-font-weight-semibold);
+}
+
+.msh-second-nav__link:focus-visible {
+  outline: var(--msh-border-width-thick) solid var(--_focus);
+  outline-offset: var(--msh-border-width-thick);
+}
+
+.msh-second-nav__icon {
+  display: inline-flex;
+  flex: none;
+  inline-size: var(--msh-space-6);
+  block-size: var(--msh-space-6);
+}
+
+.msh-second-nav__icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.msh-second-nav__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--msh-space-1) * 1.5);
+  margin-inline-start: auto;
+}
+
+@media (max-width: 37.5rem) {
+  .msh-second-nav__content {
+    padding-inline: var(--msh-space-4);
+  }
+}
