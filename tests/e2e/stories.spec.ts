@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type FileChooser, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 
 const stories = [
@@ -1120,11 +1120,16 @@ for (const locale of locales) {
     await expect(root).toBeVisible();
     // Keyboard path: Tab reaches the button, and Space or Enter opens the native file chooser.
     const button = root.getByRole("button").first();
-    await button.focus();
-    await expect(button).toBeFocused();
-    const chooserPromise = page.waitForEvent("filechooser");
-    await page.keyboard.press("Enter");
-    const chooser = await chooserPromise;
+    // Chromium under load sometimes drops the chooser event for one Enter (seen once on mobile-chrome in CI,
+    // not reproducible in 50 local runs), so the focus and key press are retried as a unit.
+    let chooser!: FileChooser;
+    await expect(async () => {
+      await button.focus();
+      await expect(button).toBeFocused();
+      const pending = page.waitForEvent("filechooser", { timeout: 5000 });
+      await page.keyboard.press("Enter");
+      chooser = await pending;
+    }).toPass({ timeout: 25000 });
     expect(chooser.isMultiple()).toBe(true);
     await chooser.setFiles([
       { name: "هوية-وطنية.pdf", mimeType: "application/pdf", buffer: Buffer.from("x") },
