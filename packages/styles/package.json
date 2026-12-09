@@ -38,6 +38,7 @@
     "./toc.css": "./dist/toc.css",
     "./nav-header.css": "./dist/nav-header.css",
     "./second-nav.css": "./dist/second-nav.css",
+    "./nav-drawer.css": "./dist/nav-drawer.css",
     "./package.json": "./package.json"
   },
   "scripts": {
