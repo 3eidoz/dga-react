@@ -119,6 +119,26 @@
       "maxGzip": 31200,
       "maxIncrement": 4000
     },
+    "NavigationDrawer": {
+      "maxGzip": 30800,
+      "maxIncrement": 4300
+    },
+    "NavigationDrawerDivider": {
+      "maxGzip": 400,
+      "maxIncrement": 300
+    },
+    "NavigationDrawerGroup": {
+      "maxGzip": 800,
+      "maxIncrement": 500
+    },
+    "NavigationDrawerLink": {
+      "maxGzip": 900,
+      "maxIncrement": 600
+    },
+    "NavigationDrawerNav": {
+      "maxGzip": 700,
+      "maxIncrement": 400
+    },
     "NavigationHeader": {
       "maxGzip": 1100,
       "maxIncrement": 700

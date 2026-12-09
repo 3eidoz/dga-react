@@ -1,0 +1,240 @@
+/* Navigation drawer (DGA-SHL-002). The panel alone is a docked sidebar; the overlay wraps it for small screens. */
+.msh-nav-drawer {
+  --_surface: var(--msh-nav-drawer-surface);
+  --_header: var(--msh-nav-drawer-header-background);
+  --_text: var(--msh-nav-drawer-text);
+  --_hover: var(--msh-nav-drawer-hover);
+  --_pressed: var(--msh-nav-drawer-pressed);
+  --_selected: var(--msh-nav-drawer-selected);
+  --_selected-text: var(--msh-nav-drawer-selected-text);
+  --_disabled: var(--msh-nav-drawer-text-disabled);
+  --_focus: var(--msh-nav-drawer-focus);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: var(--msh-nav-drawer-width);
+  max-inline-size: 100%;
+  min-block-size: 0;
+  background: var(--_surface);
+  color: var(--_text);
+  border-inline-end: var(--msh-border-width-thin) solid var(--msh-nav-drawer-border);
+}
+
+.msh-nav-drawer[data-tone="gray"] {
+  --_surface: var(--msh-nav-drawer-surface-gray);
+}
+
+.msh-nav-drawer[data-tone="green"] {
+  --_surface: var(--msh-nav-drawer-surface-green);
+  --_header: var(--msh-nav-drawer-header-background-green);
+  --_text: var(--msh-nav-drawer-on-color-text);
+  --_hover: var(--msh-nav-drawer-on-color-hover);
+  --_pressed: var(--msh-nav-drawer-on-color-pressed);
+  --_selected: var(--msh-nav-drawer-on-color-selected);
+  --_selected-text: var(--msh-nav-drawer-on-color-text);
+  --_disabled: var(--msh-nav-drawer-on-color-disabled);
+  --_focus: var(--msh-nav-drawer-on-color-text);
+}
+
+.msh-nav-drawer__header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--msh-space-2);
+  box-sizing: border-box;
+  block-size: var(--msh-nav-drawer-header-size);
+  padding-inline: var(--msh-space-8) var(--msh-space-4);
+  background: var(--_header);
+}
+
+.msh-nav-drawer__brand {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.msh-nav-drawer__nav {
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  padding: var(--msh-space-4);
+}
+
+.msh-nav-drawer__list,
+.msh-nav-drawer__sublist {
+  display: flex;
+  flex-direction: column;
+  gap: var(--msh-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.msh-nav-drawer__sublist {
+  padding-block-start: var(--msh-space-1);
+}
+
+.msh-nav-drawer__link {
+  display: flex;
+  align-items: center;
+  gap: var(--msh-space-2);
+  box-sizing: border-box;
+  min-block-size: var(--msh-nav-drawer-item-size);
+  padding: var(--msh-space-2) var(--msh-space-4);
+  border-radius: var(--msh-nav-drawer-radius);
+  color: inherit;
+  font-size: var(--msh-font-size-sm);
+  font-weight: var(--msh-font-weight-semibold);
+  line-height: var(--msh-font-line-height-sm);
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+  list-style: none;
+}
+
+.msh-nav-drawer__link::-webkit-details-marker {
+  display: none;
+}
+
+.msh-nav-drawer__sublist .msh-nav-drawer__link {
+  padding-inline-start: var(--msh-space-10);
+  font-weight: var(--msh-font-weight-regular);
+}
+
+.msh-nav-drawer__link:hover {
+  background: var(--_hover);
+}
+
+.msh-nav-drawer__link:active {
+  background: var(--_pressed);
+}
+
+.msh-nav-drawer__link[aria-current="page"] {
+  background: var(--_selected);
+  color: var(--_selected-text);
+}
+
+/* On green the Figma fill (white at 30%) gives about 4.2:1 with white text, so the fill is 20% and a bar marks
+   the selected row. */
+.msh-nav-drawer[data-tone="green"] .msh-nav-drawer__link[aria-current="page"] {
+  box-shadow: inset var(--msh-border-width-thick) 0 0 var(--_text);
+}
+
+.msh-nav-drawer[data-tone="green"] .msh-nav-drawer__link[aria-current="page"]:dir(rtl) {
+  box-shadow: inset calc(-1 * var(--msh-border-width-thick)) 0 0 var(--_text);
+}
+
+.msh-nav-drawer__link[aria-disabled="true"] {
+  color: var(--_disabled);
+  background: none;
+  cursor: default;
+}
+
+.msh-nav-drawer__link:focus-visible {
+  outline: var(--msh-border-width-thick) solid var(--_focus);
+  outline-offset: calc(-1 * var(--msh-border-width-thick));
+}
+
+.msh-nav-drawer__label {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.msh-nav-drawer__icon,
+.msh-nav-drawer__chevron {
+  flex: none;
+  inline-size: var(--msh-space-4);
+  block-size: var(--msh-space-4);
+}
+
+.msh-nav-drawer__icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.msh-nav-drawer__badge {
+  flex: none;
+}
+
+.msh-nav-drawer__group[open] > summary .msh-nav-drawer__chevron {
+  rotate: 180deg;
+}
+
+.msh-nav-drawer__divider {
+  block-size: var(--msh-border-width-thin);
+  margin-block: var(--msh-space-1);
+  background: currentColor;
+  opacity: 0.2;
+}
+
+/* Overlay: the panel slides in from the start edge, so it is on the right in RTL. */
+.msh-nav-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--msh-semantic-layer-modal);
+  display: flex;
+  justify-content: flex-start;
+  background: var(--msh-nav-drawer-scrim);
+}
+
+.msh-nav-drawer-modal {
+  display: flex;
+  max-inline-size: 100%;
+  block-size: 100dvh;
+  box-shadow: var(--msh-nav-drawer-shadow);
+}
+
+.msh-nav-drawer-dialog {
+  display: flex;
+  min-inline-size: 0;
+  block-size: 100%;
+  outline: none;
+}
+
+.msh-nav-drawer-modal .msh-nav-drawer {
+  block-size: 100%;
+}
+
+.msh-nav-drawer-modal[data-entering] {
+  animation: msh-nav-drawer-in 200ms ease-out;
+}
+
+.msh-nav-drawer-modal[data-exiting] {
+  animation: msh-nav-drawer-in 150ms ease-in reverse;
+}
+
+@keyframes msh-nav-drawer-in {
+  from {
+    translate: -100% 0;
+  }
+}
+
+.msh-nav-drawer-modal:dir(rtl)[data-entering],
+.msh-nav-drawer-modal:dir(rtl)[data-exiting] {
+  animation-name: msh-nav-drawer-in-rtl;
+}
+
+@keyframes msh-nav-drawer-in-rtl {
+  from {
+    translate: 100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .msh-nav-drawer-modal {
+    animation: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .msh-nav-drawer__link[aria-current="page"] {
+    outline: var(--msh-border-width-thick) solid CanvasText;
+    outline-offset: calc(-1 * var(--msh-border-width-thick));
+  }
+
+  .msh-nav-drawer__link[aria-disabled="true"] {
+    color: GrayText;
+  }
+}

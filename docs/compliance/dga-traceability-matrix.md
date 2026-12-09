@@ -53,7 +53,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-NAV-004 | Tabs | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-08 |
 | DGA-NAV-005 | Slideout Menu | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
 | DGA-SHL-001 | Navigation Header | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-08 |
-| DGA-SHL-002 | Navigation Drawer | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
+| DGA-SHL-002 | Navigation Drawer | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-09 |
 | DGA-SHL-003 | Table of Contents | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-08 |
 | DGA-SHL-004 | Second Navigation Header | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-09 |
 | DGA-SHL-005 | Footer | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-08 |
@@ -185,6 +185,15 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-SHL-001 Navigation Header: below 960px Figma moves actions into a utility menu; the library keeps consumer actions in the row and they wrap
 - DGA-SHL-001 Navigation Header: Header Action is not a separate component; actions are consumer Button or Link elements
 - DGA-SHL-001 Navigation Header: no DGA logo or government identifier ships
+- DGA-SHL-002 Navigation Drawer: the selected label is green 700, not green 600: Figma's pair is 3.84:1, below the 4.5:1 that 14px text needs
+- DGA-SHL-002 Navigation Drawer: on the Green tone the selected fill is white at 20% with a 3px start bar; Figma's 30% gives about 4.2:1 with white text
+- DGA-SHL-002 Navigation Drawer: the White and Gray overlay surfaces are solid; Figma draws white at 80% with a 24px blur
+- DGA-SHL-002 Navigation Drawer: the Gray tone is neutral 100; the Figma fill reads as white at 50%, so the intended color is an Assumption
+- DGA-SHL-002 Navigation Drawer: the external-link icon and the Badge as a component are not built; badge is a slot
+- DGA-SHL-002 Navigation Drawer: level 3 and deeper are not supported; Figma has two levels
+- DGA-SHL-002 Navigation Drawer: the pressed on-color fill (white at 40%) is below 4.5:1 with white text; it is a momentary state and follows Figma
+- DGA-SHL-002 Navigation Drawer: parent rows are native details disclosures, not buttons with aria-expanded
+- DGA-SHL-002 Navigation Drawer: no DGA logo ships
 - DGA-SHL-003 Table of Contents: the RTL variants use 8px inline padding against 16px in LTR; 16px is used in both
 - DGA-SHL-003 Table of Contents: the guide line sits in the middle of its 16px column; its position inside the column was not read
 - DGA-SHL-003 Table of Contents: the current item uses aria-current=location, the value for a position within a page
@@ -300,6 +309,7 @@ Values read from the Figma export for components that are not built yet. They ar
 - DGA-SHL-002 Navigation Drawer: On color (green drawer #074d31): white labels, hovered fill white at 20%, selected 30%, pressed 40%, focus border white, disabled label white at 40%.
 - DGA-SHL-002 Navigation Drawer: Surfaces: White and Gray drawers read as translucent white (80% and 50%) rather than solid colours; with Overlay on they add a 24px background blur and shadows 0 4 24 at 25% plus 4 16 24 at 10% black. The green overlay drawer uses a 0 24 48 at 18% #101828 shadow.
 - DGA-SHL-002 Navigation Drawer: Unresolved: the Gray drawer fill reads as white at 50%, not a grey; the intended colour depends on what sits beneath and is not verified.
+- DGA-SHL-002 Navigation Drawer: Built 2026-12-09 as NavigationDrawerNav (docked panel) and NavigationDrawer (modal dialog, start edge). DGA-NAV-005 Slideout Menu is a separate component.
 - DGA-SHL-003 Table of Contents: TOC Item variant properties: RTL, State (Default, Hovered, Pressed, Focused), Selected, Level (1 (H2), 2 (H3), 3 (H4)).
 - DGA-SHL-003 Table of Contents: Item 32px tall, radius 2, inline padding 16 (8 in the RTL variants, an inconsistency), label 14/20 with 6px block padding.
 - DGA-SHL-003 Table of Contents: Unselected label regular #384250; hovered #f3f4f6 and pressed #e5e7eb fills with #161616 text; focused 2px #161616 border. Selected: semibold #161616 and a 3px #1b8354 rounded bar at the inline start; selected items keep no fill on hover or press.
