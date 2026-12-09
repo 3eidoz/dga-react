@@ -156,6 +156,19 @@ with one `.msh-progress__fill` (and `.msh-progress__value` inside it for `lg`), 
 - the ring is decorative: the position is the `.msh-radial__progress` text, in the page language
 - not interactive; no role, no tab stop
 
+## File upload
+
+`div.msh-upload[role=group][data-multiple?][data-disabled?][data-dragging?]` containing `.msh-upload__label`, then either
+`.msh-upload__zone` (multiple: `.msh-upload__icon?`, `.msh-upload__lead?`, `.msh-upload__description?`, the picker) or
+`.msh-upload__description?` and `.msh-upload__single` (single: the picker, removed once the file is added), then
+`ul.msh-upload__list` of `li.msh-upload__file[data-status]` and a visually hidden `[role=status]`.
+
+- the picker is `input[type=file].msh-visually-hidden[aria-hidden][tabindex=-1]` plus a Button that calls `input.click()`
+- `data-status`: `loading` (spinner, with a `.msh-progress`), `uploaded` (tick), `error` (mark, and `.msh-upload__error` linked by `aria-describedby`)
+- a row is `.msh-upload__file-row` with `.msh-upload__status[aria-hidden]`, `.msh-upload__name` (a `bdi` and a hidden ": status") and a remove button
+- `data-dragging` only exists in multiple mode and while a drag is over the zone
+- UI only (ADR 0011): no network. `accept`, size and count checks are hints; the server must validate
+
 ## Card
 
 `.msh-card[data-effect]` containing, in any order, `.msh-card__media`, `.msh-card__icon`, `.msh-card__content`

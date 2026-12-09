@@ -1,0 +1,213 @@
+.msh-upload {
+  display: flex;
+  flex-direction: column;
+  gap: var(--msh-upload-gap);
+  box-sizing: border-box;
+  inline-size: 100%;
+  font-family: var(--msh-font-family-sans);
+  font-size: var(--msh-font-size-sm);
+  line-height: var(--msh-font-line-height-sm);
+}
+
+.msh-upload__label {
+  color: var(--msh-upload-label-text);
+  font-weight: var(--msh-font-weight-medium);
+}
+.msh-upload__description {
+  color: var(--msh-upload-description-text);
+  font-size: var(--msh-font-size-xs);
+  line-height: var(--msh-font-line-height-xs);
+}
+.msh-upload__single {
+  display: flex;
+}
+
+/* Drop zone (multiple). A CSS dashed border cannot be set to the Figma 10 on, 5 off pattern. */
+.msh-upload__zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--msh-upload-zone-gap);
+  box-sizing: border-box;
+  padding: var(--msh-upload-zone-padding);
+  border: var(--msh-border-width-thin) dashed var(--msh-upload-zone-border);
+  border-radius: var(--msh-upload-radius);
+  background: var(--msh-upload-zone-background);
+  text-align: center;
+}
+.msh-upload[data-dragging] .msh-upload__zone {
+  border-width: var(--msh-border-width-thick);
+  border-color: var(--msh-upload-zone-border-dragging);
+  background: var(--msh-upload-zone-background-dragging);
+}
+.msh-upload[data-dragging] .msh-upload__lead {
+  color: var(--msh-upload-lead-text-dragging);
+}
+.msh-upload[data-disabled] .msh-upload__zone {
+  border-color: var(--msh-upload-zone-border-disabled);
+  background: transparent;
+}
+.msh-upload[data-disabled] .msh-upload__label,
+.msh-upload[data-disabled] .msh-upload__lead,
+.msh-upload[data-disabled] .msh-upload__description {
+  color: var(--msh-upload-text-disabled);
+}
+
+.msh-upload__icon {
+  display: inline-flex;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  color: var(--msh-upload-lead-text);
+}
+.msh-upload__icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+.msh-upload__lead {
+  color: var(--msh-upload-lead-text);
+  font-size: var(--msh-font-size-md);
+  font-weight: var(--msh-font-weight-medium);
+  line-height: var(--msh-font-line-height-md);
+}
+
+.msh-upload__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--msh-upload-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.msh-upload__file {
+  display: flex;
+  flex-direction: column;
+  gap: var(--msh-upload-gap);
+  box-sizing: border-box;
+  padding: var(--msh-upload-file-padding);
+  border: var(--msh-border-width-thin) solid var(--msh-upload-file-border);
+  border-radius: var(--msh-upload-radius);
+  background: var(--msh-upload-file-background);
+}
+.msh-upload__file[data-status="error"] {
+  border-color: var(--msh-upload-file-border-error);
+}
+.msh-upload__file-row {
+  display: flex;
+  align-items: center;
+  gap: var(--msh-upload-gap);
+  min-block-size: calc(var(--msh-upload-file-height) - 2 * var(--msh-upload-file-padding) - 2px);
+}
+.msh-upload__name {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  color: var(--msh-upload-file-name-text);
+  font-weight: var(--msh-font-weight-medium);
+  overflow-wrap: anywhere;
+}
+.msh-upload__error {
+  color: var(--msh-upload-error-text);
+}
+
+/* Status mark: a spinner, a tick or an exclamation mark, drawn in CSS (no icon files). */
+.msh-upload__status {
+  flex: none;
+  position: relative;
+  box-sizing: border-box;
+  inline-size: var(--msh-upload-status-size);
+  block-size: var(--msh-upload-status-size);
+  border-radius: 50%;
+}
+.msh-upload__file[data-status="loading"] .msh-upload__status {
+  border: var(--msh-border-width-thick) solid var(--msh-upload-status-loading);
+  border-block-start-color: transparent;
+  animation: msh-upload-spin 0.8s linear infinite;
+}
+.msh-upload__file[data-status="uploaded"] .msh-upload__status {
+  background: var(--msh-upload-status-uploaded);
+}
+.msh-upload__file[data-status="uploaded"] .msh-upload__status::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 36%;
+  inset-block-start: 22%;
+  inline-size: 28%;
+  block-size: 48%;
+  border: solid var(--msh-color-white);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.msh-upload__file[data-status="error"] .msh-upload__status {
+  background: var(--msh-upload-status-error);
+}
+.msh-upload__file[data-status="error"] .msh-upload__status::after {
+  content: "!";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--msh-color-white);
+  font-size: var(--msh-font-size-xs);
+  font-weight: var(--msh-font-weight-bold);
+  line-height: 1;
+}
+@keyframes msh-upload-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* The cross in the remove button. */
+.msh-upload__remove-icon {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.msh-upload__remove-icon::before,
+.msh-upload__remove-icon::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 15%;
+  inset-block-start: calc(50% - 1px);
+  inline-size: 70%;
+  block-size: 2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+.msh-upload__remove-icon::before {
+  transform: rotate(45deg);
+}
+.msh-upload__remove-icon::after {
+  transform: rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .msh-upload__file[data-status="loading"] .msh-upload__status {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .msh-upload__zone,
+  .msh-upload__file {
+    border-color: CanvasText;
+  }
+  .msh-upload[data-dragging] .msh-upload__zone {
+    border-color: Highlight;
+  }
+  .msh-upload__file[data-status="loading"] .msh-upload__status {
+    border-color: CanvasText;
+    border-block-start-color: Canvas;
+  }
+  .msh-upload__file[data-status="uploaded"] .msh-upload__status,
+  .msh-upload__file[data-status="error"] .msh-upload__status {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+  .msh-upload__file[data-status="uploaded"] .msh-upload__status::after {
+    border-color: HighlightText;
+  }
+  .msh-upload__file[data-status="error"] .msh-upload__status::after {
+    color: HighlightText;
+  }
+}

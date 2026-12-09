@@ -219,6 +219,10 @@
       "maxGzip": 900,
       "maxIncrement": 600
     },
+    "FileUpload": {
+      "maxGzip": 2700,
+      "maxIncrement": 2300
+    },
     "ProgressBar": {
       "maxGzip": 900,
       "maxIncrement": 600

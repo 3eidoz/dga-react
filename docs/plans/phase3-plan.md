@@ -225,7 +225,7 @@ Numbered from 0006, since 0001 to 0005 exist. Existing ADRs are short; these are
 
 **Consequences.** Moderate to reverse before 1.0 (value format is API), expensive after. Do not claim DGA conformance on Hijri until a requirement is found.
 
-### ADR 0011 candidate: file upload
+### ADR 0011: file upload (accepted 2026-12-09, see docs/adr/0011-file-upload.md)
 
 **Context.** DGA File Upload (FRM-009), no spec read.
 

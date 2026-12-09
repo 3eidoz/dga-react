@@ -266,6 +266,10 @@ Third Wave 3 component, `RadialStepper`: the ring is an SVG circle whose arc len
 
 Exercise 25: the 40px ring was too small for "2 of 4" and the text wrapped over the arc. Compare three fixes (smaller text, a shorter string such as "2/4", moving the text beside the ring) and say which one changes the component's API and which only changes CSS.
 
+Fourth Wave 3 component, `FileUpload`, is the first controlled component with no state of its own for its data: the consumer owns the `files` list and the component only reports events (`onFilesAdded`, `onFilesRejected`, `onRemove`). The one piece of internal state is `dragging`, which is pure presentation. Two details worth knowing: resetting `input.value` after `onChange` is what lets the same file be chosen twice, and the native input is hidden with a button calling `input.click()`, so the keyboard path is a real button rather than a styled `label`. File names are untrusted: they go in as React text children inside `bdi`, never as HTML, and the unit test proves a name containing an `img` tag renders as text.
+
+Exercise 26: add a `maxFileCount` message to `onFilesRejected` so the consumer can say "3 of 5 files added". Decide whether the component or the consumer should build that sentence, and say what ADR 0011 point 5 implies.
+
 ## Pitfalls
 
 A timer after an event is a window in which the page is wrong: `useTabStop` fixed the tab stops in a `setTimeout` after focus, and a fast second Tab ran inside that window (an intermittent Chromium failure, fixed on `fix/radio-tab-stop-flake`). Do the work in the event itself when the state it needs is already settled; defer only when it is not (form reset). A flaky test is usually a real race the test happens to be fast enough to hit, so reproduce it before you retry it. Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).

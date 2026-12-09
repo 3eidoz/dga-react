@@ -18,7 +18,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-FRM-006 | Number Input | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-007 | Dropdown Input | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-03 |
 | DGA-FRM-008 | Date Picker | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
-| DGA-FRM-009 | File Upload | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
+| DGA-FRM-009 | File Upload | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing of the upload flow pending | unit, browser | 2026-12-09 |
 | DGA-FRM-010 | Slider | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-011 | Progress Indicator (Steps) | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing and forced colors pass pending | unit, browser | 2026-12-09 |
 | DGA-FRM-012 | Search Box | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
@@ -133,6 +133,13 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-FRM-007 Dropdown Input: multiple selection, group labels, search, icons and read-only not implemented
 - DGA-FRM-007 Dropdown Input: chevron and check mark drawn in CSS
 - DGA-FRM-007 Dropdown Input: option text is a plain string
+- DGA-FRM-009 File Upload: UI only (ADR 0011): no upload, retry or progress logic; the consumer owns the file list and every status
+- DGA-FRM-009 File Upload: drag and drop uses native events; the Figma dashed pattern (10 on, 5 off) is the browser dash
+- DGA-FRM-009 File Upload: the single layout has no drop zone, as in Figma
+- DGA-FRM-009 File Upload: disabled label, lead and helper text are neutral 500 (4.8:1), not the Figma #9da4ae (about 2.5:1), because they still carry information
+- DGA-FRM-009 File Upload: the error message is red 700 (#b42318), not #ce281c, and the Single helper uses the standard grey instead of #64748b
+- DGA-FRM-009 File Upload: status marks and the remove cross are drawn in CSS; the upload icon is supplied by the consumer; no DGA icon set
+- DGA-FRM-009 File Upload: accept, max size and max files are client hints; the server must validate type by content, size and count
 - DGA-FRM-011 Progress Indicator (Steps): steps are not links or buttons and take no focus; the Figma hover and focus variants do not say what activating a step does
 - DGA-FRM-011 Progress Indicator (Steps): the upcoming step number is neutral 500 (#6c737f), not the Figma #d2d6db, which is 1.46:1 on white
 - DGA-FRM-011 Progress Indicator (Steps): the connector length follows the available width instead of the fixed 158px step width
