@@ -1581,5 +1581,77 @@
       "$value": "{shadow.3xl}",
       "$type": "other"
     }
+  },
+  "progress": {
+    "gap": {
+      "$value": "{space.1}",
+      "$type": "dimension"
+    },
+    "radius": {
+      "$value": "{radius.full}",
+      "$type": "dimension"
+    },
+    "height": {
+      "sm": {
+        "$value": "0.25rem",
+        "$type": "dimension"
+      },
+      "md": {
+        "$value": "0.5rem",
+        "$type": "dimension"
+      },
+      "lg": {
+        "$value": "1rem",
+        "$type": "dimension"
+      }
+    },
+    "track-background": {
+      "$value": "{color.neutral.100}",
+      "$type": "color"
+    },
+    "track-background-status": {
+      "$value": "{color.neutral.300}",
+      "$type": "color"
+    },
+    "fill-primary": {
+      "$value": "{color.green.600}",
+      "$type": "color"
+    },
+    "fill-neutral": {
+      "$value": "{color.neutral.700}",
+      "$type": "color"
+    },
+    "fill-error": {
+      "$value": "{color.red.600}",
+      "$type": "color"
+    },
+    "fill-success": {
+      "$value": "{color.success.700}",
+      "$type": "color"
+    },
+    "label-text": {
+      "$value": "{color.neutral.700}",
+      "$type": "color"
+    },
+    "helper-text": {
+      "$value": "{color.neutral.700}",
+      "$type": "color"
+    },
+    "helper-text-error": {
+      "$value": "{color.red.700}",
+      "$type": "color"
+    },
+    "helper-text-success": {
+      "$value": "{color.success.700}",
+      "$type": "color"
+    },
+    "value-text": {
+      "$value": "{color.white}",
+      "$type": "color"
+    },
+    "value-padding-inline": {
+      "$value": "{space.2}",
+      "$type": "dimension"
+    }
   }
 }

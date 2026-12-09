@@ -211,6 +211,10 @@
       "maxGzip": 15600,
       "maxIncrement": 900
     },
+    "ProgressBar": {
+      "maxGzip": 900,
+      "maxIncrement": 600
+    },
     "Tag": {
       "maxGzip": 600,
       "maxIncrement": 300

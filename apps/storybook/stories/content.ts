@@ -190,6 +190,14 @@ export const content = {
       info: "طلب جديد",
       onColor: "عاجل",
     },
+    progress: {
+      uploading: "جارٍ رفع الملف",
+      fileName: "رفع المستند",
+      value: (n: number) => `${n.toLocaleString("ar-SA")}٪`,
+      failed: "تعذّر رفع الملف، حاول مرة أخرى",
+      done: "اكتمل رفع الملف",
+      waiting: "جارٍ التحضير",
+    },
     tagLong: "طلب تجديد تصريح مزاولة النشاط التجاري لدى الجهة المختصة بانتظار استكمال المرفقات",
     tagIconOnly: "مقبول",
     live: {
@@ -428,6 +436,14 @@ export const content = {
       warning: "Under review",
       info: "New request",
       onColor: "Urgent",
+    },
+    progress: {
+      uploading: "Uploading file",
+      fileName: "Document upload",
+      value: (n: number) => `${n}%`,
+      failed: "The upload failed. Try again.",
+      done: "The upload is complete",
+      waiting: "Getting ready",
     },
     tagLong:
       "Commercial activity permit renewal request waiting for the remaining attachments to be uploaded",

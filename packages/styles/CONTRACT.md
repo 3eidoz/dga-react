@@ -117,6 +117,20 @@ document.
 - icons are supplied by the consumer and sized by the contract; they should be `aria-hidden`
 - text is 12px at `md` and `sm`, 10px at `xs` (owner decision: the Figma export does not resolve it per variant)
 
+## Progress bar
+
+`div.msh-progress[data-size][data-tone][data-status?][data-indeterminate?]` containing a label
+(`.msh-progress__label`, or `.msh-visually-hidden` when hidden), `div.msh-progress__track[role=progressbar]`
+with one `.msh-progress__fill` (and `.msh-progress__value` inside it for `lg`), and `.msh-progress__helper?`.
+
+- `data-size`: `md` (default), `sm`, `lg`; `data-tone`: `primary` (default), `neutral`
+- `data-status`: `error` or `success`. The fill is 100% and recoloured, and the helper text must say the state in words
+- the fill width comes from the `--_value` custom property set inline (a percentage); absent means indeterminate
+- the track carries `aria-labelledby` (the label), `aria-describedby` (the helper), `aria-valuemin`/`aria-valuemax`
+  and, unless indeterminate, `aria-valuenow` and optional `aria-valuetext`
+- indeterminate motion stops under `prefers-reduced-motion`; forced colors use `Highlight` for the fill
+- the figure inside the `lg` fill is `aria-hidden`: the value is announced from the track
+
 ## Card
 
 `.msh-card[data-effect]` containing, in any order, `.msh-card__media`, `.msh-card__icon`, `.msh-card__content`

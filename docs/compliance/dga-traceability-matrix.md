@@ -44,7 +44,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-FDB-005 | Tooltip | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-08 |
 | DGA-FDB-006 | Rating | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-STS-001 | Loading | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-STS-002 | Progress Bar | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
+| DGA-STS-002 | Progress Bar | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-09 |
 | DGA-STS-003 | Radial Stepper | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
 | DGA-STS-004 | Skeleton | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-NAV-001 | Breadcrumb | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-06 |
@@ -166,6 +166,12 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-FDB-005 Tooltip: the icon is consumer supplied and hidden from assistive technology; no DGA icon set
 - DGA-FDB-005 Tooltip: no stroke in Figma, so the border is transparent; it is painted in forced colours, where the beak is hidden
 - DGA-FDB-005 Tooltip: the layer (z-index) is a library token; Figma has none
+- DGA-STS-002 Progress Bar: the circular variant is a separate component (Radial Stepper, STS-003), not part of this one
+- DGA-STS-002 Progress Bar: a div with role progressbar instead of the native progress element, so the fill can be rounded and carry the figure inside the large bar
+- DGA-STS-002 Progress Bar: the success fill is success 700 (#067647), not the Figma #079455, because the white figure inside the large bar measures below 4.5:1 on #079455
+- DGA-STS-002 Progress Bar: the Small bar uses the same track fill as the other sizes; the Figma export shows none (unresolved)
+- DGA-STS-002 Progress Bar: the feedback icon beside the helper text is left to the consumer; no DGA icon set
+- DGA-STS-002 Progress Bar: the value text must come from the consumer in the page language
 - DGA-NAV-001 Breadcrumb: the current page uses the secondary text colour (#6c737f); Figma uses the Link disabled colour (#9da4ae), which measures about 2.6:1 on white
 - DGA-NAV-001 Breadcrumb: folding reveals the whole trail in place, as the website describes; Figma shows a menu of the folded items, which needs a Menu component that does not exist yet
 - DGA-NAV-001 Breadcrumb: the compact mobile form (back link only) is not built; the trail wraps instead
