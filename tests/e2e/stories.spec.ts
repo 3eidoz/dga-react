@@ -41,6 +41,9 @@ const stories = [
   "components-dropdownmenu--sections",
   "components-progress-bar--sizes-and-tones",
   "components-progress-bar--states",
+  "components-date-picker--calendars",
+  "components-date-picker--states",
+  "components-date-picker--controlled",
   "components-file-upload--single",
   "components-file-upload--multiple",
   "components-file-upload--states",
@@ -82,7 +85,7 @@ async function open(page: Page, story: string, locale: string) {
   await page.goto(`/iframe.html?id=${story}&viewMode=story&globals=locale:${locale};a11y.manual:!true`);
   await page
     .locator(
-      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-progress, .msh-steps, .msh-radial, .msh-upload, .msh-skip-link, .msh-footer, .msh-tabs, .msh-toc, .msh-nav-header, .msh-second-nav, .msh-nav-drawer)",
+      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-progress, .msh-steps, .msh-radial, .msh-upload, .msh-datepicker, .msh-skip-link, .msh-footer, .msh-tabs, .msh-toc, .msh-nav-header, .msh-second-nav, .msh-nav-drawer)",
     )
     .first()
     .waitFor();
@@ -1147,5 +1150,50 @@ for (const locale of locales) {
     // Remove: the row goes and the status region announces it.
     await root.getByRole("button", { name: /هوية-وطنية\.pdf/ }).click();
     await expect(root.locator(".msh-upload__file")).toHaveCount(0);
+  });
+}
+
+for (const locale of locales) {
+  test(`date picker ${locale.id}: keyboard opens the calendar, picks a day, Hijri, axe and 320px fit`, async ({
+    page,
+  }) => {
+    await open(page, "components-date-picker--controlled", locale.id);
+    const trigger = page.locator(".msh-datepicker__trigger");
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    // The popover is in the same direction as the page and fits the viewport.
+    const popover = page.locator(".msh-datepicker__popover");
+    await expect(popover).toHaveCSS("direction", locale.dir);
+    const result = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+    // Arrow keys move the focused day by one; Enter selects it and the value is a Gregorian string.
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("Enter");
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+    await expect(page.getByTestId("date-value")).toHaveText(/^2026-12-(10|08)$/);
+    for (const width of [320, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      await trigger.click();
+      const box = await popover.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.x).toBeGreaterThanOrEqual(-1);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(width + 1);
+      await page.keyboard.press("Escape");
+      await expect(dialog).toBeHidden();
+    }
+  });
+
+  test(`date picker ${locale.id}: Hijri shows the same day in the Umm al-Qura calendar`, async ({ page }) => {
+    await open(page, "components-date-picker--calendars", locale.id);
+    const fields = page.locator(".msh-datepicker");
+    const gregorian = (await fields.nth(0).locator("[data-type=year]").innerText()).trim();
+    const hijri = (await fields.nth(1).locator("[data-type=year]").innerText()).trim();
+    expect(gregorian).not.toBe(hijri);
+    expect(Number(hijri.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))))).toBe(1448);
   });
 }

@@ -169,6 +169,20 @@ with one `.msh-progress__fill` (and `.msh-progress__value` inside it for `lg`), 
 - `data-dragging` only exists in multiple mode and while a drag is over the zone
 - UI only (ADR 0011): no network. `accept`, size and count checks are hints; the server must validate
 
+## Date picker
+
+`div.msh-field.msh-datepicker[data-size][data-appearance?]` (the React Aria DatePicker group) containing `.msh-field__label`,
+`.msh-field__control.msh-datepicker__group[role=group]` (a `.msh-datepicker__input` of `.msh-datepicker__segment[data-type]`
+elements and `button.msh-datepicker__trigger`), the field messages, and a popover `.msh-popover.msh-datepicker__popover`
+holding `div[role=dialog].msh-datepicker__dialog` and `.msh-calendar` (`header.msh-calendar__header`, `table.msh-calendar__grid`).
+
+- needs `text-input.css` (the field rules) and `popover.css`; load the stylesheet after them or use `index.css`
+- a calendar cell is `.msh-calendar__cell` with React Aria states: `data-selected`, `data-today`, `data-outside-month`, `data-disabled`, `data-unavailable`, `data-hovered`, `data-pressed`, `data-focus-visible`
+- every date segment is at least 24px wide and tall (WCAG 2.2 target size)
+- the chevrons flip with `:dir(rtl)` so previous points toward the start of the line
+- the stored value is a Gregorian ISO string (ADR 0010); the displayed calendar comes from the component's `calendar` prop
+- needs the `@internationalized/date` dependency, which the components package declares
+
 ## Card
 
 `.msh-card[data-effect]` containing, in any order, `.msh-card__media`, `.msh-card__icon`, `.msh-card__content`

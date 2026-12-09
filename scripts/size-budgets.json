@@ -219,6 +219,10 @@
       "maxGzip": 900,
       "maxIncrement": 600
     },
+    "DatePicker": {
+      "maxGzip": 92000,
+      "maxIncrement": 54500
+    },
     "FileUpload": {
       "maxGzip": 2700,
       "maxIncrement": 2300

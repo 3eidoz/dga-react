@@ -118,6 +118,9 @@ importers:
 
   packages/components:
     dependencies:
+      '@internationalized/date':
+        specifier: ^3.12.4
+        version: 3.12.4
       react:
         specifier: ^18.3.0 || ^19.0.0
         version: 19.3.1

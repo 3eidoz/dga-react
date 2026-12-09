@@ -66,6 +66,7 @@ for (const name of [
   "progress-bar",
   "progress-indicator",
   "file-upload",
+  "date-picker",
   "radial-stepper",
   "skip-link",
   "footer",
