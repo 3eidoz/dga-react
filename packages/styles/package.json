@@ -34,6 +34,7 @@
     "./pagination.css": "./dist/pagination.css",
     "./progress-bar.css": "./dist/progress-bar.css",
     "./progress-indicator.css": "./dist/progress-indicator.css",
+    "./file-upload.css": "./dist/file-upload.css",
     "./radial-stepper.css": "./dist/radial-stepper.css",
     "./skip-link.css": "./dist/skip-link.css",
     "./footer.css": "./dist/footer.css",

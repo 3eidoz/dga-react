@@ -41,6 +41,9 @@ const stories = [
   "components-dropdownmenu--sections",
   "components-progress-bar--sizes-and-tones",
   "components-progress-bar--states",
+  "components-file-upload--single",
+  "components-file-upload--multiple",
+  "components-file-upload--states",
   "components-radial-stepper--sizes",
   "components-radial-stepper--tones",
   "components-progress-indicator--horizontal",
@@ -79,7 +82,7 @@ async function open(page: Page, story: string, locale: string) {
   await page.goto(`/iframe.html?id=${story}&viewMode=story&globals=locale:${locale};a11y.manual:!true`);
   await page
     .locator(
-      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-progress, .msh-steps, .msh-radial, .msh-skip-link, .msh-footer, .msh-tabs, .msh-toc, .msh-nav-header, .msh-second-nav, .msh-nav-drawer)",
+      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-progress, .msh-steps, .msh-radial, .msh-upload, .msh-skip-link, .msh-footer, .msh-tabs, .msh-toc, .msh-nav-header, .msh-second-nav, .msh-nav-drawer)",
     )
     .first()
     .waitFor();
@@ -1107,5 +1110,37 @@ for (const { id, dir } of locales) {
     await expect(skip).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(page.locator("main")).toBeFocused();
+  });
+}
+
+for (const locale of locales) {
+  test(`file upload ${locale.id}: native chooser, keyboard path, status words and axe`, async ({ page }) => {
+    await open(page, "components-file-upload--multiple", locale.id);
+    const root = page.locator(".msh-upload");
+    await expect(root).toBeVisible();
+    // Keyboard path: Tab reaches the button, and Space or Enter opens the native file chooser.
+    const button = root.getByRole("button").first();
+    await button.focus();
+    await expect(button).toBeFocused();
+    const chooserPromise = page.waitForEvent("filechooser");
+    await page.keyboard.press("Enter");
+    const chooser = await chooserPromise;
+    expect(chooser.isMultiple()).toBe(true);
+    await chooser.setFiles([
+      { name: "هوية-وطنية.pdf", mimeType: "application/pdf", buffer: Buffer.from("x") },
+      { name: "virus.exe", mimeType: "application/x-msdownload", buffer: Buffer.from("x") },
+    ]);
+    // The pdf is listed, the exe is rejected by the client hint and announced.
+    await expect(root.locator(".msh-upload__file")).toHaveCount(1);
+    await expect(root.locator(".msh-upload__name bdi")).toHaveText("هوية-وطنية.pdf");
+    await expect(root.locator("[role=status]")).not.toHaveText("");
+    const result = await new AxeBuilder({ page })
+      .include("#storybook-root")
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+    // Remove: the row goes and the status region announces it.
+    await root.getByRole("button", { name: /هوية-وطنية\.pdf/ }).click();
+    await expect(root.locator(".msh-upload__file")).toHaveCount(0);
   });
 }

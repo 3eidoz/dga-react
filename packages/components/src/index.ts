@@ -127,6 +127,14 @@ export {
   type RadialStepperSize,
   type RadialStepperTone,
 } from "./radial-stepper.js";
+export {
+  FileUpload,
+  type FileRejection,
+  type FileRejectionReason,
+  type FileUploadItem,
+  type FileUploadItemStatus,
+  type FileUploadProps,
+} from "./file-upload.js";
 export { Tag, type TagProps, type TagSize, type TagTone } from "./tag.js";
 export { Textarea, type TextareaProps } from "./textarea.js";
 export { Tooltip, type TooltipPlacement, type TooltipProps } from "./tooltip.js";

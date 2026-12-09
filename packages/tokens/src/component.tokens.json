@@ -1207,7 +1207,7 @@
       "$type": "color"
     },
     "text-disabled": {
-      "$value": "{color.neutral.400}",
+      "$value": "{color.neutral.500}",
       "$type": "color"
     },
     "hover": {
@@ -1463,7 +1463,7 @@
       "$type": "color"
     },
     "text-disabled": {
-      "$value": "{color.neutral.400}",
+      "$value": "{color.neutral.500}",
       "$type": "color"
     },
     "focus": {
@@ -1839,6 +1839,108 @@
     },
     "on-color-text": {
       "$value": "{color.white}",
+      "$type": "color"
+    }
+  },
+  "upload": {
+    "radius": {
+      "$value": "0.25rem",
+      "$type": "dimension"
+    },
+    "zone-padding": {
+      "$value": "{space.6}",
+      "$type": "dimension"
+    },
+    "zone-gap": {
+      "$value": "{space.6}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.2}",
+      "$type": "dimension"
+    },
+    "file-height": {
+      "$value": "2.25rem",
+      "$type": "dimension"
+    },
+    "file-padding": {
+      "$value": "{space.2}",
+      "$type": "dimension"
+    },
+    "status-size": {
+      "$value": "1.25rem",
+      "$type": "dimension"
+    },
+    "zone-background": {
+      "$value": "{color.neutral.100}",
+      "$type": "color"
+    },
+    "zone-border": {
+      "$value": "{color.neutral.300}",
+      "$type": "color"
+    },
+    "zone-background-dragging": {
+      "$value": "{color.success.25}",
+      "$type": "color"
+    },
+    "zone-border-dragging": {
+      "$value": "{color.success.700}",
+      "$type": "color"
+    },
+    "zone-border-disabled": {
+      "$value": "{color.neutral.400}",
+      "$type": "color"
+    },
+    "lead-text": {
+      "$value": "{color.neutral.800}",
+      "$type": "color"
+    },
+    "lead-text-dragging": {
+      "$value": "{color.success.700}",
+      "$type": "color"
+    },
+    "text-disabled": {
+      "$value": "{color.neutral.500}",
+      "$type": "color"
+    },
+    "label-text": {
+      "$value": "{color.neutral.800}",
+      "$type": "color"
+    },
+    "description-text": {
+      "$value": "{color.neutral.700}",
+      "$type": "color"
+    },
+    "file-background": {
+      "$value": "{color.neutral.100}",
+      "$type": "color"
+    },
+    "file-border": {
+      "$value": "{color.neutral.300}",
+      "$type": "color"
+    },
+    "file-border-error": {
+      "$value": "{color.red.700}",
+      "$type": "color"
+    },
+    "file-name-text": {
+      "$value": "{color.black}",
+      "$type": "color"
+    },
+    "error-text": {
+      "$value": "{color.red.700}",
+      "$type": "color"
+    },
+    "status-loading": {
+      "$value": "{color.green.600}",
+      "$type": "color"
+    },
+    "status-uploaded": {
+      "$value": "{color.green.600}",
+      "$type": "color"
+    },
+    "status-error": {
+      "$value": "{color.red.700}",
       "$type": "color"
     }
   }
