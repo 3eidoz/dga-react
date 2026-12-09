@@ -64,6 +64,7 @@ for (const name of [
   "modal",
   "pagination",
   "progress-bar",
+  "progress-indicator",
   "skip-link",
   "footer",
   "tabs",

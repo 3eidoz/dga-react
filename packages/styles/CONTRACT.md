@@ -131,6 +131,19 @@ with one `.msh-progress__fill` (and `.msh-progress__value` inside it for `lg`), 
 - indeterminate motion stops under `prefers-reduced-motion`; forced colors use `Highlight` for the fill
 - the figure inside the `lg` fill is `aria-hidden`: the value is announced from the track
 
+## Progress indicator (steps)
+
+`ol.msh-steps[data-orientation][data-variant]` of `li.msh-steps__step[data-status]`, each with
+`span.msh-steps__marker[aria-hidden]` and `span.msh-steps__content` (`.msh-steps__title`, then
+`.msh-steps__description?`).
+
+- `data-orientation`: `horizontal` (default), `vertical`; `data-variant`: `circles` (default, numbered), `dots`
+- `data-status`: `completed`, `current`, `upcoming`. The current step also has `aria-current="step"`
+- the title ends with a `.msh-visually-hidden` ": status" so the state is text, not colour or shape
+- the number is a CSS counter on the marker (Arabic-Indic under `:lang(ar)`); the tick is drawn with borders
+- the connector is `::after` on each step except the last; it is green after a completed step
+- not interactive: no links, no tab stops. The upcoming number uses neutral 500 (the Figma neutral 300 is 1.46:1)
+
 ## Card
 
 `.msh-card[data-effect]` containing, in any order, `.msh-card__media`, `.msh-card__icon`, `.msh-card__content`

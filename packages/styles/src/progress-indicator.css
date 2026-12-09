@@ -1,0 +1,180 @@
+.msh-steps {
+  --_marker: var(--msh-steps-marker-size-circles);
+
+  display: flex;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: msh-step;
+  font-family: var(--msh-font-family-sans);
+}
+
+.msh-steps[data-variant="dots"] {
+  --_marker: var(--msh-steps-marker-size-dots);
+}
+.msh-steps[data-orientation="vertical"] {
+  flex-direction: column;
+}
+
+.msh-steps__step {
+  --_ring: var(--msh-steps-ring-upcoming);
+  --_connector: var(--msh-steps-connector-upcoming);
+  --_title: var(--msh-steps-title-upcoming);
+  --_description: var(--msh-steps-description-upcoming);
+
+  position: relative;
+  display: flex;
+  gap: var(--msh-steps-gap);
+  box-sizing: border-box;
+  counter-increment: msh-step;
+}
+.msh-steps[data-orientation="horizontal"] .msh-steps__step {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  flex-direction: column;
+  padding-inline-end: var(--msh-steps-connector-gap);
+}
+.msh-steps[data-orientation="horizontal"] .msh-steps__step:last-child {
+  flex: 0 1 auto;
+  padding-inline-end: 0;
+}
+.msh-steps[data-orientation="vertical"] .msh-steps__step {
+  flex-direction: row;
+  min-block-size: var(--msh-steps-vertical-step-height);
+}
+.msh-steps[data-orientation="vertical"] .msh-steps__step:last-child {
+  min-block-size: 0;
+}
+
+.msh-steps__step[data-status="completed"] {
+  --_ring: var(--msh-steps-fill-completed);
+  --_connector: var(--msh-steps-connector-completed);
+  --_title: var(--msh-steps-title);
+  --_description: var(--msh-steps-description);
+}
+.msh-steps__step[data-status="current"] {
+  --_ring: var(--msh-steps-fill-completed);
+  --_title: var(--msh-steps-title);
+  --_description: var(--msh-steps-description);
+}
+
+/* Connector to the next step. It is drawn on the step so that it can follow the marker. */
+.msh-steps__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  background: var(--_connector);
+}
+.msh-steps[data-orientation="horizontal"] .msh-steps__step:not(:last-child)::after {
+  inset-block-start: calc(var(--_marker) / 2 - var(--msh-steps-connector-width) / 2);
+  inset-inline-start: calc(var(--_marker) + var(--msh-steps-connector-gap));
+  inset-inline-end: var(--msh-steps-connector-gap);
+  block-size: var(--msh-steps-connector-width);
+}
+.msh-steps[data-orientation="vertical"] .msh-steps__step:not(:last-child)::after {
+  inset-inline-start: calc(var(--_marker) / 2 - var(--msh-steps-connector-width) / 2);
+  inset-block-start: calc(var(--_marker) + var(--msh-steps-connector-gap));
+  inset-block-end: var(--msh-steps-connector-gap);
+  inline-size: var(--msh-steps-connector-width);
+}
+
+.msh-steps__marker {
+  flex: none;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--_marker);
+  block-size: var(--_marker);
+  border: var(--msh-steps-ring-width) solid var(--_ring);
+  border-radius: 50%;
+  background: var(--msh-steps-marker-background);
+  color: var(--_ring);
+  font-size: var(--msh-font-size-md);
+  font-weight: var(--msh-font-weight-medium);
+  line-height: 1;
+}
+/* The number: from the list position, in Arabic-Indic digits when the page language is Arabic. */
+.msh-steps[data-variant="circles"] .msh-steps__marker::before {
+  content: counter(msh-step);
+}
+.msh-steps[data-variant="circles"]:lang(ar) .msh-steps__marker::before {
+  content: counter(msh-step, arabic-indic);
+}
+/* The number of an upcoming step uses the text grey, not the ring grey, to stay readable. */
+.msh-steps__step[data-status="upcoming"] .msh-steps__marker {
+  color: var(--msh-steps-number-upcoming);
+}
+
+.msh-steps__step[data-status="completed"] .msh-steps__marker {
+  background: var(--msh-steps-fill-completed);
+}
+/* A tick drawn with borders, so no icon file is needed. */
+.msh-steps[data-variant="circles"] .msh-steps__step[data-status="completed"] .msh-steps__marker::before {
+  content: "";
+  inline-size: 0.3125rem;
+  block-size: 0.5625rem;
+  margin-block-end: 0.125rem;
+  border: solid var(--msh-steps-marker-background);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.msh-steps[data-variant="dots"] .msh-steps__step[data-status="current"] .msh-steps__marker {
+  border-width: var(--msh-steps-ring-width-current-dot);
+}
+
+.msh-steps__content {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  /* Line the first line of text up with the middle of the marker. */
+  padding-block-start: calc((var(--_marker) - var(--msh-steps-title-line-height)) / 2);
+}
+.msh-steps[data-orientation="horizontal"] .msh-steps__content {
+  padding-block-start: 0;
+}
+.msh-steps[data-variant="circles"][data-orientation="vertical"] .msh-steps__content {
+  padding-block-start: calc((var(--_marker) - var(--msh-steps-title-line-height)) / 2);
+}
+.msh-steps[data-variant="dots"][data-orientation="vertical"] .msh-steps__content {
+  padding-block-start: 0;
+}
+
+.msh-steps__title {
+  color: var(--_title);
+  font-size: var(--msh-font-size-md);
+  line-height: var(--msh-steps-title-line-height);
+  overflow-wrap: anywhere;
+}
+.msh-steps__step[data-status="current"] .msh-steps__title {
+  font-weight: var(--msh-font-weight-medium);
+}
+.msh-steps__description {
+  color: var(--_description);
+  font-size: var(--msh-font-size-sm);
+  line-height: var(--msh-font-line-height-sm);
+  overflow-wrap: anywhere;
+}
+
+@media (forced-colors: active) {
+  .msh-steps__marker {
+    border-color: CanvasText;
+    forced-color-adjust: none;
+    background: Canvas;
+    color: CanvasText;
+  }
+  .msh-steps__step[data-status="completed"] .msh-steps__marker {
+    background: Highlight;
+    border-color: Highlight;
+  }
+  .msh-steps__step[data-status="current"] .msh-steps__marker {
+    border-color: Highlight;
+    color: Highlight;
+  }
+  .msh-steps__step:not(:last-child)::after {
+    background: CanvasText;
+  }
+  .msh-steps[data-variant="circles"] .msh-steps__step[data-status="completed"] .msh-steps__marker::before {
+    border-color: HighlightText;
+  }
+}

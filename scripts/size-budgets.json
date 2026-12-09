@@ -211,6 +211,14 @@
       "maxGzip": 15600,
       "maxIncrement": 900
     },
+    "ProgressIndicator": {
+      "maxGzip": 900,
+      "maxIncrement": 600
+    },
+    "ProgressIndicatorStep": {
+      "maxGzip": 900,
+      "maxIncrement": 600
+    },
     "ProgressBar": {
       "maxGzip": 900,
       "maxIncrement": 600
