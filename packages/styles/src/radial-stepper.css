@@ -1,0 +1,137 @@
+.msh-radial {
+  --_d: 5rem;
+  --_progress-size: var(--msh-radial-progress-size-80);
+  --_progress-line: var(--msh-radial-progress-line-height-80);
+  --_title-size: var(--msh-radial-title-size-md);
+  --_title-line: var(--msh-radial-title-line-height-md);
+  --_arc: var(--msh-radial-arc-primary);
+  --_track: var(--msh-radial-track);
+  --_title-color: var(--msh-radial-title-text);
+  --_text-color: var(--msh-radial-description-text);
+  --_next-color: var(--msh-radial-next-text);
+  --_progress-color: var(--msh-radial-progress-text);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--msh-radial-gap);
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  font-family: var(--msh-font-family-sans);
+}
+
+.msh-radial[data-size="40"] {
+  --_d: 2.5rem;
+  --_progress-size: var(--msh-radial-progress-size-40);
+  --_progress-line: var(--msh-radial-progress-line-height-40);
+  --_title-size: var(--msh-radial-title-size-sm);
+  --_title-line: var(--msh-radial-title-line-height-sm);
+}
+.msh-radial[data-size="48"] {
+  --_d: 3rem;
+  --_progress-size: var(--msh-radial-progress-size-48);
+  --_progress-line: var(--msh-radial-progress-line-height-48);
+  --_title-size: var(--msh-radial-title-size-sm);
+  --_title-line: var(--msh-radial-title-line-height-sm);
+}
+.msh-radial[data-size="64"] {
+  --_d: 4rem;
+  --_progress-size: var(--msh-radial-progress-size-64);
+  --_progress-line: var(--msh-radial-progress-line-height-64);
+}
+.msh-radial[data-size="120"] {
+  --_d: 7.5rem;
+  --_progress-size: var(--msh-radial-progress-size-120);
+  --_progress-line: var(--msh-radial-progress-line-height-120);
+  --_title-size: var(--msh-radial-title-size-lg);
+  --_title-line: var(--msh-radial-title-line-height-lg);
+}
+
+.msh-radial[data-tone="neutral"] {
+  --_arc: var(--msh-radial-arc-neutral);
+}
+.msh-radial[data-on-color] {
+  --_arc: var(--msh-radial-on-color-arc);
+  --_track: var(--msh-radial-on-color-track);
+  --_title-color: var(--msh-radial-on-color-text);
+  --_text-color: var(--msh-radial-on-color-text);
+  --_next-color: var(--msh-radial-on-color-text);
+  --_progress-color: var(--msh-radial-on-color-text);
+}
+
+.msh-radial__ring {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: var(--_d);
+  block-size: var(--_d);
+}
+.msh-radial__ring > svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  /* Start at the top and run with the reading direction. */
+  transform: rotate(-90deg);
+}
+.msh-radial__ring:dir(rtl) > svg {
+  transform: rotate(-90deg) scaleY(-1);
+}
+.msh-radial__track,
+.msh-radial__arc {
+  fill: none;
+  stroke-width: 9;
+}
+.msh-radial__track {
+  stroke: var(--_track);
+}
+.msh-radial__arc {
+  stroke: var(--_arc);
+  stroke-linecap: round;
+}
+
+.msh-radial__progress {
+  position: relative;
+  color: var(--_progress-color);
+  font-size: var(--_progress-size);
+  font-weight: var(--msh-font-weight-bold);
+  line-height: var(--_progress-line);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.msh-radial__text {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+.msh-radial__title {
+  color: var(--_title-color);
+  font-size: var(--_title-size);
+  line-height: var(--_title-line);
+  overflow-wrap: anywhere;
+}
+.msh-radial__description {
+  color: var(--_text-color);
+  font-size: var(--msh-font-size-sm);
+  line-height: var(--msh-font-line-height-sm);
+  overflow-wrap: anywhere;
+}
+.msh-radial__next {
+  color: var(--_next-color);
+  font-size: var(--msh-font-size-xs);
+  line-height: var(--msh-font-line-height-xs);
+  overflow-wrap: anywhere;
+}
+
+@media (forced-colors: active) {
+  .msh-radial__track {
+    stroke: GrayText;
+  }
+  .msh-radial__arc {
+    stroke: Highlight;
+  }
+  .msh-radial__progress {
+    color: CanvasText;
+  }
+}
