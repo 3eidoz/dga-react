@@ -41,6 +41,8 @@ const stories = [
   "components-dropdownmenu--sections",
   "components-progress-bar--sizes-and-tones",
   "components-progress-bar--states",
+  "components-radial-stepper--sizes",
+  "components-radial-stepper--tones",
   "components-progress-indicator--horizontal",
   "components-progress-indicator--vertical",
   "components-pagination--sizes",
@@ -77,7 +79,7 @@ async function open(page: Page, story: string, locale: string) {
   await page.goto(`/iframe.html?id=${story}&viewMode=story&globals=locale:${locale};a11y.manual:!true`);
   await page
     .locator(
-      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-progress, .msh-steps, .msh-skip-link, .msh-footer, .msh-tabs, .msh-toc, .msh-nav-header, .msh-second-nav, .msh-nav-drawer)",
+      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-progress, .msh-steps, .msh-radial, .msh-skip-link, .msh-footer, .msh-tabs, .msh-toc, .msh-nav-header, .msh-second-nav, .msh-nav-drawer)",
     )
     .first()
     .waitFor();

@@ -190,6 +190,13 @@ export const content = {
       info: "طلب جديد",
       onColor: "عاجل",
     },
+    radial: {
+      progress: (n: number, total: number) =>
+        `${n.toLocaleString("ar-SA")} من ${total.toLocaleString("ar-SA")}`,
+      title: "المستندات",
+      description: "ارفع المستندات المطلوبة",
+      next: "التالي: المراجعة",
+    },
     steps: {
       label: "خطوات تقديم الطلب",
       done: "مكتملة",
@@ -450,6 +457,12 @@ export const content = {
       warning: "Under review",
       info: "New request",
       onColor: "Urgent",
+    },
+    radial: {
+      progress: (n: number, total: number) => `${n} of ${total}`,
+      title: "Documents",
+      description: "Upload the required documents",
+      next: "Next: Review",
     },
     steps: {
       label: "Application steps",

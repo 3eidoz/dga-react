@@ -1731,5 +1731,115 @@
       "$value": "{color.neutral.500}",
       "$type": "color"
     }
+  },
+  "radial": {
+    "gap": {
+      "$value": "{space.2}",
+      "$type": "dimension"
+    },
+    "progress-size-40": {
+      "$value": "{font.size.2xs}",
+      "$type": "dimension"
+    },
+    "progress-line-height-40": {
+      "$value": "{font.line-height.2xs}",
+      "$type": "dimension"
+    },
+    "progress-size-48": {
+      "$value": "{font.size.2xs}",
+      "$type": "dimension"
+    },
+    "progress-line-height-48": {
+      "$value": "{font.line-height.2xs}",
+      "$type": "dimension"
+    },
+    "progress-size-64": {
+      "$value": "{font.size.md}",
+      "$type": "dimension"
+    },
+    "progress-line-height-64": {
+      "$value": "{font.line-height.md}",
+      "$type": "dimension"
+    },
+    "progress-size-80": {
+      "$value": "{font.size.lg}",
+      "$type": "dimension"
+    },
+    "progress-line-height-80": {
+      "$value": "{font.line-height.lg}",
+      "$type": "dimension"
+    },
+    "progress-size-120": {
+      "$value": "{font.size.display-xs}",
+      "$type": "dimension"
+    },
+    "progress-line-height-120": {
+      "$value": "{font.line-height.display-xs}",
+      "$type": "dimension"
+    },
+    "title-size-sm": {
+      "$value": "{font.size.sm}",
+      "$type": "dimension"
+    },
+    "title-line-height-sm": {
+      "$value": "{font.line-height.sm}",
+      "$type": "dimension"
+    },
+    "title-size-md": {
+      "$value": "{font.size.md}",
+      "$type": "dimension"
+    },
+    "title-line-height-md": {
+      "$value": "{font.line-height.md}",
+      "$type": "dimension"
+    },
+    "title-size-lg": {
+      "$value": "{font.size.xl}",
+      "$type": "dimension"
+    },
+    "title-line-height-lg": {
+      "$value": "{font.line-height.xl}",
+      "$type": "dimension"
+    },
+    "track": {
+      "$value": "{color.neutral.200}",
+      "$type": "color"
+    },
+    "arc-primary": {
+      "$value": "{color.green.600}",
+      "$type": "color"
+    },
+    "arc-neutral": {
+      "$value": "{color.black}",
+      "$type": "color"
+    },
+    "title-text": {
+      "$value": "{color.neutral.800}",
+      "$type": "color"
+    },
+    "description-text": {
+      "$value": "{color.neutral.700}",
+      "$type": "color"
+    },
+    "next-text": {
+      "$value": "{color.neutral.500}",
+      "$type": "color"
+    },
+    "progress-text": {
+      "$value": "{color.neutral.700}",
+      "$type": "color"
+    },
+    "on-color-arc": {
+      "$value": "{color.white}",
+      "$type": "color"
+    },
+    "on-color-track": {
+      "$value": "{color.alpha.white.30}",
+      "$type": "color"
+    },
+    "on-color-text": {
+      "$value": "{color.white}",
+      "$type": "color"
+    }
   }
 }

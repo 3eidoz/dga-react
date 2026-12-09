@@ -223,6 +223,10 @@
       "maxGzip": 900,
       "maxIncrement": 600
     },
+    "RadialStepper": {
+      "maxGzip": 900,
+      "maxIncrement": 600
+    },
     "Tag": {
       "maxGzip": 600,
       "maxIncrement": 300

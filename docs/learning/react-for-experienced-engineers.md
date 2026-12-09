@@ -262,6 +262,10 @@ Second Wave 3 component, `ProgressIndicator`: a compound server component cannot
 
 Exercise 24: add an optional `href` to `ProgressIndicatorStep` so completed steps can link back. Decide what happens to `aria-current`, to focus order and to the `statusLabel` text, and say which of those parts would force the component to become a client component (hint: none of them should).
 
+Third Wave 3 component, `RadialStepper`: the ring is an SVG circle whose arc length is one prop-derived string, `strokeDasharray`, on a path declared `pathLength="100"` so the value is a plain percentage and no circumference maths is needed. Direction is CSS, not JavaScript: `:dir(rtl)` flips the SVG so the arc runs with the reading direction. The arc is `aria-hidden` and the same fact is the required `progressText` string, which is the pattern for any graphic that carries information: the text is the source of truth and the picture is decoration.
+
+Exercise 25: the 40px ring was too small for "2 of 4" and the text wrapped over the arc. Compare three fixes (smaller text, a shorter string such as "2/4", moving the text beside the ring) and say which one changes the component's API and which only changes CSS.
+
 ## Pitfalls
 
 A timer after an event is a window in which the page is wrong: `useTabStop` fixed the tab stops in a `setTimeout` after focus, and a fast second Tab ran inside that window (an intermittent Chromium failure, fixed on `fix/radio-tab-stop-flake`). Do the work in the event itself when the state it needs is already settled; defer only when it is not (form reset). A flaky test is usually a real race the test happens to be fast enough to hit, so reproduce it before you retry it. Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).

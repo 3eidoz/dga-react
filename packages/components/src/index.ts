@@ -121,6 +121,12 @@ export {
   type ProgressIndicatorStepStatus,
   type ProgressIndicatorVariant,
 } from "./progress-indicator.js";
+export {
+  RadialStepper,
+  type RadialStepperProps,
+  type RadialStepperSize,
+  type RadialStepperTone,
+} from "./radial-stepper.js";
 export { Tag, type TagProps, type TagSize, type TagTone } from "./tag.js";
 export { Textarea, type TextareaProps } from "./textarea.js";
 export { Tooltip, type TooltipPlacement, type TooltipProps } from "./tooltip.js";

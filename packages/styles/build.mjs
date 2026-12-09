@@ -65,6 +65,7 @@ for (const name of [
   "pagination",
   "progress-bar",
   "progress-indicator",
+  "radial-stepper",
   "skip-link",
   "footer",
   "tabs",

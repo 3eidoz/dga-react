@@ -144,6 +144,18 @@ with one `.msh-progress__fill` (and `.msh-progress__value` inside it for `lg`), 
 - the connector is `::after` on each step except the last; it is green after a completed step
 - not interactive: no links, no tab stops. The upcoming number uses neutral 500 (the Figma neutral 300 is 1.46:1)
 
+## Radial stepper
+
+`div.msh-radial[data-size][data-tone][data-on-color?]` containing `span.msh-radial__ring` (an `svg[aria-hidden]` with
+`.msh-radial__track` and `.msh-radial__arc`, then `.msh-radial__progress`) and `span.msh-radial__text`
+(`.msh-radial__title`, `.msh-radial__description?`, `.msh-radial__next?`).
+
+- `data-size`: `40`, `48`, `64`, `80` (default), `120` (ring diameter in px); `data-tone`: `primary` (default), `neutral`
+- `data-on-color`: white arc on a 30% white track, white text; for dark or brand backgrounds only
+- the arc length is `stroke-dasharray` on a path of length 100; it runs with the reading direction (mirrored under `:dir(rtl)`)
+- the ring is decorative: the position is the `.msh-radial__progress` text, in the page language
+- not interactive; no role, no tab stop
+
 ## Card
 
 `.msh-card[data-effect]` containing, in any order, `.msh-card__media`, `.msh-card__icon`, `.msh-card__content`
