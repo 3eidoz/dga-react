@@ -1399,5 +1399,104 @@
       "$value": "{radius.sm}",
       "$type": "dimension"
     }
+  },
+  "nav-drawer": {
+    "$description": "Read from the Figma UI Shell - Nav Drawer sets (DGA-SHL-002). The gray surface, the scrim and the selected label color are deviations or Assumptions, see the matrix.",
+    "width": {
+      "$value": "16rem",
+      "$type": "dimension"
+    },
+    "header-size": {
+      "$value": "4.5rem",
+      "$type": "dimension"
+    },
+    "item-size": {
+      "$value": "2.25rem",
+      "$type": "dimension"
+    },
+    "radius": {
+      "$value": "{radius.sm}",
+      "$type": "dimension"
+    },
+    "surface": {
+      "$value": "{color.white}",
+      "$type": "color"
+    },
+    "surface-gray": {
+      "$value": "{color.neutral.100}",
+      "$type": "color"
+    },
+    "surface-green": {
+      "$value": "{color.success.900}",
+      "$type": "color"
+    },
+    "header-background": {
+      "$value": "{color.neutral.50}",
+      "$type": "color"
+    },
+    "header-background-green": {
+      "$value": "{color.green.800}",
+      "$type": "color"
+    },
+    "border": {
+      "$value": "{color.neutral.300}",
+      "$type": "color"
+    },
+    "text": {
+      "$value": "{color.black}",
+      "$type": "color"
+    },
+    "hover": {
+      "$value": "{color.neutral.100}",
+      "$type": "color"
+    },
+    "pressed": {
+      "$value": "{color.neutral.200}",
+      "$type": "color"
+    },
+    "selected": {
+      "$value": "{color.neutral.200}",
+      "$type": "color"
+    },
+    "selected-text": {
+      "$value": "{color.green.700}",
+      "$type": "color"
+    },
+    "text-disabled": {
+      "$value": "{color.neutral.400}",
+      "$type": "color"
+    },
+    "focus": {
+      "$value": "{color.black}",
+      "$type": "color"
+    },
+    "on-color-text": {
+      "$value": "{color.white}",
+      "$type": "color"
+    },
+    "on-color-hover": {
+      "$value": "{color.alpha.white.20}",
+      "$type": "color"
+    },
+    "on-color-selected": {
+      "$value": "{color.alpha.white.20}",
+      "$type": "color"
+    },
+    "on-color-pressed": {
+      "$value": "{color.alpha.white.40}",
+      "$type": "color"
+    },
+    "on-color-disabled": {
+      "$value": "{color.alpha.white.40}",
+      "$type": "color"
+    },
+    "scrim": {
+      "$value": "{color.alpha.black.50}",
+      "$type": "color"
+    },
+    "shadow": {
+      "$value": "{shadow.3xl}",
+      "$type": "other"
+    }
   }
 }

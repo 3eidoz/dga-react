@@ -59,6 +59,17 @@ export {
 export { Link, type LinkProps, type LinkVariant } from "./link.js";
 export { safeUrl } from "./safe-url.js";
 export { Modal, type ModalProps } from "./modal.js";
+export { NavigationDrawer, type NavigationDrawerProps } from "./navigation-drawer.js";
+export {
+  NavigationDrawerDivider,
+  NavigationDrawerGroup,
+  NavigationDrawerLink,
+  NavigationDrawerNav,
+  type NavigationDrawerGroupProps,
+  type NavigationDrawerLinkProps,
+  type NavigationDrawerNavProps,
+  type NavigationDrawerTone,
+} from "./navigation-drawer-nav.js";
 export {
   NavigationHeader,
   NavigationHeaderLink,

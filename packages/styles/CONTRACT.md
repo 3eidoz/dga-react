@@ -283,6 +283,21 @@ has `aria-current="page"` and is semibold.
 - 40px tall including the 1px bottom divider (`--msh-second-nav-block-size`)
 - `primary` sets the text, focus ring and divider through `--_text`, `--_focus` and the divider color
 
+## Navigation drawer
+
+`div.msh-nav-drawer[data-tone=white|gray|green]` holding an optional `.msh-nav-drawer__header` (`.msh-nav-drawer__brand`
+plus end controls) and `nav.msh-nav-drawer__nav[aria-label] > ul.msh-nav-drawer__list`. Items are
+`li > a.msh-nav-drawer__link` (`aria-current="page"`; disabled is a `span[aria-disabled]`), parents are
+`li > details.msh-nav-drawer__group > summary.msh-nav-drawer__link` with a `ul.msh-nav-drawer__sublist`, and
+dividers are `li[aria-hidden].msh-nav-drawer__divider`.
+
+- 256px wide (`--msh-nav-drawer-width`), 72px header, 36px items, level 2 indented to 40px
+- the selected label is green 700 on gray 200 (Figma green 600 is 3.84:1); on green the fill is white at 20% and a
+  3px start bar marks it
+- the modal wrapper is `.msh-nav-drawer-overlay > .msh-nav-drawer-modal > .msh-nav-drawer-dialog` in the
+  `--msh-semantic-layer-modal` layer; it slides from the start edge (`:dir(rtl)` flips the keyframes) and honors
+  `prefers-reduced-motion`
+
 ## Theming
 
 Override `--msh-*` variables on `:root` for a brand theme. To theme one subtree, override the variables the
