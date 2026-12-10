@@ -217,6 +217,13 @@ export const content = {
       selectRow: (id: string) => `تحديد الطلب ${id}`,
       selectedCount: (n: number, total: number) => `تم تحديد ${n} من ${total} طلبات`,
     },
+    notification: {
+      lead: "مهم:",
+      message: "ستكون الخدمة غير متاحة للصيانة يوم الجمعة من الساعة ١٠ مساءً حتى ٢ صباحًا.",
+      dismiss: "إغلاق الإشعار",
+      action: "التفاصيل",
+      tones: { info: "معلومة", success: "نجاح", warning: "تحذير", danger: "خطأ", neutral: "ملاحظة" },
+    },
     upload: {
       label: "صورة الهوية الوطنية",
       description: "PDF أو JPG أو PNG، بحد أقصى ٢ ميغابايت. يتحقق الخادم من الملف مرة أخرى.",
@@ -527,6 +534,19 @@ export const content = {
       selectAll: "Select all requests",
       selectRow: (id: string) => `Select request ${id}`,
       selectedCount: (n: number, total: number) => `${n} of ${total} requests selected`,
+    },
+    notification: {
+      lead: "Important:",
+      message: "The service will be unavailable for maintenance on Friday from 10 pm to 2 am.",
+      dismiss: "Dismiss notification",
+      action: "Details",
+      tones: {
+        info: "Information",
+        success: "Success",
+        warning: "Warning",
+        danger: "Error",
+        neutral: "Note",
+      },
     },
     upload: {
       label: "National ID copy",

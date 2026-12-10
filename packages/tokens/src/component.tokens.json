@@ -2131,5 +2131,103 @@
       "$value": "{color.black}",
       "$type": "color"
     }
+  },
+  "notification": {
+    "padding-inline": {
+      "$value": "{space.6}",
+      "$type": "dimension"
+    },
+    "padding-block": {
+      "$value": "{space.2}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.3}",
+      "$type": "dimension"
+    },
+    "min-height": {
+      "$value": "2.5rem",
+      "$type": "dimension"
+    },
+    "icon-size": {
+      "$value": "1.5rem",
+      "$type": "dimension"
+    },
+    "dismiss-size": {
+      "$value": "2rem",
+      "$type": "dimension"
+    },
+    "line-width": {
+      "$value": "0.125rem",
+      "$type": "dimension"
+    },
+    "dismiss-hover": {
+      "$value": "{color.neutral.200}",
+      "$type": "color"
+    },
+    "focus-ring": {
+      "$value": "{color.black}",
+      "$type": "color"
+    },
+    "neutral-background": {
+      "$value": "{color.neutral.50}",
+      "$type": "color"
+    },
+    "neutral-text": {
+      "$value": "{color.neutral.700}",
+      "$type": "color"
+    },
+    "neutral-line": {
+      "$value": "{semantic.text.display}",
+      "$type": "color"
+    },
+    "info-background": {
+      "$value": "{color.blue.50}",
+      "$type": "color"
+    },
+    "info-text": {
+      "$value": "{color.blue.700}",
+      "$type": "color"
+    },
+    "info-line": {
+      "$value": "{color.blue.600}",
+      "$type": "color"
+    },
+    "success-background": {
+      "$value": "{color.success.50}",
+      "$type": "color"
+    },
+    "success-text": {
+      "$value": "{color.success.700}",
+      "$type": "color"
+    },
+    "success-line": {
+      "$value": "{color.success.600}",
+      "$type": "color"
+    },
+    "warning-background": {
+      "$value": "{color.warning.50}",
+      "$type": "color"
+    },
+    "warning-text": {
+      "$value": "{color.warning.700}",
+      "$type": "color"
+    },
+    "warning-line": {
+      "$value": "{color.warning.600}",
+      "$type": "color"
+    },
+    "danger-background": {
+      "$value": "{color.red.50}",
+      "$type": "color"
+    },
+    "danger-text": {
+      "$value": "{color.red.700}",
+      "$type": "color"
+    },
+    "danger-line": {
+      "$value": "{color.red.600}",
+      "$type": "color"
+    }
   }
 }

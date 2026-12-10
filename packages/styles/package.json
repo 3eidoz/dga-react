@@ -18,6 +18,7 @@
     "./button.css": "./dist/button.css",
     "./text-input.css": "./dist/text-input.css",
     "./alert.css": "./dist/alert.css",
+    "./notification.css": "./dist/notification.css",
     "./link.css": "./dist/link.css",
     "./tag.css": "./dist/tag.css",
     "./card.css": "./dist/card.css",
