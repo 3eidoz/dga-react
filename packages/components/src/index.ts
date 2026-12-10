@@ -79,6 +79,7 @@ export {
 export { MashrabiyaProvider, type MashrabiyaProviderProps } from "./provider.js";
 export { Pagination, paginationRange, type PaginationProps } from "./pagination.js";
 export { SearchBox, type SearchBoxProps } from "./search-box.js";
+export { SearchBoxWithSuggestions, type SearchBoxWithSuggestionsProps } from "./search-box-suggestions.js";
 export { Rating, type RatingProps } from "./rating.js";
 export { RatingDisplay, type RatingDisplayProps } from "./rating-display.js";
 export type { RatingSize, RatingTone } from "./rating-star.js";

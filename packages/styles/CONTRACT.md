@@ -229,7 +229,7 @@ an optional `div.msh-notification__actions` and an optional `button.msh-notifica
 - the browser's own clear control in a search input is hidden; the component draws one
 - the clear button is not in the markup while the field is empty
 - without JavaScript the form submits as a GET form to `action` with the input's `name`
-- suggestions are a later layer (ADR 0015) and have no markup yet
+- suggestions are `SearchBoxWithSuggestions` (`search-suggestions.css`, which carries these rules too): the input is a combobox, and the list is `div.msh-popover.msh-search__popover` holding `.msh-search__list` and `.msh-search__option` items, portaled to the overlay root; its width is `--trigger-width`
 
 ## Rating
 

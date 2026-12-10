@@ -1,4 +1,4 @@
-import { SearchBox } from "@mashrabiya-ui/components";
+import { SearchBox, SearchBoxWithSuggestions } from "@mashrabiya-ui/components";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { t } from "./content";
@@ -64,4 +64,45 @@ function Demo({ locale }: { locale: string }) {
 
 export const Default: Story = {
   render: (_args, { globals }) => <Demo locale={globals.locale} />,
+};
+
+function Suggestions({ locale }: { locale: string }) {
+  const c = t(locale).search;
+  const [text, setText] = useState("");
+  const [last, setLast] = useState<string | null>(null);
+  // The consumer filters. A real page would fetch here; the component does not.
+  const shown = text === "" ? [] : c.suggestions.filter((s) => s.toLowerCase().includes(text.toLowerCase()));
+  return (
+    <div
+      style={{ display: "grid", gap: "1rem", gridTemplateColumns: "minmax(0, 1fr)", maxInlineSize: "32rem" }}
+    >
+      <SearchBoxWithSuggestions
+        label={c.label}
+        description={c.description}
+        placeholder={c.placeholder}
+        clearLabel={c.clear}
+        submitLabel={c.submit}
+        name="q"
+        value={text}
+        onChange={setText}
+        suggestions={shown}
+        onSearch={setLast}
+      />
+      <p role="status" data-testid="result">
+        {last !== null && `${c.result}: ${last}`}
+      </p>
+    </div>
+  );
+}
+
+export const WithSuggestions: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "`SearchBoxWithSuggestions` is a separate export so the plain form stays small (ADR 0015 revision). The field is a combobox. You pass the suggestions for the current text and filter them yourself, using `onChange`; the component fetches and filters nothing. Arrow keys move through the list, Enter searches for the highlighted suggestion or, with none highlighted, for the typed text. Escape closes the list, then clears the text. The count of suggestions is announced by React Aria in the user's language.",
+      },
+    },
+  },
+  render: (_args, { globals }) => <Suggestions locale={globals.locale} />,
 };

@@ -1,0 +1,47 @@
+.msh-search__popover {
+  display: flex;
+  flex-direction: column;
+  inline-size: var(--trigger-width);
+  border: var(--msh-border-width-thin) solid var(--msh-dropdown-border);
+  border-radius: var(--msh-field-radius);
+  background: var(--msh-field-background);
+  box-shadow: var(--msh-shadow-md);
+  color: var(--msh-semantic-text-default);
+}
+
+.msh-search__list {
+  overflow: auto;
+  padding: var(--msh-space-2);
+  outline: none;
+}
+
+.msh-search__option {
+  padding: var(--msh-space-2);
+  border-radius: var(--msh-field-radius);
+  font-size: var(--msh-font-size-sm);
+  line-height: var(--msh-font-line-height-sm);
+  overflow-wrap: anywhere;
+  text-align: start;
+  outline: none;
+  cursor: pointer;
+}
+
+.msh-search__option:is([data-hovered], [data-focused]) {
+  background: var(--msh-dropdown-item-hover);
+}
+
+.msh-search__option[data-pressed] {
+  background: var(--msh-dropdown-item-pressed);
+}
+
+.msh-search__option[data-focus-visible] {
+  outline: var(--msh-border-width-thick) solid var(--msh-semantic-text-default);
+  outline-offset: calc(-1 * var(--msh-border-width-thick));
+}
+
+@media (forced-colors: active) {
+  .msh-search__option:is([data-hovered], [data-focused]) {
+    background: Highlight;
+    color: HighlightText;
+  }
+}

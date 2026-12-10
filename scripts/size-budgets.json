@@ -315,6 +315,10 @@
       "maxGzip": 22800,
       "maxIncrement": 3500
     },
+    "SearchBoxWithSuggestions": {
+      "maxGzip": 71000,
+      "maxIncrement": 14800
+    },
     "RatingDisplay": {
       "maxGzip": 1000,
       "maxIncrement": 600

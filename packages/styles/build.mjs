@@ -87,13 +87,25 @@ for (const name of [
 }
 // Field components reuse the label and message rules, so each file carries them and works without text-input.css.
 const field = wrap("msh.components", await source("text-input"));
-for (const name of ["textarea", "checkbox", "radio", "rating", "search", "dropdown", "tooltip", "menu"]) {
+for (const name of [
+  "textarea",
+  "checkbox",
+  "radio",
+  "rating",
+  "search",
+  "search-suggestions",
+  "dropdown",
+  "tooltip",
+  "menu",
+]) {
   const css = wrap("msh.components", await source(name));
   // Overlay files carry the shared popover rules too; the tooltip needs no field rules.
-  const popover = ["dropdown", "tooltip", "menu"].includes(name)
+  const popover = ["dropdown", "tooltip", "menu", "search-suggestions"].includes(name)
     ? wrap("msh.components", await source("popover"))
     : "";
-  const body = (["tooltip", "menu"].includes(name) ? "" : field) + popover + css;
+  // The suggestions file carries the base search rules too, so it works without search.css.
+  const base_search = name === "search-suggestions" ? wrap("msh.components", await source("search")) : "";
+  const body = (["tooltip", "menu"].includes(name) ? "" : field) + popover + base_search + css;
   await writeFile(at(`./dist/${name}.css`), layers + tokenLayer(tokensFor(body)) + body);
   all += css;
 }
