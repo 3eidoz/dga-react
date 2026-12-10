@@ -62,6 +62,14 @@ Set `lang` and `dir` on your document. Wrap the app in `MashrabiyaProvider` (`lo
 if the locale differs from the browser's, or to theme overlays on a subtree. No text is built in: every label is a prop.
 IBM Plex Sans Arabic is referenced but not bundled; load it in your application.
 
+## DGA asset library
+
+`packages/assets` (`@mashrabiya-ui/assets`, private) holds icons, logos, images and fonts exported from the DGA Figma files, with a searchable manifest.
+Browse it in Storybook under Assets > Browser. Use an icon with `<Icon icon={arrowLeft} label="Back" />` after `import arrowLeft from "@mashrabiya-ui/assets/icons/stroke/arrow-left-01"`.
+Licensing decides what is committed. The icon set is committed on the owner's decision of 2026-12-10 while DGA has not answered the permission request and the upstream icon licence is unverified, so it blocks any public release.
+Logos, template images, brand icons and proprietary fonts stay in the git-ignored `packages/assets/restricted/`. Original `.fig` files are never committed.
+Update with `pnpm assets:sync`, verify with `pnpm assets:check`. Details: [docs/governance/dga-assets.md](docs/governance/dga-assets.md).
+
 ## License
 
 MIT for the code. Read [NOTICE](NOTICE).

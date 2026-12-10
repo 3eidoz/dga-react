@@ -56,6 +56,7 @@ for (const name of [
   "text-input",
   "alert",
   "notification",
+  "icon",
   "toast",
   "link",
   "tag",

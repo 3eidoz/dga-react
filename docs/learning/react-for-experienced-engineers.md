@@ -298,6 +298,10 @@ The suggestions layer is a controlled-input lesson. The component owns no data: 
 
 Exercise 33: wire `SearchBoxWithSuggestions` to a debounced fetch. Where do the loading state and a stale response (the user typed again) belong, and why not inside the component?
 
+The asset library is a lesson in data versus components. Each icon is a tiny module that exports plain data (`{ width, height, paths }`), and one `Icon` component draws any of them. A bundler can then drop every icon you do not import, which 8,800 React components could not do as cheaply, and the same data renders in a Server Component. The decorative or meaningful choice stays in one place: no `label` means `aria-hidden`, a `label` means `role="img"`.
+
+Exercise 34: `directional` icons mirror in right-to-left pages by CSS (`:dir(rtl)`), not by a second drawing. List three icons that must not mirror even though they point somewhere (a clock hand, a logo, a play button on a video timeline), and say what the `mirror` prop gives a consumer who disagrees with the manifest.
+
 ## Pitfalls
 
 A timer after an event is a window in which the page is wrong: `useTabStop` fixed the tab stops in a `setTimeout` after focus, and a fast second Tab ran inside that window (an intermittent Chromium failure, fixed on `fix/radio-tab-stop-flake`). Do the work in the event itself when the state it needs is already settled; defer only when it is not (form reset). A flaky test is usually a real race the test happens to be fast enough to hit, so reproduce it before you retry it. Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).

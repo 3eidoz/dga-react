@@ -1,0 +1,18 @@
+.msh-icon {
+  flex: none;
+  inline-size: var(--msh-icon-size);
+  block-size: var(--msh-icon-size);
+  /* The inline-block default leaves a descender gap under the icon. */
+  vertical-align: middle;
+}
+
+/* A left or right pointing icon reverses with the page direction. */
+.msh-icon[data-mirror]:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+@media (forced-colors: active) {
+  .msh-icon {
+    forced-color-adjust: auto;
+  }
+}

@@ -78,6 +78,7 @@ export {
 } from "./navigation-header.js";
 export { MashrabiyaProvider, type MashrabiyaProviderProps } from "./provider.js";
 export { Pagination, paginationRange, type PaginationProps } from "./pagination.js";
+export { Icon, type IconData, type IconProps } from "./icon.js";
 export { SearchBox, type SearchBoxProps } from "./search-box.js";
 export { SearchBoxWithSuggestions, type SearchBoxWithSuggestionsProps } from "./search-box-suggestions.js";
 export { Rating, type RatingProps } from "./rating.js";
