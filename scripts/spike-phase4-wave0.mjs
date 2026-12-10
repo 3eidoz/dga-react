@@ -3,15 +3,9 @@
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
-import { realpathSync } from "node:fs";
-import { dirname } from "node:path";
 import { build } from "vite";
 
 const root = process.cwd();
-// @internationalized/date is not a direct dependency of the components package (pnpm strict), so find it beside React Aria.
-const racDir = realpathSync(join(root, "packages/components/node_modules/react-aria-components"));
-const storeDir = dirname(racDir); // .../node_modules
-const intlDate = join(storeDir, "@internationalized/date");
 const dir = join(root, "packages/components/.spike"); // inside the workspace so imports resolve
 rmSync(dir, { recursive: true, force: true });
 mkdirSync(dir, { recursive: true });
