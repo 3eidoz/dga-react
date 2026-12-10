@@ -1,0 +1,105 @@
+.msh-notification {
+  --_bg: var(--msh-notification-neutral-background);
+  --_text: var(--msh-notification-neutral-text);
+  --_line: var(--msh-notification-neutral-line);
+
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding-inline: var(--msh-notification-padding-inline);
+  padding-block: var(--msh-notification-padding-block);
+  border-block-end: var(--msh-notification-line-width) solid var(--_line);
+  background: var(--_bg);
+  color: var(--_text);
+  font-family: var(--msh-font-family-sans);
+  font-size: var(--msh-font-size-md);
+  line-height: var(--msh-font-line-height-md);
+}
+
+.msh-notification[data-tone="info"] {
+  --_bg: var(--msh-notification-info-background);
+  --_text: var(--msh-notification-info-text);
+  --_line: var(--msh-notification-info-line);
+}
+.msh-notification[data-tone="success"] {
+  --_bg: var(--msh-notification-success-background);
+  --_text: var(--msh-notification-success-text);
+  --_line: var(--msh-notification-success-line);
+}
+.msh-notification[data-tone="warning"] {
+  --_bg: var(--msh-notification-warning-background);
+  --_text: var(--msh-notification-warning-text);
+  --_line: var(--msh-notification-warning-line);
+}
+.msh-notification[data-tone="danger"] {
+  --_bg: var(--msh-notification-danger-background);
+  --_text: var(--msh-notification-danger-text);
+  --_line: var(--msh-notification-danger-line);
+}
+
+.msh-notification__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--msh-notification-gap);
+  min-block-size: var(--msh-notification-min-height);
+}
+
+.msh-notification__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--msh-notification-icon-size);
+  block-size: var(--msh-notification-icon-size);
+}
+
+.msh-notification__message {
+  flex: 1 1 12rem;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.msh-notification__lead {
+  font-weight: var(--msh-font-weight-bold);
+}
+
+.msh-notification__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--msh-space-2);
+}
+
+/* A link in the strip keeps the strip's text colour, underlined, so it does not depend on the link colour. */
+.msh-notification__actions a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.msh-notification__dismiss {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--msh-notification-dismiss-size);
+  block-size: var(--msh-notification-dismiss-size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--msh-radius-sm);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.msh-notification__dismiss:hover {
+  background: var(--msh-notification-dismiss-hover);
+}
+
+.msh-notification__dismiss:focus-visible {
+  outline: var(--msh-border-width-thick) solid var(--msh-notification-focus-ring);
+  outline-offset: 0;
+}
+
+@media (forced-colors: active) {
+  .msh-notification {
+    border-block-end-color: CanvasText;
+  }
+}

@@ -158,6 +158,7 @@ export {
   type TableSelectCellProps,
   type TableSortHeaderCellProps,
 } from "./table-interactive.js";
+export { Notification, type NotificationProps, type NotificationTone } from "./notification.js";
 export { Tag, type TagProps, type TagSize, type TagTone } from "./tag.js";
 export { Textarea, type TextareaProps } from "./textarea.js";
 export { Tooltip, type TooltipPlacement, type TooltipProps } from "./tooltip.js";

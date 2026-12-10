@@ -298,6 +298,10 @@
     "safeUrl": {
       "maxGzip": 400,
       "maxIncrement": 200
+    },
+    "Notification": {
+      "maxGzip": 1300,
+      "maxIncrement": 900
     }
   }
 }

@@ -278,6 +278,10 @@ Second Wave 4 component, `Table`: the lesson is how to split one component acros
 
 Exercise 28: `TableRow` takes `selected` but a screen reader only hears the checkbox. Argue why `aria-selected` is not used here (ADR 0012 point 3), and what would have to change if the table became a `grid`.
 
+First Phase 4 component, `Notification`: a case for extracting a helper instead of copying it. `Alert` already kept focus when its close button removed it (collect the neighbours, remove, refocus after commit). `Notification` needs the same behaviour, so it moved to `dismiss-focus.ts` and takes the container as a parameter, where it used to find it through a hard-coded class. The Alert tests still pass, which is the proof the move was safe. The other lesson is in the ADR, not the code: the first draft called Notification an Alert variant, and reading the Figma frame showed a different shape, so it became its own component. Decide shape from the design source before choosing the component boundary.
+
+Exercise 29: both components render a `role` only when told to. Explain why a `role="status"` set on a region that is inserted already filled is often not announced, and write the smallest page structure that makes a later notification announce reliably.
+
 ## Pitfalls
 
 A timer after an event is a window in which the page is wrong: `useTabStop` fixed the tab stops in a `setTimeout` after focus, and a fast second Tab ran inside that window (an intermittent Chromium failure, fixed on `fix/radio-tab-stop-flake`). Do the work in the event itself when the state it needs is already settled; defer only when it is not (form reset). A flaky test is usually a real race the test happens to be fast enough to hit, so reproduce it before you retry it. Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).

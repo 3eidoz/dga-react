@@ -196,6 +196,18 @@ with `caption.msh-table__caption` (or `.msh-visually-hidden` when the caption is
 - the wrapper scrolls horizontally; rows are never turned into blocks. Inside a flex or grid parent, give the table's parent `min-inline-size: 0` (or `minmax(0, 1fr)`), or the table widens the parent instead of scrolling
 - sorting and selection are the consumer's state (ADR 0012); the stylesheet only draws it
 
+## Notification
+
+`div.msh-notification[data-tone][role?]` containing `div.msh-notification__row` with `span.msh-notification__icon` (an `svg` and an optional
+`.msh-visually-hidden` tone label), `p.msh-notification__message` (an optional `strong.msh-notification__lead`, then the text),
+an optional `div.msh-notification__actions` and an optional `button.msh-notification__dismiss`.
+
+- `data-tone` is `info`, `success`, `warning`, `danger` or `neutral`; the strip is page wide and has a 2px bottom line in the tone color
+- needs `base.css` for `.msh-visually-hidden`
+- a link inside `.msh-notification__actions` takes the strip's text color and is underlined
+- no live role unless the consumer sets `role="status"` or `role="alert"` (the component's `live` prop does this)
+- ADR 0014: use Alert inside content and Notification across the page
+
 ## Card
 
 `.msh-card[data-effect]` containing, in any order, `.msh-card__media`, `.msh-card__icon`, `.msh-card__content`

@@ -38,7 +38,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-DSP-012 | Content Switcher | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-DSP-013 | Charts | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-DSP-014 | Structured List | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-FDB-002 | Notification | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-10 |
+| DGA-FDB-002 | Notification | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-10 |
 | DGA-FDB-003 | Notification Toast | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-10 |
 | DGA-FDB-004 | Modal | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-08 |
 | DGA-FDB-005 | Tooltip | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-08 |
@@ -182,6 +182,14 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-DSP-011 Table: the sort icon is 20px as drawn but sits inside a button at least 24px tall (WCAG 2.5.8); both arrows show when the column is not sorted
 - DGA-DSP-011 Table: Table Header Cell Type Icon and Custom are not built as separate types
 - DGA-DSP-011 Table: no pagination or virtualization inside the table; use Pagination (ADR 0012)
+- DGA-FDB-002 Notification: a separate component from Alert, not a variant (ADR 0014): the Figma banner is a page-wide strip with a bottom line, no radius and no shadow
+- DGA-FDB-002 Notification: the danger tone is the Figma Critical style; tone names follow Alert
+- DGA-FDB-002 Notification: the icons are original placeholder glyphs; the DGA icon set is not redistributed
+- DGA-FDB-002 Notification: the neutral line uses the display text color token (#111927); Figma draws #161616
+- DGA-FDB-002 Notification: the strip wraps the message and actions on narrow screens, which Figma does not draw
+- DGA-FDB-002 Notification: the Figma Link and Button actions are supplied by the consumer as children of actions
+- DGA-FDB-002 Notification: no live role by default; live polite or assertive is opt in for notifications added after load
+- DGA-FDB-002 Notification: whether the banner is fixed at the top or in the page flow is not specified, so it sits in the flow
 - DGA-FDB-004 Modal: scrim colour is an Assumption (alpha black 50%, no blur): Figma has no overlay in the public Modal set
 - DGA-FDB-004 Modal: on narrow screens the actions stack in DOM order, so the primary action is last; the Figma Mobile variant puts it first, which would make the visual and focus orders differ
 - DGA-FDB-004 Modal: the featured icon and close glyph are consumer supplied or placeholders; no DGA icon set

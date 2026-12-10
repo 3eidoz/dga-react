@@ -44,6 +44,8 @@ const stories = [
   "components-date-picker--calendars",
   "components-date-picker--states",
   "components-date-picker--controlled",
+  "components-notification--tones",
+  "components-notification--dismissible",
   "components-table--variants",
   "components-table--sorting",
   "components-table--selection",
@@ -88,7 +90,7 @@ async function open(page: Page, story: string, locale: string) {
   await page.goto(`/iframe.html?id=${story}&viewMode=story&globals=locale:${locale};a11y.manual:!true`);
   await page
     .locator(
-      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-progress, .msh-steps, .msh-radial, .msh-upload, .msh-datepicker, .msh-table-wrap, .msh-skip-link, .msh-footer, .msh-tabs, .msh-toc, .msh-nav-header, .msh-second-nav, .msh-nav-drawer)",
+      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-progress, .msh-steps, .msh-radial, .msh-upload, .msh-datepicker, .msh-table-wrap, .msh-notification, .msh-skip-link, .msh-footer, .msh-tabs, .msh-toc, .msh-nav-header, .msh-second-nav, .msh-nav-drawer)",
     )
     .first()
     .waitFor();
@@ -1240,5 +1242,26 @@ for (const locale of locales) {
     // Forced colors keep the checked state visible.
     await page.emulateMedia({ forcedColors: "active" });
     await expect(first).toBeChecked();
+  });
+}
+
+for (const locale of locales) {
+  test(`notification ${locale.id}: dismiss with the keyboard keeps focus and the strip fills its container`, async ({
+    page,
+  }) => {
+    await open(page, "components-notification--dismissible", locale.id);
+    const strip = page.locator(".msh-notification");
+    // The strip fills its container: it is as wide as the element around it.
+    const widths = await strip.evaluate((el) => [
+      el.getBoundingClientRect().width,
+      el.parentElement!.getBoundingClientRect().width,
+    ]);
+    expect(Math.abs(widths[0]! - widths[1]!)).toBeLessThan(1);
+    await page.locator(".msh-notification__dismiss").focus();
+    await page.keyboard.press("Enter");
+    await expect(strip).toHaveCount(0);
+    await expect(page.getByTestId("closed")).toBeVisible();
+    // Focus was on the removed close button, so it moves to the next focusable element.
+    await expect(page.getByTestId("after")).toBeFocused();
   });
 }
