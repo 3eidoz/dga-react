@@ -380,6 +380,8 @@ Facts: the pass is open for Phase 2 and gates beta (risk register R7), and the m
 
 The script for Pass A is [docs/testing/screen-reader-pass-a.md](../testing/screen-reader-pass-a.md).
 
+The script for Pass E (Wave 4, Date Picker and Table, with the phone checks) is [docs/testing/screen-reader-pass-e.md](../testing/screen-reader-pass-e.md). Pass D covers Wave 3.
+
 The script for Passes B and C (Wave 1 overlays and Wave 2 navigation, plus the phone checks) is [docs/testing/screen-reader-pass-b-c.md](../testing/screen-reader-pass-b-c.md).
 
 This is Open question: who performs the passes (the owner, or a person with screen reader experience), and whether Windows hardware is available.
