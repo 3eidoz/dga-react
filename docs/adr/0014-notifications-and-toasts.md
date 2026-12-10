@@ -1,6 +1,6 @@
 # ADR 0014: Notification is a banner component; toasts live in a provider region with a per-provider queue
 
-Status: proposed, revised 2026-12-10 after the Figma reading. Not accepted by the owner.
+Status: accepted by the owner on 2026-12-10, as revised after the Figma reading.
 **Context:** Notification (FDB-002) and Notification Toast (FDB-003) were read from the Components Library export on 2026-12-10 (readings in the matrix). ADR 0007 reserved a region in the provider and forbids a module-level queue. React Aria Toast exists in 1.22.1 but every export is `UNSTABLE_` (Phase 4 Wave 0 spike). The first draft of this ADR assumed Notification would be a variant of Alert. The Figma frame shows otherwise: it is a full-width 56px banner with a 2px bottom line, no radius and no shadow, in five styles. Alert is a bounded box with an accent bar. They are different shapes.
 **Decision (proposed):**
 
