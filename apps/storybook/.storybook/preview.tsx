@@ -41,15 +41,6 @@ const preview: Preview = {
   initialGlobals: { locale: "ar-SA" },
   parameters: {
     a11y: { test: "error" },
-    options: {
-      storySort: {
-        order: [
-          "Foundations",
-          ["Overview", "Color system", "Typography", "Spacing and radius", "Elevation", "Icons"],
-          "Components",
-        ],
-      },
-    },
   },
   decorators: [
     (Story, context) => {

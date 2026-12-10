@@ -3,6 +3,16 @@ packages:
   - apps/*
 # Quarantine new releases for a week. Do not add exclusions without a reviewed reason.
 minimumReleaseAge: 10080
+# Reviewed exception, 2026-12-10: the owner upgraded Storybook to 11.0.3 (published 2026-12-07) before the 7 day
+# cutoff. Remove these lines after 2026-12-14, when the versions pass the cutoff on their own.
+minimumReleaseAgeExclude:
+  - storybook@11.0.3
+  - eslint-plugin-storybook@11.0.3
+  - "@storybook/addon-a11y@11.0.3"
+  - "@storybook/addon-docs@11.0.3"
+  - "@storybook/builder-vite@11.0.3"
+  - "@storybook/react-vite@11.0.3"
+  - "@storybook/react@11.0.3"
 # Development-only overrides for glob and minimatch advisories (GHSA-c6wh-w8c3-cv3g, GHSA-qxr8-q827-836c,
 # GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4). Both parents still pin glob 13, which has no patched release.
 # Remove each line once its parent allows the fixed version on its own.
