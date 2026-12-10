@@ -21,9 +21,9 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-FRM-009 | File Upload | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing of the upload flow pending | unit, browser | 2026-12-09 |
 | DGA-FRM-010 | Slider | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-011 | Progress Indicator (Steps) | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing and forced colors pass pending | unit, browser | 2026-12-09 |
-| DGA-FRM-012 | Search Box | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FRM-012 | Search Box | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-10 |
 | DGA-FRM-013 | Tags | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-06 |
-| DGA-FRM-014 | Filtration | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FRM-014 | Filtration | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-10 |
 | DGA-DSP-001 | Accordion | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-06 |
 | DGA-DSP-002 | Card | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-06 |
 | DGA-DSP-003 | Carousel | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
@@ -46,7 +46,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-STS-001 | Loading | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-10 |
 | DGA-STS-002 | Progress Bar | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-09 |
 | DGA-STS-003 | Radial Stepper | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing and forced colors pass pending | unit, browser | 2026-12-09 |
-| DGA-STS-004 | Skeleton | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-STS-004 | Skeleton | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-10 |
 | DGA-NAV-001 | Breadcrumb | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-06 |
 | DGA-NAV-002 | Menu | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-08 |
 | DGA-NAV-003 | Pagination | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-08 |
@@ -61,17 +61,17 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-PAT-002 | Contact Us template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-PAT-003 | Form template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-PAT-004 | Help and Support template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-PAT-005 | Feedback Section template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-PAT-006 | Service Page template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-PAT-007 | FAQ template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-PAT-005 | Feedback Section template | official-pattern | Not started | P3 | figma read, not built | no | not assessed | none | 2026-12-10 |
+| DGA-PAT-006 | Service Page template | official-pattern | Not started | P3 | figma read, not built | no | not assessed | none | 2026-12-10 |
+| DGA-PAT-007 | FAQ template | official-pattern | Not started | P3 | figma read, not built | no | not assessed | none | 2026-12-10 |
 | DGA-PAT-008 | Site Map template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-PAT-009 | Page Not Found template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-PAT-010 | Search template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-PAT-010 | Search template | official-pattern | Not started | P3 | figma read, not built | no | not assessed | none | 2026-12-10 |
 | DGA-PAT-011 | e-Participation template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-PAT-012 | About the Entity template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-PAT-013 | Content Page template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-PAT-014 | Cookies Banner template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-PAT-015 | Rating Section template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-PAT-015 | Rating Section template | official-pattern | Not started | P3 | figma read, not built | no | not assessed | none | 2026-12-10 |
 | DGA-PAT-016 | Life Journeys template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-PAT-017 | Chatbot template | official-pattern | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
 | COM-001 | Password Input | specification-unavailable | Not started | P3 | not assessed | no | not assessed | none | 2026-12-03 |
@@ -306,6 +306,13 @@ Values read from the Figma export for components that are not built yet. They ar
 - DGA-FRM-011 Progress Indicator (Steps): Step: the marker plus a 2px connector, #1b8354 after a completed step and #d2d6db otherwise; horizontal steps are 158px wide, vertical connectors run 96px. Title 16/24 #1f2a37 (medium when current), description 14/20 #384250; upcoming title and description #6c737f.
 - DGA-FRM-011 Progress Indicator (Steps): Contrast failure: the upcoming step number #d2d6db on white is 1.46:1 (2.51:1 on hover). It is text that tells the user which step is which, so the code cannot follow it; record a deviation when built.
 - DGA-FRM-011 Progress Indicator (Steps): Hover and focus variants imply that steps can be activated; whether a step is a link or a button, and whether upcoming steps are reachable, is not shown.
+- DGA-FRM-012 Search Box: Parts: Search Box (State Default, Hovered, Pressed, Focused, Read-only, Disabled; Filled True or False; Size Medium or Large; Style Default, Filled darker, Filled lighter; RTL). The same size and style axes as Text Input.
+- DGA-FRM-012 Search Box: Medium is 320 by 104 with a label (20), an input field (40) and helper text (28), gap 8. The field has a white fill and a 1px #9da4ae border (#384250 on hover); a leading search icon 20px, the entered text 16/24 #384250, an optional delete (clear) icon, and a trailing icon after a divider. Focus shows a thin 2px underline and a text cursor.
+- DGA-FRM-012 Search Box: No separate submit button is drawn: the search icon and the trailing icon are the only controls. A Trailing Icon symbol has Open False and True, which suggests a dropdown or filter trigger; no suggestions list is shown in this canvas.
+- DGA-FRM-012 Search Box: Not shown: what the trailing icon does, any results or suggestions list, keyboard behaviour, an error state.
+- DGA-FRM-014 Filtration: Parts: a 320px wide filter panel (RTL True or False; Overlay True or False) of stacked filters separated by dividers: Multi Select Checkbox, Single select (dropdown), Radio Button, Chips Multi select, Slider, Input Range and Date. Panel fill white, 1px #d2d6db border, gap 8, 1738 to 1894px tall.
+- DGA-FRM-014 Filtration: It depends on components that are not built: Chip (ACT-005), Slider (FRM-010) and Number Input (FRM-006) for the range input. A Date Picker instance (424 by 528) and a collapsed trigger (48 by 40) are also drawn.
+- DGA-FRM-014 Filtration: Not shown: how filters are applied (live or on a button), the result count, clear all, and the overlay panel's open and close behaviour.
 - DGA-DSP-011 Table: Parts: Table (RTL, Alternating rows, Compact, Contained), Table Header, Table Header Cell (Type Default, Actions, Checkbox, Icon, Custom, Filter), Table Header Cell - Sort (State, Sort Off, Up, Down), Table Header Cell - Filter (State, Active), Table Row (RTL, Compact), Table Row Cell (Type Default, Link, Input field, Badge, Status, Switch, Feedback icon, Actions, Avatar/Image, Checkbox, Custom; Compact).
 - DGA-DSP-011 Table: Header row 48px, fill #f3f4f6, 1px #d2d6db border; header text 12/18 medium #384250. Cells padding 16 by 8, gap 8.
 - DGA-DSP-011 Table: Rows 64px (48px compact), cell text 16/24 #161616, a 1px #d2d6db divider under each row. Row backgrounds are hidden layers: alternate #f9fafb, hover #f3f4f6, selected #f3fcf6. Alternating rows switch the alternate layer on every second row.
@@ -345,6 +352,9 @@ Values read from the Figma export for components that are not built yet. They ar
 - DGA-STS-003 Radial Stepper: Ring: track #e5e7eb, progress #1b8354 (Primary) or #161616 (Neutral) with a rounded end; on colour the track is white at 30% and the progress white. Ring inner radius 0.82 at 80px (about 7px thick). Centre text "2 of 4" bold #384250, 18/28 at 80px.
 - DGA-STS-003 Radial Stepper: Text beside the ring, gap 8: step title ("Step One", regular #1f2a37, 14/20 to 20/30 by size), description 14/20 #384250, then "Next:" 12/18 #6c737f (a "Previous:" line exists but is hidden).
 - DGA-STS-003 Radial Stepper: Inconsistency: title sizes do not follow one scale. Primary 120px uses 16/24 while Neutral and On-Color 120px use 20/30; at 40px Primary is 14/20 and the others 12px.
+- DGA-STS-004 Skeleton: Parts: Skeleton Circle (24, 48, 64, 80, 240px), Skeleton Square (24, 48, 64, 80px), Skeleton Rectangle (Small, Medium, Large; Width Short or Long), Skeleton Line (Large or Small; Line or Paragraph) and four composed samples (Icon and List, Image Button and Text, Chart and Content, Image Content and Button).
+- DGA-STS-004 Skeleton: Each shape has an Animation State Start and End with a linear gradient fill, which implies a shimmer animation between two gradient positions.
+- DGA-STS-004 Skeleton: Not shown: the colors of the gradient stops in this reading, the animation duration, and any text for assistive technology.
 - DGA-NAV-002 Menu: Menu list item variant properties: RTL, Trail element (None, Text, Icon, Button, Tag, Switch), State (Default, Hovered, Pressed, Selected, Focused, Disabled).
 - DGA-NAV-002 Menu: Item 225x40, radius 4, padding 8, gap 8, 24px leading icon, label 16/24 regular. Default text #161616. Hovered fill #f3f4f6, pressed #e5e7eb, selected fill #f3fcf6 with text #1b8354, focused 2px #161616 border, disabled text #9da4ae.
 - DGA-NAV-002 Menu: Container: white, 1px #d2d6db border, radius 8, shadow 0 24 48 at 18% #101828. It holds sections, each with a group label and a #cbd5e1 divider.
@@ -401,3 +411,8 @@ Values read from the Figma export for components that are not built yet. They ar
 - DGA-SHL-005 Footer: A last column holds Social Media and Accessibility Tools groups of 32px outline icon buttons with #d2d6db borders.
 - DGA-SHL-005 Footer: Legal row: a link list (gap 16), a copyright caption 14/20 semibold #161616 and extra links, then logos on white placeholder tiles. White on #074d31 is 9.93:1.
 - DGA-SHL-005 Footer: The sample caption names DGA; the library must use neutral sample text and ship no logos.
+- DGA-PAT-005 Feedback Section template: Feedback Section template: a Feedback desktop frame (1472 by 2938) and Contact us frames in desktop and mobile (1440 by about 1300, 430 by 1348) in Arabic and English. The Contact us section is shared with the Rating Section template. Component identity of the instances is not resolvable from the export.
+- DGA-PAT-006 Service Page template: Service page template: desktop 1440 wide (about 2800px tall) and mobile 430 wide (about 4600 to 4800px tall) in Arabic and English. Uses Section Template instances, a Style=Dots and Style=Stroke set, and app store badge instances (App Store, Google Play and a Huawei AppGallery logo). The store badge artwork is third party and must not be committed.
+- DGA-PAT-007 FAQ template: FAQ template: desktop 1440 wide and mobile 430 wide frames in Arabic and English (about 1650 to 1840px tall on desktop), plus 1280 by 716 instruction frames and a cover. Section Template Desktop and Mobile and Header Image instances are used. The component identity of the instances is not resolvable from the export, so which components it composes is unverified (the Accordion is the likely one).
+- DGA-PAT-010 Search template: Search page template: one page frame set plus many 1280 by 716 instruction frames in Arabic and English. Uses Section Template Desktop and Mobile and Header Image instances. Component identity of the instances is not resolvable from the export.
+- DGA-PAT-015 Rating Section template: Rating Section template: a Rating frame on desktop (1456 by 1630) and mobile (394 by 2634) and the shared Contact us frames. Uses Meduim and Small size instances, so it composes the Rating component. Component identity of the other instances is not resolvable from the export.

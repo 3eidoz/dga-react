@@ -489,7 +489,7 @@
       "officialRef": null,
       "figmaRef": "Components Library / Search Box",
       "priority": "P2",
-      "designFidelity": "not assessed",
+      "designFidelity": "figma read, not built",
       "arabic": "no",
       "english": "no",
       "rtl": "no",
@@ -501,7 +501,13 @@
       "deviations": [],
       "issues": [],
       "version": "PC 4.0.0 (site), Figma community export 2026-11-08",
-      "lastVerified": "2026-12-03"
+      "lastVerified": "2026-12-10",
+      "figmaReadings": [
+        "Parts: Search Box (State Default, Hovered, Pressed, Focused, Read-only, Disabled; Filled True or False; Size Medium or Large; Style Default, Filled darker, Filled lighter; RTL). The same size and style axes as Text Input.",
+        "Medium is 320 by 104 with a label (20), an input field (40) and helper text (28), gap 8. The field has a white fill and a 1px #9da4ae border (#384250 on hover); a leading search icon 20px, the entered text 16/24 #384250, an optional delete (clear) icon, and a trailing icon after a divider. Focus shows a thin 2px underline and a text cursor.",
+        "No separate submit button is drawn: the search icon and the trailing icon are the only controls. A Trailing Icon symbol has Open False and True, which suggests a dropdown or filter trigger; no suggestions list is shown in this canvas.",
+        "Not shown: what the trailing icon does, any results or suggestions list, keyboard behaviour, an error state."
+      ]
     },
     {
       "id": "DGA-FRM-013",
@@ -540,7 +546,7 @@
       "officialRef": null,
       "figmaRef": "Components Library / Filtration",
       "priority": "P2",
-      "designFidelity": "not assessed",
+      "designFidelity": "figma read, not built",
       "arabic": "no",
       "english": "no",
       "rtl": "no",
@@ -552,7 +558,12 @@
       "deviations": [],
       "issues": [],
       "version": "PC 4.0.0 (site), Figma community export 2026-11-08",
-      "lastVerified": "2026-12-03"
+      "lastVerified": "2026-12-10",
+      "figmaReadings": [
+        "Parts: a 320px wide filter panel (RTL True or False; Overlay True or False) of stacked filters separated by dividers: Multi Select Checkbox, Single select (dropdown), Radio Button, Chips Multi select, Slider, Input Range and Date. Panel fill white, 1px #d2d6db border, gap 8, 1738 to 1894px tall.",
+        "It depends on components that are not built: Chip (ACT-005), Slider (FRM-010) and Number Input (FRM-006) for the range input. A Date Picker instance (424 by 528) and a collapsed trigger (48 by 40) are also drawn.",
+        "Not shown: how filters are applied (live or on a button), the result count, clear all, and the overlay panel's open and close behaviour."
+      ]
     },
     {
       "id": "DGA-DSP-001",
@@ -1171,7 +1182,7 @@
       "officialRef": null,
       "figmaRef": "Components Library / Skeleton",
       "priority": "P2",
-      "designFidelity": "not assessed",
+      "designFidelity": "figma read, not built",
       "arabic": "no",
       "english": "no",
       "rtl": "no",
@@ -1183,7 +1194,12 @@
       "deviations": [],
       "issues": [],
       "version": "PC 4.0.0 (site), Figma community export 2026-11-08",
-      "lastVerified": "2026-12-03"
+      "lastVerified": "2026-12-10",
+      "figmaReadings": [
+        "Parts: Skeleton Circle (24, 48, 64, 80, 240px), Skeleton Square (24, 48, 64, 80px), Skeleton Rectangle (Small, Medium, Large; Width Short or Long), Skeleton Line (Large or Small; Line or Paragraph) and four composed samples (Icon and List, Image Button and Text, Chart and Content, Image Content and Button).",
+        "Each shape has an Animation State Start and End with a linear gradient fill, which implies a shimmer animation between two gradient positions.",
+        "Not shown: the colors of the gradient stops in this reading, the animation duration, and any text for assistive technology."
+      ]
     },
     {
       "id": "DGA-NAV-001",
@@ -1632,7 +1648,7 @@
       "officialRef": "https://design.dga.gov.sa/guidelines/templates",
       "figmaRef": "Feedback Section template file",
       "priority": "P3",
-      "designFidelity": "not assessed",
+      "designFidelity": "figma read, not built",
       "arabic": "no",
       "english": "no",
       "rtl": "no",
@@ -1644,7 +1660,10 @@
       "deviations": [],
       "issues": [],
       "version": "PC 4.0.0 (site), Figma community export 2026-11-08",
-      "lastVerified": "2026-12-03"
+      "lastVerified": "2026-12-10",
+      "figmaReadings": [
+        "Feedback Section template: a Feedback desktop frame (1472 by 2938) and Contact us frames in desktop and mobile (1440 by about 1300, 430 by 1348) in Arabic and English. The Contact us section is shared with the Rating Section template. Component identity of the instances is not resolvable from the export."
+      ]
     },
     {
       "id": "DGA-PAT-006",
@@ -1654,7 +1673,7 @@
       "officialRef": "https://design.dga.gov.sa/guidelines/templates",
       "figmaRef": "Service Page template file",
       "priority": "P3",
-      "designFidelity": "not assessed",
+      "designFidelity": "figma read, not built",
       "arabic": "no",
       "english": "no",
       "rtl": "no",
@@ -1666,7 +1685,10 @@
       "deviations": [],
       "issues": [],
       "version": "PC 4.0.0 (site), Figma community export 2026-11-08",
-      "lastVerified": "2026-12-03"
+      "lastVerified": "2026-12-10",
+      "figmaReadings": [
+        "Service page template: desktop 1440 wide (about 2800px tall) and mobile 430 wide (about 4600 to 4800px tall) in Arabic and English. Uses Section Template instances, a Style=Dots and Style=Stroke set, and app store badge instances (App Store, Google Play and a Huawei AppGallery logo). The store badge artwork is third party and must not be committed."
+      ]
     },
     {
       "id": "DGA-PAT-007",
@@ -1676,7 +1698,7 @@
       "officialRef": "https://design.dga.gov.sa/guidelines/templates",
       "figmaRef": "FAQ template file",
       "priority": "P3",
-      "designFidelity": "not assessed",
+      "designFidelity": "figma read, not built",
       "arabic": "no",
       "english": "no",
       "rtl": "no",
@@ -1688,7 +1710,10 @@
       "deviations": [],
       "issues": [],
       "version": "PC 4.0.0 (site), Figma community export 2026-11-08",
-      "lastVerified": "2026-12-03"
+      "lastVerified": "2026-12-10",
+      "figmaReadings": [
+        "FAQ template: desktop 1440 wide and mobile 430 wide frames in Arabic and English (about 1650 to 1840px tall on desktop), plus 1280 by 716 instruction frames and a cover. Section Template Desktop and Mobile and Header Image instances are used. The component identity of the instances is not resolvable from the export, so which components it composes is unverified (the Accordion is the likely one)."
+      ]
     },
     {
       "id": "DGA-PAT-008",
@@ -1742,7 +1767,7 @@
       "officialRef": "https://design.dga.gov.sa/guidelines/templates",
       "figmaRef": "Search template file",
       "priority": "P3",
-      "designFidelity": "not assessed",
+      "designFidelity": "figma read, not built",
       "arabic": "no",
       "english": "no",
       "rtl": "no",
@@ -1754,7 +1779,10 @@
       "deviations": [],
       "issues": [],
       "version": "PC 4.0.0 (site), Figma community export 2026-11-08",
-      "lastVerified": "2026-12-03"
+      "lastVerified": "2026-12-10",
+      "figmaReadings": [
+        "Search page template: one page frame set plus many 1280 by 716 instruction frames in Arabic and English. Uses Section Template Desktop and Mobile and Header Image instances. Component identity of the instances is not resolvable from the export."
+      ]
     },
     {
       "id": "DGA-PAT-011",
@@ -1852,7 +1880,7 @@
       "officialRef": "https://design.dga.gov.sa/guidelines/templates",
       "figmaRef": "Rating Section template file",
       "priority": "P3",
-      "designFidelity": "not assessed",
+      "designFidelity": "figma read, not built",
       "arabic": "no",
       "english": "no",
       "rtl": "no",
@@ -1864,7 +1892,10 @@
       "deviations": [],
       "issues": [],
       "version": "PC 4.0.0 (site), Figma community export 2026-11-08",
-      "lastVerified": "2026-12-03"
+      "lastVerified": "2026-12-10",
+      "figmaReadings": [
+        "Rating Section template: a Rating frame on desktop (1456 by 1630) and mobile (394 by 2634) and the shared Contact us frames. Uses Meduim and Small size instances, so it composes the Rating component. Component identity of the other instances is not resolvable from the export."
+      ]
     },
     {
       "id": "DGA-PAT-016",
