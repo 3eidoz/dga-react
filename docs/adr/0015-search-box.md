@@ -1,0 +1,13 @@
+# ADR 0015: Search Box is a search form first; suggestions are an opt-in layer
+
+Status: proposed, 2026-12-10. Not accepted by the owner.
+**Context:** Search Box (FRM-012) and Filtration (FRM-014) have no Figma reading yet. Suggestions are a combobox, the hardest ARIA pattern in the library. Measured 2026-12-10: SearchField about 2.6 kB over DropdownInput, SearchField with Autocomplete and a listbox about 8.3 kB.
+**Decision (proposed):**
+
+1. The base component is a form with `role="search"`, a labelled text input of type search, a clear button and a submit button. It works as a plain GET form without JavaScript when given `action`.
+2. Suggestions are a second layer, enabled by a prop, built on the DropdownInput listbox and popover. The consumer passes the suggestions and filters them; the component fetches nothing (same rule as ADR 0011).
+3. The result count is announced through a consumer-supplied status string, in a polite live region.
+4. Filtration waits for its Figma frame. Until the frame says what it filters, it is not built.
+
+**Tradeoffs:** a second layer adds an API surface that must stay compatible with a later Combobox (COM-002, about 13 kB over DropdownInput). Keeping the base component free of suggestions means the cheap case stays cheap.
+**Consequences:** reversible for the base form, moderate for the suggestions API. A manual screen reader pass on the suggestions is required before it is called done.

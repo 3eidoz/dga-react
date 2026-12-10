@@ -78,6 +78,14 @@ Manual screen reader passes B (Wave 1 overlays), C (shell), D (steps and upload,
 - **D4.** Keep Filtration in Phase 4 or move it to the cut line? Recommendation: cut line.
 - **D5.** Backfill Switch and Number Input (small, no spec risk) alongside Wave 1 or leave them out?
 
+### Owner answers, 2026-12-10
+
+The owner asked to start Wave 0 with the recommendations above: D1 run the open manual screen reader passes first, at least B and C (they are the owner's task and do not block the Wave 0 documents); D2 compositions; D3 decide after the Figma reading; D4 Filtration on the cut line. D5 had no recommendation in the draft; Switch and Number Input stay out of Phase 4 unless the owner says otherwise.
+
+### Wave 0 status, 2026-12-10
+
+Done: size and Toast spike (`docs/reports/phase4-wave0-spike-report.md`, `scripts/spike-phase4-wave0.mjs`), ADRs 0014 to 0016 written as proposals. Not done: the Figma readings, because the `.fig` exports were not found locally. Wave 0 is not finished until they are recorded in the matrix and the owner accepts or revises the ADRs.
+
 ## 9. What I could not verify
 
 The Figma frames for every row above, the real size of React Aria Toast and of a Search Box with suggestions, whether Notification differs from Alert, what Filtration filters, and the effort estimate. Each is a Wave 0 task.
