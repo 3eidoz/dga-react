@@ -47,6 +47,8 @@ const stories = [
   "components-notification--tones",
   "components-notification--dismissible",
   "components-toast--types",
+  "components-rating--interactive",
+  "components-rating--read-only",
   "components-table--variants",
   "components-table--sorting",
   "components-table--selection",
@@ -91,7 +93,7 @@ async function open(page: Page, story: string, locale: string) {
   await page.goto(`/iframe.html?id=${story}&viewMode=story&globals=locale:${locale};a11y.manual:!true`);
   await page
     .locator(
-      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-progress, .msh-steps, .msh-radial, .msh-upload, .msh-datepicker, .msh-table-wrap, .msh-notification, .msh-toast-demo, .msh-skip-link, .msh-footer, .msh-tabs, .msh-toc, .msh-nav-header, .msh-second-nav, .msh-nav-drawer)",
+      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-progress, .msh-steps, .msh-radial, .msh-upload, .msh-datepicker, .msh-table-wrap, .msh-notification, .msh-toast-demo, .msh-rating, .msh-rating-display, .msh-skip-link, .msh-footer, .msh-tabs, .msh-toc, .msh-nav-header, .msh-second-nav, .msh-nav-drawer)",
     )
     .first()
     .waitFor();
@@ -1280,5 +1282,21 @@ for (const locale of locales) {
     await toast.getByRole("button").first().focus();
     await page.keyboard.press("Enter");
     await expect(toast).toHaveCount(0);
+  });
+}
+
+for (const locale of locales) {
+  test(`rating ${locale.id}: arrow keys move the value, stars follow the page direction`, async ({
+    page,
+  }) => {
+    await open(page, "components-rating--interactive", locale.id);
+    const group = page.getByRole("radiogroup").nth(1);
+    await group.getByRole("radio").first().focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(group.getByRole("radio", { checked: true })).toHaveCount(1);
+    const first = await group.locator(".msh-rating__item").first().boundingBox();
+    const last = await group.locator(".msh-rating__item").last().boundingBox();
+    // The first star is at the start edge: left in English, right in Arabic.
+    expect(locale.dir === "rtl" ? first!.x > last!.x : first!.x < last!.x).toBe(true);
   });
 }

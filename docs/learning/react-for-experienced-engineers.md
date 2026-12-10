@@ -286,6 +286,10 @@ Second Phase 4 component, `Toast`: state that lives outside React. A `ToastQueue
 
 Exercise 30: why would a module-level queue break server rendering and test isolation? Then explain why a toast with action buttons must not auto dismiss (WCAG 2.2.1 timing) and where that rule is enforced in `toast.tsx`.
 
+Phase 4 Wave 2 starts with `Rating`: a case for choosing semantics before drawing. Five stars look like one thing, but entering a score and showing an average are different jobs, so there are two components. The input is a radio group (native radios give the arrow keys, the form value and the screen reader pattern for free) and only the display has half values. The fill is derived: filled state comes from one number, the hovered star or the value, so no star holds its own state.
+
+Exercise 31: a half star is reachable in the display but not in the input. Argue why a keyboard cannot reach it without a second control, and sketch an API that would add half values later without a breaking change.
+
 ## Pitfalls
 
 A timer after an event is a window in which the page is wrong: `useTabStop` fixed the tab stops in a `setTimeout` after focus, and a fast second Tab ran inside that window (an intermittent Chromium failure, fixed on `fix/radio-tab-stop-flake`). Do the work in the event itself when the state it needs is already settled; defer only when it is not (form reset). A flaky test is usually a real race the test happens to be fast enough to hit, so reproduce it before you retry it. Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).

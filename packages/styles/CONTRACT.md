@@ -219,6 +219,19 @@ an optional `div.msh-notification__actions` and an optional `button.msh-notifica
 - the fade in applies only under `prefers-reduced-motion: no-preference`
 - ADR 0014: toasts with actions are persistent; use Notification for messages that must stay on the page
 
+## Rating
+
+Input: `div.msh-rating[data-size][data-tone]` (a radio group) with an optional label and `div.msh-rating__items` holding
+`div.msh-rating__item`, each with `label.msh-rating__star[data-filled]` that wraps a visually hidden radio and an `svg.msh-rating__glyph`.
+Display: `span.msh-rating-display[role="img"][data-size][data-tone]` with one `span.msh-rating-display__star` per star; a filled
+or half star adds `span.msh-rating-display__fill` (`data-half` for half) over the empty glyph.
+
+- `data-size` is `lg`, `md` or `sm` (48, 32 and 24px stars); `data-tone` is `default` or `brand`
+- the filled stars are marked with `data-filled`; `data-hovered` draws the halo
+- a half star is clipped to the start half and flips with `:dir(rtl)`
+- in forced colors empty stars are outlines and filled stars are solid, so color is not the only signal
+- needs the field label rules (the file carries them) and `base.css` for `.msh-visually-hidden`
+
 ## Card
 
 `.msh-card[data-effect]` containing, in any order, `.msh-card__media`, `.msh-card__icon`, `.msh-card__content`

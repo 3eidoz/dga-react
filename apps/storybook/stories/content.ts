@@ -236,6 +236,12 @@ export const content = {
       closeLabel: "إغلاق الإشعار",
       regionLabel: "الإشعارات",
     },
+    rating: {
+      label: "قيّم الخدمة",
+      of: "من",
+      display: "التقييم",
+      average: "متوسط التقييم",
+    },
     upload: {
       label: "صورة الهوية الوطنية",
       description: "PDF أو JPG أو PNG، بحد أقصى ٢ ميغابايت. يتحقق الخادم من الملف مرة أخرى.",
@@ -577,6 +583,12 @@ export const content = {
       },
       closeLabel: "Dismiss notification",
       regionLabel: "Notifications",
+    },
+    rating: {
+      label: "Rate this service",
+      of: "of",
+      display: "Rating",
+      average: "Average rating",
     },
     upload: {
       label: "National ID copy",
