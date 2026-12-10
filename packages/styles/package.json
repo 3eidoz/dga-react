@@ -30,6 +30,7 @@
     "./radio.css": "./dist/radio.css",
     "./rating.css": "./dist/rating.css",
     "./search.css": "./dist/search.css",
+    "./search-suggestions.css": "./dist/search-suggestions.css",
     "./dropdown.css": "./dist/dropdown.css",
     "./popover.css": "./dist/popover.css",
     "./tooltip.css": "./dist/tooltip.css",

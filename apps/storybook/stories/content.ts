@@ -249,6 +249,13 @@ export const content = {
       submit: "بحث",
       description: "مثال: تجديد جواز السفر",
       result: "نتيجة البحث عن",
+      suggestions: [
+        "تجديد جواز السفر",
+        "تجديد الهوية الوطنية",
+        "تجديد رخصة القيادة",
+        "استخراج شهادة ميلاد",
+        "حجز موعد",
+      ],
     },
     upload: {
       label: "صورة الهوية الوطنية",
@@ -605,6 +612,13 @@ export const content = {
       submit: "Search",
       description: "For example: renew a passport",
       result: "Search results for",
+      suggestions: [
+        "Renew a passport",
+        "Renew a national ID",
+        "Renew a driving licence",
+        "Get a birth certificate",
+        "Book an appointment",
+      ],
     },
     upload: {
       label: "National ID copy",

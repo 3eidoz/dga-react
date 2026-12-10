@@ -50,6 +50,7 @@ const stories = [
   "components-rating--interactive",
   "components-rating--read-only",
   "components-search-box--default",
+  "components-search-box--with-suggestions",
   "components-table--variants",
   "components-table--sorting",
   "components-table--selection",
@@ -1317,5 +1318,28 @@ for (const locale of locales) {
     await page.locator(".msh-search__button").first().click();
     await expect(field).toHaveValue("");
     await expect(field).toBeFocused();
+  });
+}
+
+for (const locale of locales) {
+  test(`search box suggestions ${locale.id}: typing opens the list, arrows and Enter search, Escape closes then clears`, async ({
+    page,
+  }) => {
+    await open(page, "components-search-box--with-suggestions", locale.id);
+    const box = page.getByRole("combobox");
+    await box.fill("");
+    await box.pressSequentially(locale.id === "en" ? "renew" : "تجديد");
+    await expect(page.getByRole("option").first()).toBeVisible();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    await expect(page.getByTestId("result")).toContainText(locale.id === "en" ? "Renew" : "تجديد");
+    await box.fill("");
+    await box.pressSequentially(locale.id === "en" ? "renew" : "تجديد");
+    await expect(page.getByRole("option").first()).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(box).toHaveAttribute("aria-expanded", "false");
+    await expect(box).not.toHaveValue("");
+    await page.keyboard.press("Escape");
+    await expect(box).toHaveValue("");
   });
 }

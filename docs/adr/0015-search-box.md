@@ -10,5 +10,6 @@ Status: accepted by the owner on 2026-12-10, as written.
 4. Filtration waits for its Figma frame. Until the frame says what it filters, it is not built.
 
 **Build note (2026-12-10):** the base form shipped first, with the trailing icon as the submit button (Figma draws none). The suggestions layer is a separate step; the matrix row stays In progress until it ships.
+**Revision (2026-12-10, during the build):** point 2 said suggestions are enabled by a prop. A prop on `SearchBox` would put the combobox code in every consumer of the plain form, which is the opposite of the tradeoff below, so suggestions ship as a separate export, `SearchBoxWithSuggestions`, built on React Aria `ComboBox` with the same popover and list look as DropdownInput. The consumer still passes and filters the suggestions.
 **Tradeoffs:** a second layer adds an API surface that must stay compatible with a later Combobox (COM-002, about 13 kB over DropdownInput). Keeping the base component free of suggestions means the cheap case stays cheap.
 **Consequences:** reversible for the base form, moderate for the suggestions API. A manual screen reader pass on the suggestions is required before it is called done.
