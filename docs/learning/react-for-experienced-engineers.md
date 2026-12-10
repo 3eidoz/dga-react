@@ -282,6 +282,10 @@ First Phase 4 component, `Notification`: a case for extracting a helper instead 
 
 Exercise 29: both components render a `role` only when told to. Explain why a `role="status"` set on a region that is inserted already filled is often not announced, and write the smallest page structure that makes a later notification announce reliably.
 
+Second Phase 4 component, `Toast`: state that lives outside React. A `ToastQueue` is a plain object that components subscribe to, so `useToast` can be called from any event handler and the provider owns one queue per instance (`useState(() => new ToastQueue())`, not a module global, so two providers and server renders never share toasts). The region is portaled to `body`, which means context and inherited CSS stop at the portal: the provider reads the overlay class and locale and copies them onto the region.
+
+Exercise 30: why would a module-level queue break server rendering and test isolation? Then explain why a toast with action buttons must not auto dismiss (WCAG 2.2.1 timing) and where that rule is enforced in `toast.tsx`.
+
 ## Pitfalls
 
 A timer after an event is a window in which the page is wrong: `useTabStop` fixed the tab stops in a `setTimeout` after focus, and a fast second Tab ran inside that window (an intermittent Chromium failure, fixed on `fix/radio-tab-stop-flake`). Do the work in the event itself when the state it needs is already settled; defer only when it is not (form reset). A flaky test is usually a real race the test happens to be fast enough to hit, so reproduce it before you retry it. Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).

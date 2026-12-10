@@ -7,6 +7,13 @@ import { cx } from "./cx.js";
 // The element overlays render into. `undefined` means React Aria's default, the end of document.body.
 const OverlayContainerContext = createContext<Element | undefined>(undefined);
 
+const OverlayClassContext = createContext<string | undefined>(undefined);
+
+/** Internal. The provider's `overlayClassName`, for components that React Aria portals itself (the toast region). */
+export function useOverlayClassName(): string | undefined {
+  return useContext(OverlayClassContext);
+}
+
 /**
  * Internal. Pass the result to React Aria's `UNSTABLE_portalContainer`. The prop is unstable upstream, so every
  * use goes through this hook (ADR 0006).
@@ -62,7 +69,7 @@ function OverlayRoot({
   const [container, setContainer] = useState<HTMLDivElement | null>(null);
   return (
     <OverlayContainerContext.Provider value={container ?? undefined}>
-      {children}
+      <OverlayClassContext.Provider value={className}>{children}</OverlayClassContext.Provider>
       <div
         ref={setContainer}
         className={cx("msh-overlay-root", className)}
