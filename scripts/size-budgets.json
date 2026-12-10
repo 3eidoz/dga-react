@@ -67,6 +67,10 @@
       "maxGzip": 19700,
       "maxIncrement": 3200
     },
+    "DatePicker": {
+      "maxGzip": 92000,
+      "maxIncrement": 54500
+    },
     "DropdownInput": {
       "maxGzip": 65000,
       "maxIncrement": 100
@@ -90,6 +94,10 @@
     "ExpandableCard": {
       "maxGzip": 16700,
       "maxIncrement": 1300
+    },
+    "FileUpload": {
+      "maxGzip": 2700,
+      "maxIncrement": 2300
     },
     "Footer": {
       "maxGzip": 500,
@@ -151,6 +159,22 @@
       "maxGzip": 1900,
       "maxIncrement": 1600
     },
+    "ProgressBar": {
+      "maxGzip": 900,
+      "maxIncrement": 600
+    },
+    "ProgressIndicator": {
+      "maxGzip": 900,
+      "maxIncrement": 600
+    },
+    "ProgressIndicatorStep": {
+      "maxGzip": 900,
+      "maxIncrement": 600
+    },
+    "RadialStepper": {
+      "maxGzip": 900,
+      "maxIncrement": 600
+    },
     "Radio": {
       "maxGzip": 21600,
       "maxIncrement": 2900
@@ -199,6 +223,26 @@
       "maxGzip": 12000,
       "maxIncrement": 900
     },
+    "Table": {
+      "maxGzip": 1150,
+      "maxIncrement": 850
+    },
+    "TableBody": {
+      "maxGzip": 1150,
+      "maxIncrement": 850
+    },
+    "TableCell": {
+      "maxGzip": 1150,
+      "maxIncrement": 850
+    },
+    "TableHead": {
+      "maxGzip": 1150,
+      "maxIncrement": 850
+    },
+    "TableHeaderCell": {
+      "maxGzip": 1150,
+      "maxIncrement": 850
+    },
     "TableOfContents": {
       "maxGzip": 700,
       "maxIncrement": 500
@@ -207,33 +251,29 @@
       "maxGzip": 1000,
       "maxIncrement": 700
     },
+    "TableRow": {
+      "maxGzip": 1150,
+      "maxIncrement": 850
+    },
+    "TableSelectAllCell": {
+      "maxGzip": 1400,
+      "maxIncrement": 1050
+    },
+    "TableSelectCell": {
+      "maxGzip": 1450,
+      "maxIncrement": 1050
+    },
+    "TableSortHeaderCell": {
+      "maxGzip": 1300,
+      "maxIncrement": 950
+    },
+    "TableStatus": {
+      "maxGzip": 1150,
+      "maxIncrement": 850
+    },
     "Tabs": {
       "maxGzip": 15600,
       "maxIncrement": 900
-    },
-    "ProgressIndicator": {
-      "maxGzip": 900,
-      "maxIncrement": 600
-    },
-    "ProgressIndicatorStep": {
-      "maxGzip": 900,
-      "maxIncrement": 600
-    },
-    "DatePicker": {
-      "maxGzip": 92000,
-      "maxIncrement": 54500
-    },
-    "FileUpload": {
-      "maxGzip": 2700,
-      "maxIncrement": 2300
-    },
-    "ProgressBar": {
-      "maxGzip": 900,
-      "maxIncrement": 600
-    },
-    "RadialStepper": {
-      "maxGzip": 900,
-      "maxIncrement": 600
     },
     "Tag": {
       "maxGzip": 600,

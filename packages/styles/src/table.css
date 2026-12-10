@@ -1,0 +1,233 @@
+.msh-table-wrap {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  font-family: var(--msh-font-family-sans);
+}
+
+.msh-table-wrap:focus-visible {
+  outline: var(--msh-border-width-thick) solid var(--msh-table-focus-ring);
+  outline-offset: 2px;
+}
+
+.msh-table-wrap[data-contained] {
+  border: var(--msh-border-width-thin) solid var(--msh-table-border);
+  border-radius: var(--msh-table-radius);
+}
+
+.msh-table {
+  --_row-h: var(--msh-table-row-height);
+
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--msh-table-cell-text);
+  font-size: var(--msh-font-size-md);
+  line-height: var(--msh-font-line-height-md);
+}
+
+.msh-table[data-compact] {
+  --_row-h: var(--msh-table-row-height-compact);
+}
+
+.msh-table__caption {
+  padding-block-end: var(--msh-space-2);
+  color: var(--msh-table-cell-text);
+  font-size: var(--msh-font-size-md);
+  font-weight: var(--msh-font-weight-semibold);
+  text-align: start;
+  caption-side: top;
+}
+
+.msh-table__header-cell {
+  box-sizing: border-box;
+  block-size: var(--msh-table-header-height);
+  padding: var(--msh-table-cell-padding-block) var(--msh-table-cell-padding-inline);
+  border-block: var(--msh-border-width-thin) solid var(--msh-table-border);
+  background: var(--msh-table-header-background);
+  color: var(--msh-table-header-text);
+  font-size: var(--msh-font-size-xs);
+  font-weight: var(--msh-font-weight-medium);
+  line-height: var(--msh-font-line-height-xs);
+  text-align: start;
+  white-space: nowrap;
+}
+
+/* The first header row owns the top edge; a contained table gets its edge from the wrapper. */
+.msh-table-wrap[data-contained] .msh-table__header-cell {
+  border-block-start: 0;
+}
+
+.msh-table__cell {
+  box-sizing: border-box;
+  block-size: var(--_row-h);
+  padding: var(--msh-table-cell-padding-block) var(--msh-table-cell-padding-inline);
+  border-block-end: var(--msh-border-width-thin) solid var(--msh-table-border);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.msh-table__row:hover .msh-table__cell,
+.msh-table__row:hover .msh-table__header-cell:where(th[scope="row"]) {
+  background: var(--msh-table-row-hover);
+}
+
+.msh-table[data-striped] .msh-table__body .msh-table__row:nth-child(even) .msh-table__cell {
+  background: var(--msh-table-row-alternate);
+}
+
+.msh-table[data-striped] .msh-table__body .msh-table__row:nth-child(even):hover .msh-table__cell {
+  background: var(--msh-table-row-hover);
+}
+
+/* Selected wins over alternate and hover. */
+.msh-table .msh-table__row[data-selected] .msh-table__cell,
+.msh-table .msh-table__row[data-selected]:hover .msh-table__cell {
+  background: var(--msh-table-row-selected);
+}
+
+/* A row header is a th in the body; it looks like a cell. */
+.msh-table__body .msh-table__header-cell {
+  block-size: var(--_row-h);
+  border-block-start: 0;
+  background: transparent;
+  color: var(--msh-table-cell-text);
+  font-size: var(--msh-font-size-md);
+  font-weight: var(--msh-font-weight-medium);
+  line-height: var(--msh-font-line-height-md);
+  white-space: normal;
+}
+
+.msh-table__cell--select {
+  inline-size: 1px;
+}
+
+.msh-table-wrap[data-contained] .msh-table__body .msh-table__row:last-child .msh-table__cell {
+  border-block-end: 0;
+}
+
+/* Sort control: the whole header text is the button (or link); the arrows are decoration. */
+.msh-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--msh-space-2);
+  min-block-size: 1.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.msh-table__sort-icon {
+  flex: none;
+  box-sizing: border-box;
+  inline-size: var(--msh-table-sort-size);
+  block-size: var(--msh-table-sort-size);
+  border-radius: var(--msh-radius-sm);
+  background: var(--msh-table-sort-off);
+  color: var(--msh-table-sort-icon-off);
+}
+
+.msh-table__sort:active .msh-table__sort-icon {
+  background: var(--msh-table-sort-off-pressed);
+}
+
+[data-sort="ascending"] .msh-table__sort-icon,
+[data-sort="descending"] .msh-table__sort-icon {
+  background: var(--msh-table-sort-active);
+  color: var(--msh-table-sort-icon-active);
+}
+
+[data-sort="ascending"] .msh-table__sort:hover .msh-table__sort-icon,
+[data-sort="descending"] .msh-table__sort:hover .msh-table__sort-icon {
+  background: var(--msh-table-sort-active-hover);
+}
+
+[data-sort="ascending"] .msh-table__sort:active .msh-table__sort-icon,
+[data-sort="descending"] .msh-table__sort:active .msh-table__sort-icon {
+  background: var(--msh-table-sort-active-pressed);
+}
+
+/* Only the arrow for the active direction shows once a column is sorted. */
+[data-sort="ascending"] .msh-table__sort-down,
+[data-sort="descending"] .msh-table__sort-up {
+  opacity: 0.35;
+}
+
+.msh-table__sort:focus-visible {
+  outline: var(--msh-border-width-thick) solid var(--msh-table-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--msh-radius-sm);
+}
+
+/* Native checkbox, drawn with table tokens so the control stays one real input. */
+.msh-table__check {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  box-sizing: border-box;
+  inline-size: var(--msh-table-check-size);
+  block-size: var(--msh-table-check-size);
+  margin: 0;
+  border: var(--msh-border-width-thin) solid var(--msh-table-check-border);
+  border-radius: var(--msh-table-check-radius);
+  background: transparent;
+  color: var(--msh-table-check-mark);
+  cursor: pointer;
+}
+
+/* A 24px hit area around the 20px box (WCAG 2.5.8). */
+.msh-table__check::after {
+  content: "";
+  position: absolute;
+  inset: -0.125rem;
+}
+
+.msh-table__cell--select {
+  position: relative;
+}
+
+.msh-table__check:checked,
+.msh-table__check:indeterminate {
+  border-color: var(--msh-table-check-checked);
+  background: var(--msh-table-check-checked);
+}
+
+.msh-table__check:checked::before {
+  content: "";
+  inline-size: 0.3rem;
+  block-size: 0.6rem;
+  border: solid currentcolor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.msh-table__check:indeterminate::before {
+  content: "";
+  inline-size: 0.625rem;
+  block-size: 2px;
+  background: currentcolor;
+}
+
+.msh-table__check:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.msh-table__check:focus-visible {
+  outline: var(--msh-border-width-thick) solid var(--msh-table-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .msh-table__check:checked,
+  .msh-table__check:indeterminate {
+    background: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+}

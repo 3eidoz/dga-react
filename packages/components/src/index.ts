@@ -136,6 +136,28 @@ export {
   type FileUploadProps,
 } from "./file-upload.js";
 export { DatePicker, type DatePickerCalendar, type DatePickerProps } from "./date-picker.js";
+export {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeaderCell,
+  TableRow,
+  TableStatus,
+  type TableCellProps,
+  type TableHeaderCellProps,
+  type TableProps,
+  type TableRowProps,
+  type TableSortDirection,
+} from "./table.js";
+export {
+  TableSelectAllCell,
+  TableSelectCell,
+  TableSortHeaderCell,
+  type TableSelectAllCellProps,
+  type TableSelectCellProps,
+  type TableSortHeaderCellProps,
+} from "./table-interactive.js";
 export { Tag, type TagProps, type TagSize, type TagTone } from "./tag.js";
 export { Textarea, type TextareaProps } from "./textarea.js";
 export { Tooltip, type TooltipPlacement, type TooltipProps } from "./tooltip.js";

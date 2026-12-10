@@ -183,6 +183,19 @@ holding `div[role=dialog].msh-datepicker__dialog` and `.msh-calendar` (`header.m
 - the stored value is a Gregorian ISO string (ADR 0010); the displayed calendar comes from the component's `calendar` prop
 - needs the `@internationalized/date` dependency, which the components package declares
 
+## Table
+
+`div.msh-table-wrap[role=region][tabindex=0][aria-label][data-contained?]` containing `table.msh-table[data-striped?][data-compact?]`
+with `caption.msh-table__caption` (or `.msh-visually-hidden` when the caption is hidden), `thead.msh-table__head`,
+`tbody.msh-table__body`, `tr.msh-table__row[data-selected?]`, `th.msh-table__header-cell[scope][aria-sort?][data-sort?]` and `td.msh-table__cell`.
+
+- needs `base.css` for `.msh-visually-hidden`
+- a sortable header holds one `.msh-table__sort` (a `button` or `a`) with `.msh-table__sort-label` and `svg.msh-table__sort-icon` (paths `.msh-table__sort-up` and `.msh-table__sort-down`); the look follows `data-sort` on the `th`
+- a checkbox is `input[type=checkbox].msh-table__check` inside a `.msh-table__cell--select` cell; `indeterminate` is a DOM property
+- the row's background priority is selected, then hover, then alternate
+- the wrapper scrolls horizontally; rows are never turned into blocks. Inside a flex or grid parent, give the table's parent `min-inline-size: 0` (or `minmax(0, 1fr)`), or the table widens the parent instead of scrolling
+- sorting and selection are the consumer's state (ADR 0012); the stylesheet only draws it
+
 ## Card
 
 `.msh-card[data-effect]` containing, in any order, `.msh-card__media`, `.msh-card__icon`, `.msh-card__content`
