@@ -39,7 +39,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-DSP-013 | Charts | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-DSP-014 | Structured List | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FDB-002 | Notification | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-10 |
-| DGA-FDB-003 | Notification Toast | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-10 |
+| DGA-FDB-003 | Notification Toast | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-10 |
 | DGA-FDB-004 | Modal | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-08 |
 | DGA-FDB-005 | Tooltip | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-08 |
 | DGA-FDB-006 | Rating | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-10 |
@@ -190,6 +190,14 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-FDB-002 Notification: the Figma Link and Button actions are supplied by the consumer as children of actions
 - DGA-FDB-002 Notification: no live role by default; live polite or assertive is opt in for notifications added after load
 - DGA-FDB-002 Notification: whether the banner is fixed at the top or in the page flow is not specified, so it sits in the flow
+- DGA-FDB-003 Notification Toast: built on React Aria Toast (all exports are UNSTABLE_ in 1.22.1); the toast is role=alertdialog with role=alert content, which needs the manual screen reader pass
+- DGA-FDB-003 Notification Toast: placement is not in Figma: the region is fixed at the bottom end of the viewport
+- DGA-FDB-003 Notification Toast: enter and exit motion is not in Figma: a short fade in only under prefers-reduced-motion no-preference, and no exit animation
+- DGA-FDB-003 Notification Toast: stacking of several toasts is not in Figma: at most 3 are visible (maxVisible), newest nearest the edge
+- DGA-FDB-003 Notification Toast: auto dismiss after 8 seconds; a toast with actions stays until closed (ADR 0014)
+- DGA-FDB-003 Notification Toast: the icons are original placeholder glyphs; the DGA icon set is not redistributed
+- DGA-FDB-003 Notification Toast: the region is portaled to the end of body, so the provider copies the theme class and lang onto it
+- DGA-FDB-003 Notification Toast: the shadow uses the 3xl shadow token; the Figma spread is not reproduced exactly
 - DGA-FDB-004 Modal: scrim colour is an Assumption (alpha black 50%, no blur): Figma has no overlay in the public Modal set
 - DGA-FDB-004 Modal: on narrow screens the actions stack in DOM order, so the primary action is last; the Figma Mobile variant puts it first, which would make the visual and focus orders differ
 - DGA-FDB-004 Modal: the featured icon and close glyph are consumer supplied or placeholders; no DGA icon set

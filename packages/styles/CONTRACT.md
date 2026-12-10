@@ -208,6 +208,17 @@ an optional `div.msh-notification__actions` and an optional `button.msh-notifica
 - no live role unless the consumer sets `role="status"` or `role="alert"` (the component's `live` prop does this)
 - ADR 0014: use Alert inside content and Notification across the page
 
+## Toast
+
+`div.msh-toast-region` (fixed, bottom end, `z-index` from `--msh-semantic-layer-toast`) containing `div.msh-toast[data-tone]` with
+`span.msh-toast__icon`, `div.msh-toast__content` (title then description), a close `button` and an optional `div.msh-toast__actions`.
+
+- `data-tone` is `info`, `success`, `warning`, `danger` or `neutral`; a bar in the tone color sits on the start edge, and on the top edge under 40rem
+- the region is portaled to `body` by the provider, so it carries the theme class and `lang` itself; do not rely on inheritance from the app root
+- under 40rem the actions stack at full width
+- the fade in applies only under `prefers-reduced-motion: no-preference`
+- ADR 0014: toasts with actions are persistent; use Notification for messages that must stay on the page
+
 ## Card
 
 `.msh-card[data-effect]` containing, in any order, `.msh-card__media`, `.msh-card__icon`, `.msh-card__content`

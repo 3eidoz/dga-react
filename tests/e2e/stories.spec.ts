@@ -46,6 +46,7 @@ const stories = [
   "components-date-picker--controlled",
   "components-notification--tones",
   "components-notification--dismissible",
+  "components-toast--types",
   "components-table--variants",
   "components-table--sorting",
   "components-table--selection",
@@ -90,7 +91,7 @@ async function open(page: Page, story: string, locale: string) {
   await page.goto(`/iframe.html?id=${story}&viewMode=story&globals=locale:${locale};a11y.manual:!true`);
   await page
     .locator(
-      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-progress, .msh-steps, .msh-radial, .msh-upload, .msh-datepicker, .msh-table-wrap, .msh-notification, .msh-skip-link, .msh-footer, .msh-tabs, .msh-toc, .msh-nav-header, .msh-second-nav, .msh-nav-drawer)",
+      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-progress, .msh-steps, .msh-radial, .msh-upload, .msh-datepicker, .msh-table-wrap, .msh-notification, .msh-toast-demo, .msh-skip-link, .msh-footer, .msh-tabs, .msh-toc, .msh-nav-header, .msh-second-nav, .msh-nav-drawer)",
     )
     .first()
     .waitFor();
@@ -1263,5 +1264,21 @@ for (const locale of locales) {
     await expect(page.getByTestId("closed")).toBeVisible();
     // Focus was on the removed close button, so it moves to the next focusable element.
     await expect(page.getByTestId("after")).toBeFocused();
+  });
+}
+
+for (const locale of locales) {
+  test(`toast ${locale.id}: a toast opens in the region, follows the page direction and closes with the keyboard`, async ({
+    page,
+  }) => {
+    await open(page, "components-toast--types", locale.id);
+    await page.locator(".msh-toast-demo button").first().click();
+    const toast = page.locator(".msh-toast");
+    await expect(toast).toHaveCount(1);
+    const region = page.locator(".msh-toast-region");
+    await expect(region).toHaveAttribute("dir", locale.dir);
+    await toast.getByRole("button").first().focus();
+    await page.keyboard.press("Enter");
+    await expect(toast).toHaveCount(0);
   });
 }

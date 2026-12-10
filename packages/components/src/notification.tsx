@@ -3,6 +3,7 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import { cx } from "./cx.js";
 import { dismissAndKeepFocus } from "./dismiss-focus.js";
+import { closeGlyph, Glyph, ToneIcon } from "./tone-icon.js";
 
 export type NotificationTone = "info" | "success" | "warning" | "danger" | "neutral";
 
@@ -32,34 +33,6 @@ export type NotificationProps = Omit<HTMLAttributes<HTMLDivElement>, "title"> &
      */
     live?: "off" | "polite" | "assertive";
   };
-
-// Original placeholder glyphs. The DGA icon set is not redistributed.
-const glyphs: Record<NotificationTone, string> = {
-  info: "M12 11v6M12 7.5v.01",
-  neutral: "M12 11v6M12 7.5v.01",
-  success: "M7 12.5l3.5 3.5L17 9",
-  warning: "M12 7v6M12 16.5v.01",
-  danger: "M8.5 8.5l7 7M15.5 8.5l-7 7",
-};
-
-function Glyph({ d }: { d: string }) {
-  return (
-    <svg
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d={d} />
-    </svg>
-  );
-}
 
 /**
  * A page-wide message: a coloured strip with an icon, a bold lead, the message, optional actions and an optional
@@ -92,7 +65,7 @@ export const Notification = forwardRef<HTMLDivElement, NotificationProps>(functi
     >
       <div className="msh-notification__row">
         <span className="msh-notification__icon">
-          <Glyph d={glyphs[tone]} />
+          <ToneIcon tone={tone} />
           {toneLabel && <span className="msh-visually-hidden">{toneLabel}</span>}
         </span>
         <p className="msh-notification__message">
@@ -113,7 +86,7 @@ export const Notification = forwardRef<HTMLDivElement, NotificationProps>(functi
               )
             }
           >
-            <Glyph d="M7 7l10 10M17 7L7 17" />
+            <Glyph d={closeGlyph} />
           </button>
         )}
       </div>

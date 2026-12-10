@@ -1,8 +1,8 @@
 {
-  "$comment": "Initial ratchet, 2026-12-06: each number is the measured gzip size plus 5% headroom, so a regression fails CI. The owner accepted per-component budgets on 2026-12-08 (D9) and the DropdownInput tier of about 65 kB on 2026-12-07 (D2); the section 5 numbers are to be confirmed once with real wrappers. indexMaxGzip is the roadmap cap of 25 kB at 60 components. Lower a number when a component shrinks; raise one only with a reason in the commit.",
+  "$comment": "Initial ratchet, 2026-12-06: each number is the measured gzip size plus 5% headroom, so a regression fails CI. The owner accepted per-component budgets on 2026-12-08 (D9) and the DropdownInput tier of about 65 kB on 2026-12-07 (D2); the section 5 numbers are to be confirmed once with real wrappers. indexMaxGzip is the roadmap cap of 25 kB at 60 components. Lower a number when a component shrinks; raise one only with a reason in the commit. indexMaxGzip was raised from 25000 to 30000 on 2026-12-10 (owner decision, Phase 4 Wave 1): the 25 kB came from the roadmap's 25 kB at 60 components, but the stylesheets average about 0.7 kB, so 60 would be roughly 43 kB. The cap is a ratchet; the per-file cap still guards each component, and the Phase 4 close-out revisits it.",
   "baseline": "DropdownInput",
   "css": {
-    "indexMaxGzip": 25000,
+    "indexMaxGzip": 30000,
     "baseMaxGzip": 2400,
     "perFileMaxGzip": 3000
   },
@@ -302,6 +302,14 @@
     "Notification": {
       "maxGzip": 1300,
       "maxIncrement": 900
+    },
+    "ToastProvider": {
+      "maxGzip": 23800,
+      "maxIncrement": 6500
+    },
+    "useToast": {
+      "maxGzip": 400,
+      "maxIncrement": 200
     }
   }
 }
