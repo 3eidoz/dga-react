@@ -904,7 +904,7 @@
       "officialRef": null,
       "figmaRef": "Components Library / Notification",
       "priority": "P2",
-      "designFidelity": "not assessed",
+      "designFidelity": "figma read, not built",
       "arabic": "no",
       "english": "no",
       "rtl": "no",
@@ -916,7 +916,14 @@
       "deviations": [],
       "issues": [],
       "version": "PC 4.0.0 (site), Figma community export 2026-11-08",
-      "lastVerified": "2026-12-03"
+      "lastVerified": "2026-12-10",
+      "figmaReadings": [
+        "Parts: Notification (Style Critical, Warning, Success, Info, Neutral; RTL True or False). One variant per style and direction, 1280 by 56. This is a full-width banner strip, not a card.",
+        "Layout: vertical auto layout with 24 by 8 padding; a Title row (gap 12, 24 horizontal padding) holding Feedback Icon 24px, Lead Text, Helper Text, an Actions area (Link and Button, hidden by default) and a 32px Button-Close. Text is 16/24: lead bold, helper regular. A 2px Vertical line sits at the bottom edge.",
+        "Colours (fill | text | line): Critical #fef3f2 | #b42318 | #d92d20; Warning #fffaeb | #b54708 | #dc6803; Success #ecfdf3 | #067647 | #079455; Info #eff8ff | #175cd3 | #1570ef; Neutral #f9fafb | #384250 | #161616. No radius, no shadow, no border.",
+        "Not shown: how long the banner stays, whether it is dismissible by default (the close button is visible in every variant), or whether it is inline in the page flow or fixed at the top. The Lead Text uses the sample 'Important:' with a colon.",
+        "Difference from Alert: the banner spans the page width with a bottom line, while the Alert is a bounded box with an accent bar. Not the same shape; treat as a separate component unless the owner decides otherwise (ADR 0014)."
+      ]
     },
     {
       "id": "DGA-FDB-003",
@@ -926,7 +933,7 @@
       "officialRef": null,
       "figmaRef": "Components Library / Notification Toast",
       "priority": "P2",
-      "designFidelity": "not assessed",
+      "designFidelity": "figma read, not built",
       "arabic": "no",
       "english": "no",
       "rtl": "no",
@@ -938,7 +945,14 @@
       "deviations": [],
       "issues": [],
       "version": "PC 4.0.0 (site), Figma community export 2026-11-08",
-      "lastVerified": "2026-12-03"
+      "lastVerified": "2026-12-10",
+      "figmaReadings": [
+        "Parts: Notification Toast (Type Neutral, Info, Critical/Error, Warning, Success; RTL; Mobile True or False). Desktop 484 by 148; mobile 343 by 260 (the actions stack).",
+        "Card: white fill, radius 12, padding 24 by 16 on desktop and 16 by 16 on mobile, gap 16. Drop shadow 0 32 64 #101828 at 14 percent. An 8px Vertical line at the start edge on desktop (a bar along the top on mobile) in the type colour.",
+        "Content: a 40px round Featured icon (fill by type), the Lead Text (16/24 semibold #1f2a37), the Helper Text (14/20 regular #384250), a 32px Button-Close, and an Actions row of two 68 by 32 buttons (side by side on desktop with a 40px start inset; stacked full width, 40px tall, on mobile).",
+        "Colours (icon fill | line): Neutral #f9fafb | #e5e7eb; Info #eff8ff | #1570ef; Critical/Error #fef3f2 | #d92d20; Warning #fffaeb | #dc6803; Success #ecfdf3 | #079455.",
+        "Not shown: placement on screen, enter and exit motion, auto dismiss time, stacking of several toasts. The design shows two action buttons in every sample, which the accessibility note in ADR 0014 treats as a reason not to auto dismiss."
+      ]
     },
     {
       "id": "DGA-FDB-004",
@@ -1016,7 +1030,7 @@
       "officialRef": null,
       "figmaRef": "Components Library / Rating",
       "priority": "P2",
-      "designFidelity": "not assessed",
+      "designFidelity": "figma read, not built",
       "arabic": "no",
       "english": "no",
       "rtl": "no",
@@ -1028,7 +1042,11 @@
       "deviations": [],
       "issues": [],
       "version": "PC 4.0.0 (site), Figma community export 2026-11-08",
-      "lastVerified": "2026-12-03"
+      "lastVerified": "2026-12-10",
+      "figmaReadings": [
+        "Parts: Rating (Size Large 256 by 48, Medium 176 by 32, Small 136 by 24; Brand yes or no) made of five _RatingStar symbols (Size Large 48, Medium 32, Small 24; State Normal, Half, Selected, Pressed; Style Default or Brand).",
+        "Not shown: whether the rating can be edited or is display only, whether a value is printed next to the stars, how half values are entered, and any text label. There is no focus or disabled state in the export."
+      ]
     },
     {
       "id": "DGA-STS-001",
@@ -1038,7 +1056,7 @@
       "officialRef": null,
       "figmaRef": "Components Library / Loading",
       "priority": "P2",
-      "designFidelity": "not assessed",
+      "designFidelity": "figma read, not built",
       "arabic": "no",
       "english": "no",
       "rtl": "no",
@@ -1050,7 +1068,11 @@
       "deviations": [],
       "issues": [],
       "version": "PC 4.0.0 (site), Figma community export 2026-11-08",
-      "lastVerified": "2026-12-03"
+      "lastVerified": "2026-12-10",
+      "figmaReadings": [
+        "Parts: Loading (Size xx Small 20px, x Small 24px and larger; Style Neutral or On-Color; Indicator 1 to 4). A spinner family with four indicator drawings per size and style.",
+        "Not shown: motion timing, any label text, whether Indicator 1 to 4 are alternative shapes or animation frames."
+      ]
     },
     {
       "id": "DGA-STS-002",

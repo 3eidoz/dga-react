@@ -38,12 +38,12 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-DSP-012 | Content Switcher | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-DSP-013 | Charts | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-DSP-014 | Structured List | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-FDB-002 | Notification | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-FDB-003 | Notification Toast | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FDB-002 | Notification | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-10 |
+| DGA-FDB-003 | Notification Toast | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-10 |
 | DGA-FDB-004 | Modal | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-08 |
 | DGA-FDB-005 | Tooltip | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-08 |
-| DGA-FDB-006 | Rating | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-STS-001 | Loading | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
+| DGA-FDB-006 | Rating | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-10 |
+| DGA-STS-001 | Loading | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-10 |
 | DGA-STS-002 | Progress Bar | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-09 |
 | DGA-STS-003 | Radial Stepper | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing and forced colors pass pending | unit, browser | 2026-12-09 |
 | DGA-STS-004 | Skeleton | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
@@ -297,6 +297,16 @@ Values read from the Figma export for components that are not built yet. They ar
 - DGA-DSP-011 Table: Sort and filter controls are 20px square, radius 4. Off: #f3f4f6, pressed #e5e7eb. Active (sorted up or down, or filter applied): #0d121c, hovered #1f2a37, pressed #4d5761. Focus 2px #161616 border.
 - DGA-DSP-011 Table: Accessibility note: the 20px sort and filter controls are below the 24px target size in WCAG 2.2 (2.5.8) unless the spacing exception applies; check when built.
 - DGA-DSP-011 Table: The sort control is separate from the header text in the drawing; whether the whole header is the sort button (the usual accessible pattern with aria-sort) is not shown.
+- DGA-FDB-002 Notification: Parts: Notification (Style Critical, Warning, Success, Info, Neutral; RTL True or False). One variant per style and direction, 1280 by 56. This is a full-width banner strip, not a card.
+- DGA-FDB-002 Notification: Layout: vertical auto layout with 24 by 8 padding; a Title row (gap 12, 24 horizontal padding) holding Feedback Icon 24px, Lead Text, Helper Text, an Actions area (Link and Button, hidden by default) and a 32px Button-Close. Text is 16/24: lead bold, helper regular. A 2px Vertical line sits at the bottom edge.
+- DGA-FDB-002 Notification: Colours (fill | text | line): Critical #fef3f2 | #b42318 | #d92d20; Warning #fffaeb | #b54708 | #dc6803; Success #ecfdf3 | #067647 | #079455; Info #eff8ff | #175cd3 | #1570ef; Neutral #f9fafb | #384250 | #161616. No radius, no shadow, no border.
+- DGA-FDB-002 Notification: Not shown: how long the banner stays, whether it is dismissible by default (the close button is visible in every variant), or whether it is inline in the page flow or fixed at the top. The Lead Text uses the sample 'Important:' with a colon.
+- DGA-FDB-002 Notification: Difference from Alert: the banner spans the page width with a bottom line, while the Alert is a bounded box with an accent bar. Not the same shape; treat as a separate component unless the owner decides otherwise (ADR 0014).
+- DGA-FDB-003 Notification Toast: Parts: Notification Toast (Type Neutral, Info, Critical/Error, Warning, Success; RTL; Mobile True or False). Desktop 484 by 148; mobile 343 by 260 (the actions stack).
+- DGA-FDB-003 Notification Toast: Card: white fill, radius 12, padding 24 by 16 on desktop and 16 by 16 on mobile, gap 16. Drop shadow 0 32 64 #101828 at 14 percent. An 8px Vertical line at the start edge on desktop (a bar along the top on mobile) in the type colour.
+- DGA-FDB-003 Notification Toast: Content: a 40px round Featured icon (fill by type), the Lead Text (16/24 semibold #1f2a37), the Helper Text (14/20 regular #384250), a 32px Button-Close, and an Actions row of two 68 by 32 buttons (side by side on desktop with a 40px start inset; stacked full width, 40px tall, on mobile).
+- DGA-FDB-003 Notification Toast: Colours (icon fill | line): Neutral #f9fafb | #e5e7eb; Info #eff8ff | #1570ef; Critical/Error #fef3f2 | #d92d20; Warning #fffaeb | #dc6803; Success #ecfdf3 | #079455.
+- DGA-FDB-003 Notification Toast: Not shown: placement on screen, enter and exit motion, auto dismiss time, stacking of several toasts. The design shows two action buttons in every sample, which the accessibility note in ADR 0014 treats as a reason not to auto dismiss.
 - DGA-FDB-004 Modal: Variant properties: RTL, Mobile. Parts: header (Center align), body (Content: Text or Placeholder), actions (Fill container, Stack, Center align).
 - DGA-FDB-004 Modal: Desktop 600px wide, mobile 320px wide. White fill, radius 8, padding 24, gap 8, shadow 0 32 64 spread -12 at 14% #101828. The mobile actions row is 112px tall against 32px on desktop, which suggests stacked buttons (inferred, not read).
 - DGA-FDB-004 Modal: Scrim (re-read 2026-12-08): the public Modal set (Modals page) has no overlay. Every "Background overlay" frame in the file (78, desktop 1440x960 and mobile 375x812) sits in the internal-only Modal sets and is a 16px background blur with no fill, so Figma gives no scrim colour or opacity. The colour is an Assumption until a reading exists.
@@ -305,6 +315,10 @@ Values read from the Figma export for components that are not built yet. They ar
 - DGA-FDB-005 Tooltip: Box 240px wide, radius 4, padding 8, gap 8, optional 18px icon. Beak 28x6.
 - DGA-FDB-005 Tooltip: Light: white fill, title #1f2a37 12/18 semibold, text #384250 12/18 regular. Inverted: fill #1f2a37, title #f9fafb, text #f3f4f6.
 - DGA-FDB-005 Tooltip: Shadow: 0 4 6 at 3% plus 0 12 16 at 8%, colour #101828.
+- DGA-FDB-006 Rating: Parts: Rating (Size Large 256 by 48, Medium 176 by 32, Small 136 by 24; Brand yes or no) made of five _RatingStar symbols (Size Large 48, Medium 32, Small 24; State Normal, Half, Selected, Pressed; Style Default or Brand).
+- DGA-FDB-006 Rating: Not shown: whether the rating can be edited or is display only, whether a value is printed next to the stars, how half values are entered, and any text label. There is no focus or disabled state in the export.
+- DGA-STS-001 Loading: Parts: Loading (Size xx Small 20px, x Small 24px and larger; Style Neutral or On-Color; Indicator 1 to 4). A spinner family with four indicator drawings per size and style.
+- DGA-STS-001 Loading: Not shown: motion timing, any label text, whether Indicator 1 to 4 are alternative shapes or animation frames.
 - DGA-STS-002 Progress Bar: Progress Bar variant properties: RTL, Size (Small, Medium, Large), Style (Primary, Neutral), Percentage (0% error, 20%, 50%, 100% success), Error, Success. Circular Progress Bar: RTL, Size (64, 80, 120, 160, 200px), Style (Primary, Neutral, Success, Error).
 - DGA-STS-002 Progress Bar: Linear bar 320px wide in the frames, with a label above and helper text below, gap 4. Track #f3f4f6, fully rounded. Heights: Small 4, Medium 8, Large 16. Large prints the percentage inside the filled part, 12px white, padding 8.
 - DGA-STS-002 Progress Bar: Fill: Primary #1b8354, Neutral #384250. Error fills the whole bar #d92d20 on a #d2d6db track with helper text #b42318 (6.57:1 on white). Success fills #079455 on #d2d6db with helper text #067647 (5.69:1).
