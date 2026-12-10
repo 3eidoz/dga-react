@@ -197,6 +197,26 @@ export const content = {
       calendarButton: "فتح التقويم",
       minError: "التاريخ يجب أن يكون في المستقبل",
     },
+    table: {
+      caption: "الطلبات المفتوحة",
+      scrollLabel: "الطلبات المفتوحة، قابلة للتمرير",
+      columns: { id: "رقم الطلب", service: "الخدمة", status: "الحالة", date: "التاريخ", amount: "المبلغ" },
+      rows: [
+        { id: "R-1042", service: "تجديد الهوية", status: "قيد المراجعة", date: "2026-12-01", amount: 120 },
+        { id: "R-1043", service: "رخصة قيادة", status: "مكتمل", date: "2026-12-03", amount: 300 },
+        {
+          id: "R-1044",
+          service: "نقل ملكية مركبة",
+          status: "بانتظار الدفع",
+          date: "2026-12-04",
+          amount: 150,
+        },
+        { id: "R-1045", service: "شهادة ميلاد", status: "مكتمل", date: "2026-12-07", amount: 20 },
+      ],
+      selectAll: "تحديد كل الطلبات",
+      selectRow: (id: string) => `تحديد الطلب ${id}`,
+      selectedCount: (n: number, total: number) => `تم تحديد ${n} من ${total} طلبات`,
+    },
     upload: {
       label: "صورة الهوية الوطنية",
       description: "PDF أو JPG أو PNG، بحد أقصى ٢ ميغابايت. يتحقق الخادم من الملف مرة أخرى.",
@@ -487,6 +507,26 @@ export const content = {
       error: "Choose a valid date",
       calendarButton: "Open calendar",
       minError: "The date must be in the future",
+    },
+    table: {
+      caption: "Open requests",
+      scrollLabel: "Open requests, scrollable",
+      columns: { id: "Request", service: "Service", status: "Status", date: "Date", amount: "Amount" },
+      rows: [
+        { id: "R-1042", service: "ID renewal", status: "In review", date: "2026-12-01", amount: 120 },
+        { id: "R-1043", service: "Driving license", status: "Complete", date: "2026-12-03", amount: 300 },
+        {
+          id: "R-1044",
+          service: "Vehicle transfer",
+          status: "Awaiting payment",
+          date: "2026-12-04",
+          amount: 150,
+        },
+        { id: "R-1045", service: "Birth certificate", status: "Complete", date: "2026-12-07", amount: 20 },
+      ],
+      selectAll: "Select all requests",
+      selectRow: (id: string) => `Select request ${id}`,
+      selectedCount: (n: number, total: number) => `${n} of ${total} requests selected`,
     },
     upload: {
       label: "National ID copy",

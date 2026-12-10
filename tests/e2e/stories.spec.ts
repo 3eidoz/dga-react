@@ -44,6 +44,9 @@ const stories = [
   "components-date-picker--calendars",
   "components-date-picker--states",
   "components-date-picker--controlled",
+  "components-table--variants",
+  "components-table--sorting",
+  "components-table--selection",
   "components-file-upload--single",
   "components-file-upload--multiple",
   "components-file-upload--states",
@@ -85,7 +88,7 @@ async function open(page: Page, story: string, locale: string) {
   await page.goto(`/iframe.html?id=${story}&viewMode=story&globals=locale:${locale};a11y.manual:!true`);
   await page
     .locator(
-      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-progress, .msh-steps, .msh-radial, .msh-upload, .msh-datepicker, .msh-skip-link, .msh-footer, .msh-tabs, .msh-toc, .msh-nav-header, .msh-second-nav, .msh-nav-drawer)",
+      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-progress, .msh-steps, .msh-radial, .msh-upload, .msh-datepicker, .msh-table-wrap, .msh-skip-link, .msh-footer, .msh-tabs, .msh-toc, .msh-nav-header, .msh-second-nav, .msh-nav-drawer)",
     )
     .first()
     .waitFor();
@@ -1195,5 +1198,47 @@ for (const locale of locales) {
     const hijri = (await fields.nth(1).locator("[data-type=year]").innerText()).trim();
     expect(gregorian).not.toBe(hijri);
     expect(Number(hijri.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))))).toBe(1448);
+  });
+}
+
+for (const locale of locales) {
+  test(`table ${locale.id}: scroll region, keyboard sort and selection, status words and 320px`, async ({
+    page,
+  }) => {
+    await open(page, "components-table--sorting", locale.id);
+    const sorting = page.getByTestId("sorting-table");
+    // A wide table scrolls inside its own named, focusable region and never widens the page.
+    await page.setViewportSize({ width: 320, height: 800 });
+    const region = sorting.locator("xpath=ancestor::div[contains(@class,'msh-table-wrap')]");
+    await expect(region).toHaveAttribute("tabindex", "0");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const sorts = sorting.locator("th[aria-sort] .msh-table__sort");
+    const amount = sorting.locator("th[aria-sort]").nth(2);
+    await expect(sorting.locator("th[aria-sort=ascending]")).toHaveCount(1);
+    await sorts.nth(2).focus();
+    await page.keyboard.press("Enter");
+    await expect(amount).toHaveAttribute("aria-sort", "ascending");
+    await expect(sorting.locator("th[aria-sort=ascending]")).toHaveCount(1);
+    await page.keyboard.press("Enter");
+    await expect(amount).toHaveAttribute("aria-sort", "descending");
+
+    await open(page, "components-table--selection", locale.id);
+    const table = page.getByTestId("selection-table");
+    const status = page.getByTestId("selection-status");
+    const all = table.locator("thead input[type=checkbox]");
+    await expect(all).toHaveJSProperty("indeterminate", true);
+    const first = table.locator("tbody input[type=checkbox]").first();
+    await first.focus();
+    await page.keyboard.press("Space");
+    await expect(first).toBeChecked();
+    await expect(table.locator("tbody tr[data-selected]")).toHaveCount(2);
+    await expect(status).toHaveText(/2/);
+    await all.check();
+    await expect(table.locator("tbody tr[data-selected]")).toHaveCount(4);
+    await expect(all).toHaveJSProperty("indeterminate", false);
+    // Forced colors keep the checked state visible.
+    await page.emulateMedia({ forcedColors: "active" });
+    await expect(first).toBeChecked();
   });
 }

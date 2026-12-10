@@ -274,6 +274,10 @@ First Wave 4 component, `DatePicker`: the interesting design choice is what cros
 
 Exercise 27: the day segment accepts 30 in a 29 day Hijri month and does not commit it. Write a failing test that shows it, then decide where a fix belongs: in this component (a wrapper that clamps), upstream in React Aria, or in the docs as a known limit. Argue the tradeoff.
 
+Second Wave 4 component, `Table`: the lesson is how to split one component across the server and client boundary. Everything with no state (`Table`, rows, cells, a sort header that is a link) has no `"use client"`, so it renders on the server. Only the parts with handlers or an effect (`TableSortHeaderCell`, the checkboxes) live in `table-interactive.tsx`. A server file must not pass a function to a client one, which is why the link version of sorting exists: it needs no function at all. Two smaller points: `indeterminate` is a DOM property with no HTML attribute, so the checkbox sets it in an effect on the input's ref; and the table never sorts or selects for itself, so the consumer owns that state and passes `sort` and `selected` down (controlled, as in `FileUpload`).
+
+Exercise 28: `TableRow` takes `selected` but a screen reader only hears the checkbox. Argue why `aria-selected` is not used here (ADR 0012 point 3), and what would have to change if the table became a `grid`.
+
 ## Pitfalls
 
 A timer after an event is a window in which the page is wrong: `useTabStop` fixed the tab stops in a `setTimeout` after focus, and a fast second Tab ran inside that window (an intermittent Chromium failure, fixed on `fix/radio-tab-stop-flake`). Do the work in the event itself when the state it needs is already settled; defer only when it is not (form reset). A flaky test is usually a real race the test happens to be fast enough to hit, so reproduce it before you retry it. Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).

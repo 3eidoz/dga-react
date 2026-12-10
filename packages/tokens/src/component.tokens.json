@@ -2021,5 +2021,115 @@
       "$value": "{color.black}",
       "$type": "color"
     }
+  },
+  "table": {
+    "header-height": {
+      "$value": "3rem",
+      "$type": "dimension"
+    },
+    "row-height": {
+      "$value": "4rem",
+      "$type": "dimension"
+    },
+    "row-height-compact": {
+      "$value": "3rem",
+      "$type": "dimension"
+    },
+    "cell-padding-inline": {
+      "$value": "{space.4}",
+      "$type": "dimension"
+    },
+    "cell-padding-block": {
+      "$value": "{space.2}",
+      "$type": "dimension"
+    },
+    "radius": {
+      "$value": "{radius.lg}",
+      "$type": "dimension"
+    },
+    "sort-size": {
+      "$value": "1.25rem",
+      "$type": "dimension"
+    },
+    "check-size": {
+      "$value": "1.25rem",
+      "$type": "dimension"
+    },
+    "check-radius": {
+      "$value": "{radius.xs}",
+      "$type": "dimension"
+    },
+    "header-background": {
+      "$value": "{color.neutral.100}",
+      "$type": "color"
+    },
+    "header-text": {
+      "$value": "{color.neutral.700}",
+      "$type": "color"
+    },
+    "cell-text": {
+      "$value": "{color.neutral.900}",
+      "$type": "color"
+    },
+    "border": {
+      "$value": "{color.neutral.300}",
+      "$type": "color"
+    },
+    "row-alternate": {
+      "$value": "{color.neutral.50}",
+      "$type": "color"
+    },
+    "row-hover": {
+      "$value": "{color.neutral.100}",
+      "$type": "color"
+    },
+    "row-selected": {
+      "$value": "{color.green.50}",
+      "$type": "color"
+    },
+    "sort-off": {
+      "$value": "{color.neutral.100}",
+      "$type": "color"
+    },
+    "sort-off-pressed": {
+      "$value": "{color.neutral.200}",
+      "$type": "color"
+    },
+    "sort-active": {
+      "$value": "{color.neutral.950}",
+      "$type": "color"
+    },
+    "sort-active-hover": {
+      "$value": "{color.neutral.800}",
+      "$type": "color"
+    },
+    "sort-active-pressed": {
+      "$value": "{color.neutral.600}",
+      "$type": "color"
+    },
+    "sort-icon-off": {
+      "$value": "{color.neutral.600}",
+      "$type": "color"
+    },
+    "sort-icon-active": {
+      "$value": "{color.white}",
+      "$type": "color"
+    },
+    "check-border": {
+      "$value": "{color.neutral.500}",
+      "$type": "color"
+    },
+    "check-checked": {
+      "$value": "{color.green.600}",
+      "$type": "color"
+    },
+    "check-mark": {
+      "$value": "{color.white}",
+      "$type": "color"
+    },
+    "focus-ring": {
+      "$value": "{color.black}",
+      "$type": "color"
+    }
   }
 }

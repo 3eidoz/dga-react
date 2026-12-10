@@ -34,7 +34,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-DSP-008 | Digital Stamp | official-component | Blocked | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-DSP-009 | Avatar | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-DSP-010 | Metric | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
-| DGA-DSP-011 | Table | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-07 |
+| DGA-DSP-011 | Table | official-component | In progress | P2 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-10 |
 | DGA-DSP-012 | Content Switcher | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-DSP-013 | Charts | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-DSP-014 | Structured List | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
@@ -176,6 +176,12 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-DSP-002 Card: featured icon and image are consumer supplied placeholders, no DGA icon set or imagery
 - DGA-DSP-002 Card: rating and custom-element slots are plain children, no dedicated parts
 - DGA-DSP-008 Digital Stamp: Reserved identity element; no asset may be shipped
+- DGA-DSP-011 Table: native table, not a grid (ADR 0012): no cell keyboard navigation and no column resize
+- DGA-DSP-011 Table: sorting and selection are controlled by the consumer; the table does not reorder rows
+- DGA-DSP-011 Table: the Figma filter header cell and the cell types (link, input, badge, status, switch, icon, actions, avatar) are not built; consumers put their own components in cells
+- DGA-DSP-011 Table: the sort icon is 20px as drawn but sits inside a button at least 24px tall (WCAG 2.5.8); both arrows show when the column is not sorted
+- DGA-DSP-011 Table: Table Header Cell Type Icon and Custom are not built as separate types
+- DGA-DSP-011 Table: no pagination or virtualization inside the table; use Pagination (ADR 0012)
 - DGA-FDB-004 Modal: scrim colour is an Assumption (alpha black 50%, no blur): Figma has no overlay in the public Modal set
 - DGA-FDB-004 Modal: on narrow screens the actions stack in DOM order, so the primary action is last; the Figma Mobile variant puts it first, which would make the visual and focus orders differ
 - DGA-FDB-004 Modal: the featured icon and close glyph are consumer supplied or placeholders; no DGA icon set
