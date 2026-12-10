@@ -84,7 +84,7 @@ The owner asked to start Wave 0 with the recommendations above: D1 run the open 
 
 ### Wave 0 status, 2026-12-10
 
-Done: size and Toast spike (`docs/reports/phase4-wave0-spike-report.md`, `scripts/spike-phase4-wave0.mjs`), ADRs 0014 to 0016 written as proposals. Not done: the Figma readings, because the `.fig` exports were not found locally. Wave 0 is not finished until they are recorded in the matrix and the owner accepts or revises the ADRs.
+Done: size and Toast spike (`docs/reports/phase4-wave0-spike-report.md`, `scripts/spike-phase4-wave0.mjs`), ADRs 0014 to 0016 written as proposals. Figma readings recorded 2026-12-10 for Notification, Notification Toast, Rating and Loading (the exports are in `~/Downloads/DGA/figma`, outside the repository; the first search missed the subfolder). Still to read: Search Box, Filtration, Skeleton and the five templates. ADR 0014 was revised after the reading, because Notification is a page-width banner and not an Alert variant. Wave 0 is not finished until the remaining readings are recorded and the owner accepts or revises the ADRs.
 
 ## 9. What I could not verify
 
