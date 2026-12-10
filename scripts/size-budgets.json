@@ -307,6 +307,14 @@
       "maxGzip": 23800,
       "maxIncrement": 6500
     },
+    "Rating": {
+      "maxGzip": 21500,
+      "maxIncrement": 3300
+    },
+    "RatingDisplay": {
+      "maxGzip": 1000,
+      "maxIncrement": 600
+    },
     "useToast": {
       "maxGzip": 400,
       "maxIncrement": 200

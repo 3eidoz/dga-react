@@ -78,6 +78,9 @@ export {
 } from "./navigation-header.js";
 export { MashrabiyaProvider, type MashrabiyaProviderProps } from "./provider.js";
 export { Pagination, paginationRange, type PaginationProps } from "./pagination.js";
+export { Rating, type RatingProps } from "./rating.js";
+export { RatingDisplay, type RatingDisplayProps } from "./rating-display.js";
+export type { RatingSize, RatingTone } from "./rating-star.js";
 export { Radio, RadioGroup, type RadioGroupProps, type RadioProps } from "./radio.js";
 export { SkipLink, type SkipLinkProps } from "./skip-link.js";
 export { TableOfContents, type TableOfContentsItem, type TableOfContentsProps } from "./table-of-contents.js";

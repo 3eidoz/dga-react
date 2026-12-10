@@ -42,7 +42,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-FDB-003 | Notification Toast | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-10 |
 | DGA-FDB-004 | Modal | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-08 |
 | DGA-FDB-005 | Tooltip | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-08 |
-| DGA-FDB-006 | Rating | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-10 |
+| DGA-FDB-006 | Rating | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-10 |
 | DGA-STS-001 | Loading | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-10 |
 | DGA-STS-002 | Progress Bar | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing pending | unit, browser | 2026-12-09 |
 | DGA-STS-003 | Radial Stepper | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing and forced colors pass pending | unit, browser | 2026-12-09 |
@@ -208,6 +208,13 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-FDB-005 Tooltip: the icon is consumer supplied and hidden from assistive technology; no DGA icon set
 - DGA-FDB-005 Tooltip: no stroke in Figma, so the border is transparent; it is painted in forced colours, where the beak is hidden
 - DGA-FDB-005 Tooltip: the layer (z-index) is a library token; Figma has none
+- DGA-FDB-006 Rating: two components, not one (ADR 0017): Rating is a radio group with whole values, RatingDisplay is a read-only image that supports half values; Figma does not say how the rating is used
+- DGA-FDB-006 Rating: the Figma Half and Pressed star states are covered by RatingDisplay half stars and the hover fill; keyboard and touch input is whole values only
+- DGA-FDB-006 Rating: the star colors are guesses (gold for the default style, green for Brand) because the export names no colors
+- DGA-FDB-006 Rating: the star is an original placeholder glyph; the DGA icon set is not redistributed
+- DGA-FDB-006 Rating: Figma shows no focus, disabled or label: focus uses the shared ring, disabled follows the other controls, the label is optional and aria-label is accepted instead
+- DGA-FDB-006 Rating: star names (such as 3 of 5) and the display text come from the consumer, because the library ships no strings
+- DGA-FDB-006 Rating: the hover fill is for a mouse only
 - DGA-STS-002 Progress Bar: the circular variant is a separate component (Radial Stepper, STS-003), not part of this one
 - DGA-STS-002 Progress Bar: a div with role progressbar instead of the native progress element, so the fill can be rounded and carry the figure inside the large bar
 - DGA-STS-002 Progress Bar: the success fill is success 700 (#067647), not the Figma #079455, because the white figure inside the large bar measures below 4.5:1 on #079455

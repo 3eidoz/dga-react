@@ -87,7 +87,7 @@ for (const name of [
 }
 // Field components reuse the label and message rules, so each file carries them and works without text-input.css.
 const field = wrap("msh.components", await source("text-input"));
-for (const name of ["textarea", "checkbox", "radio", "dropdown", "tooltip", "menu"]) {
+for (const name of ["textarea", "checkbox", "radio", "rating", "dropdown", "tooltip", "menu"]) {
   const css = wrap("msh.components", await source(name));
   // Overlay files carry the shared popover rules too; the tooltip needs no field rules.
   const popover = ["dropdown", "tooltip", "menu"].includes(name)

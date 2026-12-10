@@ -1,0 +1,125 @@
+.msh-rating {
+  --_size: var(--msh-rating-size-md);
+  --_filled: var(--msh-rating-filled);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--msh-space-2);
+  text-align: start;
+}
+
+.msh-rating[data-tone="brand"],
+.msh-rating-display[data-tone="brand"] {
+  --_filled: var(--msh-rating-filled-brand);
+}
+
+.msh-rating[data-size="lg"],
+.msh-rating-display[data-size="lg"] {
+  --_size: var(--msh-rating-size-lg);
+}
+
+.msh-rating[data-size="sm"],
+.msh-rating-display[data-size="sm"] {
+  --_size: var(--msh-rating-size-sm);
+}
+
+.msh-rating-display {
+  --_size: var(--msh-rating-size-md);
+  --_filled: var(--msh-rating-filled);
+}
+
+.msh-rating__items,
+.msh-rating-display {
+  display: inline-flex;
+  gap: var(--msh-rating-gap);
+}
+
+.msh-rating__item {
+  display: flex;
+}
+
+.msh-rating__star {
+  display: flex;
+  border-radius: 50%;
+  color: var(--msh-rating-empty);
+  cursor: pointer;
+}
+
+.msh-rating__star[data-filled] {
+  color: var(--_filled);
+}
+
+.msh-rating__star[data-hovered] {
+  background: var(--msh-rating-halo);
+}
+
+.msh-rating__star[data-focus-visible] {
+  outline: var(--msh-border-width-thick) solid var(--msh-rating-focus-ring);
+  outline-offset: var(--msh-space-0-5);
+}
+
+.msh-rating__star[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.msh-rating__glyph {
+  display: block;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  fill: currentColor;
+}
+
+.msh-rating-display__star {
+  position: relative;
+  display: block;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  color: var(--msh-rating-empty);
+}
+
+.msh-rating-display__star > :is(.msh-rating__glyph, .msh-rating-display__fill) {
+  position: absolute;
+  inset: 0;
+}
+
+.msh-rating-display__fill {
+  color: var(--_filled);
+}
+
+/* A half star clips the filled glyph to the start half of the star, whichever way the page runs. */
+.msh-rating-display__fill[data-half] {
+  clip-path: inset(0 50% 0 0);
+}
+
+.msh-rating-display__fill[data-half]:dir(rtl) {
+  clip-path: inset(0 0 0 50%);
+}
+
+@media (forced-colors: active) {
+  .msh-rating__star,
+  .msh-rating-display__star {
+    color: GrayText;
+  }
+
+  .msh-rating__star[data-filled],
+  .msh-rating-display__fill {
+    color: Highlight;
+  }
+
+  /* Empty stars are outlines and filled stars are solid, so the state is not carried by color alone. */
+  .msh-rating__glyph {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+
+  .msh-rating__star[data-filled] .msh-rating__glyph,
+  .msh-rating-display__fill .msh-rating__glyph {
+    fill: currentColor;
+  }
+
+  .msh-rating__star[data-focus-visible] {
+    outline-color: Highlight;
+  }
+}

@@ -28,6 +28,7 @@
     "./textarea.css": "./dist/textarea.css",
     "./checkbox.css": "./dist/checkbox.css",
     "./radio.css": "./dist/radio.css",
+    "./rating.css": "./dist/rating.css",
     "./dropdown.css": "./dist/dropdown.css",
     "./popover.css": "./dist/popover.css",
     "./tooltip.css": "./dist/tooltip.css",

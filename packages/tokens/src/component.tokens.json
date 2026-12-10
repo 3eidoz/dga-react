@@ -2343,5 +2343,43 @@
       "$value": "{color.red.600}",
       "$type": "color"
     }
+  },
+  "rating": {
+    "size-lg": {
+      "$value": "3rem",
+      "$type": "dimension"
+    },
+    "size-md": {
+      "$value": "2rem",
+      "$type": "dimension"
+    },
+    "size-sm": {
+      "$value": "1.5rem",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.1}",
+      "$type": "dimension"
+    },
+    "empty": {
+      "$value": "{color.neutral.300}",
+      "$type": "color"
+    },
+    "filled": {
+      "$value": "{color.gold.500}",
+      "$type": "color"
+    },
+    "filled-brand": {
+      "$value": "{color.green.600}",
+      "$type": "color"
+    },
+    "halo": {
+      "$value": "{color.neutral.100}",
+      "$type": "color"
+    },
+    "focus-ring": {
+      "$value": "{color.black}",
+      "$type": "color"
+    }
   }
 }
