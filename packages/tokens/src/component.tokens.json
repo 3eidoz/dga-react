@@ -2381,5 +2381,27 @@
       "$value": "{color.black}",
       "$type": "color"
     }
+  },
+  "search": {
+    "button-size": {
+      "$value": "2rem",
+      "$type": "dimension"
+    },
+    "button-radius": {
+      "$value": "0.5rem",
+      "$type": "dimension"
+    },
+    "button-color": {
+      "$value": "{color.neutral.700}",
+      "$type": "color"
+    },
+    "button-hover": {
+      "$value": "{color.neutral.100}",
+      "$type": "color"
+    },
+    "focus-ring": {
+      "$value": "{color.black}",
+      "$type": "color"
+    }
   }
 }

@@ -242,6 +242,14 @@ export const content = {
       display: "التقييم",
       average: "متوسط التقييم",
     },
+    search: {
+      label: "ابحث في الموقع",
+      placeholder: "اكتب كلمة البحث",
+      clear: "مسح البحث",
+      submit: "بحث",
+      description: "مثال: تجديد جواز السفر",
+      result: "نتيجة البحث عن",
+    },
     upload: {
       label: "صورة الهوية الوطنية",
       description: "PDF أو JPG أو PNG، بحد أقصى ٢ ميغابايت. يتحقق الخادم من الملف مرة أخرى.",
@@ -589,6 +597,14 @@ export const content = {
       of: "of",
       display: "Rating",
       average: "Average rating",
+    },
+    search: {
+      label: "Search the site",
+      placeholder: "Type a search term",
+      clear: "Clear search",
+      submit: "Search",
+      description: "For example: renew a passport",
+      result: "Search results for",
     },
     upload: {
       label: "National ID copy",
