@@ -21,7 +21,7 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 | DGA-FRM-009 | File Upload | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing of the upload flow pending | unit, browser | 2026-12-09 |
 | DGA-FRM-010 | Slider | official-component | Not started | P2 | not assessed | no | not assessed | none | 2026-12-03 |
 | DGA-FRM-011 | Progress Indicator (Steps) | official-component | Implemented | P2 | partial | automated | automated only; manual screen reader testing and forced colors pass pending | unit, browser | 2026-12-09 |
-| DGA-FRM-012 | Search Box | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-10 |
+| DGA-FRM-012 | Search Box | official-component | In progress | P2 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-10 |
 | DGA-FRM-013 | Tags | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-06 |
 | DGA-FRM-014 | Filtration | official-component | Not started | P2 | figma read, not built | no | not assessed | none | 2026-12-10 |
 | DGA-DSP-001 | Accordion | official-component | Partially aligned | P1 | partial | automated | automated only; manual screen reader testing pending | unit, SSR, browser | 2026-12-06 |
@@ -153,6 +153,14 @@ Generated from `docs/compliance/dga-traceability-matrix.json` by `pnpm matrix`. 
 - DGA-FRM-011 Progress Indicator (Steps): the connector length follows the available width instead of the fixed 158px step width
 - DGA-FRM-011 Progress Indicator (Steps): the tick is drawn in CSS; no DGA icon set
 - DGA-FRM-011 Progress Indicator (Steps): a status in words is required on every step (statusLabel), so the state is not carried by colour or shape alone
+- DGA-FRM-012 Search Box: the base search form only (ADR 0015); the suggestions layer is not built, so the row stays In progress
+- DGA-FRM-012 Search Box: Figma draws no submit button and does not say what the trailing icon does: the trailing icon is the submit button
+- DGA-FRM-012 Search Box: the Figma Read-only and Pressed states are not drawn separately; read-only and disabled follow TextInput
+- DGA-FRM-012 Search Box: the icons are original placeholder glyphs; the DGA icon set is not redistributed
+- DGA-FRM-012 Search Box: the field reuses the TextInput rules, so sizes (lg and md) and the three styles match Text Input
+- DGA-FRM-012 Search Box: the clear button exists only while there is text
+- DGA-FRM-012 Search Box: without onSearch the form is a plain GET form; with it the browser submit is stopped
+- DGA-FRM-012 Search Box: the result count announcement is the consumer's (a status region next to the results)
 - DGA-FRM-013 Tags: follows the Figma variants (six tones, outline, rounded, three sizes); the website page describes different styles (standard and status types, selected, neutral, inverted, subtle, transparent)
 - DGA-FRM-013 Tags: font sizes set by the owner (12px md and sm, 10px xs) because the Figma export does not resolve them per variant; xs is semibold, md and sm medium
 - DGA-FRM-013 Tags: pill shape uses the full radius token, Figma export shows the same 6px radius for Rounded

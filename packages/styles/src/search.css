@@ -1,0 +1,59 @@
+.msh-search {
+  margin: 0;
+}
+
+/* The browser draws its own clear control in a search input. The component has one. */
+.msh-search .msh-field__input::-webkit-search-cancel-button,
+.msh-search .msh-field__input::-webkit-search-decoration {
+  display: none;
+  appearance: none;
+}
+
+.msh-search__button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  box-sizing: border-box;
+  inline-size: var(--msh-search-button-size);
+  block-size: var(--msh-search-button-size);
+  margin-inline-end: var(--msh-space-1);
+  padding: 0;
+  border: 0;
+  border-radius: var(--msh-search-button-radius);
+  background: transparent;
+  color: var(--msh-search-button-color);
+  cursor: pointer;
+}
+
+.msh-search__button > svg {
+  inline-size: var(--msh-field-icon-size);
+  block-size: var(--msh-field-icon-size);
+}
+
+.msh-search__button:is(:hover, [data-hovered]) {
+  background: var(--msh-search-button-hover);
+}
+
+.msh-search__button:focus-visible,
+.msh-search__button[data-focus-visible] {
+  outline: var(--msh-border-width-thick) solid var(--msh-search-focus-ring);
+  outline-offset: calc(-1 * var(--msh-border-width-thick));
+}
+
+.msh-search__field[data-disabled] .msh-search__button {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+@media (forced-colors: active) {
+  .msh-search__button {
+    color: ButtonText;
+  }
+
+  .msh-search__button:focus-visible,
+  .msh-search__button[data-focus-visible] {
+    outline-color: Highlight;
+  }
+}

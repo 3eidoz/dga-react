@@ -49,6 +49,7 @@ const stories = [
   "components-toast--types",
   "components-rating--interactive",
   "components-rating--read-only",
+  "components-search-box--default",
   "components-table--variants",
   "components-table--sorting",
   "components-table--selection",
@@ -93,7 +94,7 @@ async function open(page: Page, story: string, locale: string) {
   await page.goto(`/iframe.html?id=${story}&viewMode=story&globals=locale:${locale};a11y.manual:!true`);
   await page
     .locator(
-      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-progress, .msh-steps, .msh-radial, .msh-upload, .msh-datepicker, .msh-table-wrap, .msh-notification, .msh-toast-demo, .msh-rating, .msh-rating-display, .msh-skip-link, .msh-footer, .msh-tabs, .msh-toc, .msh-nav-header, .msh-second-nav, .msh-nav-drawer)",
+      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-progress, .msh-steps, .msh-radial, .msh-upload, .msh-datepicker, .msh-table-wrap, .msh-notification, .msh-toast-demo, .msh-rating, .msh-rating-display, .msh-search, .msh-skip-link, .msh-footer, .msh-tabs, .msh-toc, .msh-nav-header, .msh-second-nav, .msh-nav-drawer)",
     )
     .first()
     .waitFor();
@@ -1298,5 +1299,23 @@ for (const locale of locales) {
     const last = await group.locator(".msh-rating__item").last().boundingBox();
     // The first star is at the start edge: left in English, right in Arabic.
     expect(locale.dir === "rtl" ? first!.x > last!.x : first!.x < last!.x).toBe(true);
+  });
+}
+
+for (const locale of locales) {
+  test(`search box ${locale.id}: Enter searches, Escape clears and the clear button returns focus`, async ({
+    page,
+  }) => {
+    await open(page, "components-search-box--default", locale.id);
+    const field = page.getByRole("searchbox").first();
+    await field.fill("passport");
+    await page.keyboard.press("Enter");
+    await expect(page.getByTestId("result")).toContainText("passport");
+    await page.keyboard.press("Escape");
+    await expect(field).toHaveValue("");
+    await field.fill("visa");
+    await page.locator(".msh-search__button").first().click();
+    await expect(field).toHaveValue("");
+    await expect(field).toBeFocused();
   });
 }

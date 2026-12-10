@@ -219,6 +219,18 @@ an optional `div.msh-notification__actions` and an optional `button.msh-notifica
 - the fade in applies only under `prefers-reduced-motion: no-preference`
 - ADR 0014: toasts with actions are persistent; use Notification for messages that must stay on the page
 
+## Search Box
+
+`form.msh-search[role="search"]` containing `.msh-field.msh-search__field[data-size][data-appearance]` with a `label.msh-field__label`,
+`div.msh-field__control` (a `span.msh-field__icon`, the `input.msh-field__input` of type search, an optional clear
+`button.msh-search__button` and the submit `button.msh-search__button`) and an optional `.msh-field__description`.
+
+- it reuses the TextInput field rules; `search.css` carries them, so it works without `text-input.css`
+- the browser's own clear control in a search input is hidden; the component draws one
+- the clear button is not in the markup while the field is empty
+- without JavaScript the form submits as a GET form to `action` with the input's `name`
+- suggestions are a later layer (ADR 0015) and have no markup yet
+
 ## Rating
 
 Input: `div.msh-rating[data-size][data-tone]` (a radio group) with an optional label and `div.msh-rating__items` holding

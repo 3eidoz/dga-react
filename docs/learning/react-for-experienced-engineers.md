@@ -290,6 +290,10 @@ Phase 4 Wave 2 starts with `Rating`: a case for choosing semantics before drawin
 
 Exercise 31: a half star is reachable in the display but not in the input. Argue why a keyboard cannot reach it without a second control, and sketch an API that would add half values later without a breaking change.
 
+`SearchBox` is a lesson in progressive enhancement. The component is a real `<form role="search" action method>`, so a server page can render it and it works with JavaScript off; `onSearch` is opt in and only then stops the browser submit. The clear button uses React Aria's `isEmpty` render prop instead of a CSS rule, so an empty field has no clear button in the DOM and a jsdom test can see that.
+
+Exercise 32: add a `defaultValue` read from the URL's `q` parameter in a Next.js server page and pass it to `SearchBox`. Explain why the component can stay uncontrolled and still show the query after a full page load.
+
 ## Pitfalls
 
 A timer after an event is a window in which the page is wrong: `useTabStop` fixed the tab stops in a `setTimeout` after focus, and a fast second Tab ran inside that window (an intermittent Chromium failure, fixed on `fix/radio-tab-stop-flake`). Do the work in the event itself when the state it needs is already settled; defer only when it is not (form reset). A flaky test is usually a real race the test happens to be fast enough to hit, so reproduce it before you retry it. Mutating state; keys from array indexes; effects used to compute values; premature `useMemo`; assuming "use client" means "not rendered on the server" (it is).
