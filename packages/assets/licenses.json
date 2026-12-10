@@ -1,0 +1,66 @@
+{
+  "$comment": "Licensing decisions for exported DGA assets. First matching rule wins. redistributable=true means the file is committed under packages/assets; false means it is written to the git-ignored packages/assets/restricted folder only. Changing a rule changes what is committed, so it is the owner's decision (docs/governance/dga-assets.md).",
+  "rules": [
+    {
+      "id": "open-fonts",
+      "match": {
+        "type": "font",
+        "category": ["IBM Plex Sans Arabic", "IBM Plex Sans", "Inter"]
+      },
+      "license": "OFL-1.1",
+      "redistributable": true,
+      "restrictions": "SIL Open Font License 1.1, from the Fontsource npm packages. The license text is committed next to the files. The fonts may be redistributed with the library; they may not be sold on their own."
+    },
+    {
+      "id": "local-and-unavailable-fonts",
+      "match": {
+        "type": "font"
+      },
+      "license": "proprietary-or-unverified",
+      "redistributable": false,
+      "restrictions": "Not under an open license, or the license is not verified. Not redistributed. Install the files locally, see docs/governance/dga-assets.md."
+    },
+    {
+      "id": "third-party-brand-icons",
+      "match": {
+        "type": "icon",
+        "category": ["Brands", "Cryptocurrency"]
+      },
+      "license": "third-party-trademark",
+      "redistributable": false,
+      "restrictions": "Logos of companies and coins. The trademarks belong to their owners, so these are kept local and are not redistributed."
+    },
+    {
+      "id": "dga-and-vision-logos",
+      "match": {
+        "type": "logo"
+      },
+      "license": "brand-mark-restricted",
+      "redistributable": false,
+      "restrictions": "Logos and marks of DGA and the Saudi Vision 2030 program. Brand marks are not covered by the permission request for design values. Use them only as DGA permits; kept local and not redistributed."
+    },
+    {
+      "id": "template-imagery",
+      "match": {
+        "type": "image"
+      },
+      "license": "undetermined-imagery",
+      "redistributable": false,
+      "restrictions": "Photographs, artwork and placeholder logos used in the Figma templates. Their authors and licences are not stated in the files (some show third-party company logos), so they are kept local and not redistributed."
+    },
+    {
+      "id": "dga-icons-owner-approved",
+      "match": {
+        "type": "icon"
+      },
+      "license": "unverified-owner-approved",
+      "redistributable": true,
+      "restrictions": "Committed on the owner's decision of 2026-12-10, before DGA answered the permission request (docs/governance/dga-permission-request.md, risk R1). The icon names follow the Hugeicons naming scheme, so the upstream licence of the set is also unverified. Both must be confirmed before any public release."
+    }
+  ],
+  "fallback": {
+    "license": "unknown",
+    "redistributable": false,
+    "restrictions": "No licensing rule matches this asset, so it is kept local until the owner decides."
+  }
+}

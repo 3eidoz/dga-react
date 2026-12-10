@@ -85,6 +85,7 @@ const stories = [
   "foundations-spacing-and-radius--spacing-and-radius",
   "foundations-elevation--elevation",
   "foundations-icons--icons",
+  "assets-browser--default",
 ];
 const locales = [
   { id: "ar-SA", dir: "rtl" },
@@ -95,7 +96,7 @@ async function open(page: Page, story: string, locale: string) {
   await page.goto(`/iframe.html?id=${story}&viewMode=story&globals=locale:${locale};a11y.manual:!true`);
   await page
     .locator(
-      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-progress, .msh-steps, .msh-radial, .msh-upload, .msh-datepicker, .msh-table-wrap, .msh-notification, .msh-toast-demo, .msh-rating, .msh-rating-display, .msh-search, .msh-skip-link, .msh-footer, .msh-tabs, .msh-toc, .msh-nav-header, .msh-second-nav, .msh-nav-drawer)",
+      "#storybook-root :is(.sg-page, .msh-button, .msh-field, .msh-alert, .msh-link, .msh-checkbox, .msh-radio, .msh-dropdown, .msh-tag, .msh-card, .msh-accordion, .msh-breadcrumbs, .msh-pagination, .msh-progress, .msh-steps, .msh-radial, .msh-upload, .msh-datepicker, .msh-table-wrap, .msh-notification, .msh-toast-demo, .msh-rating, .msh-rating-display, .msh-search, .msh-skip-link, .msh-footer, .msh-tabs, .msh-toc, .msh-nav-header, .msh-second-nav, .msh-nav-drawer, .asb)",
     )
     .first()
     .waitFor();

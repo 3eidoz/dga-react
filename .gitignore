@@ -13,3 +13,6 @@ coverage/
 .playwright-mcp/
 # Third-party design sources are never committed
 *.fig
+
+# DGA assets that are not licensed for redistribution stay local (docs/governance/dga-assets.md)
+packages/assets/restricted/

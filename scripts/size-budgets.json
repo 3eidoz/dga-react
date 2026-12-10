@@ -319,6 +319,10 @@
       "maxGzip": 71000,
       "maxIncrement": 14800
     },
+    "Icon": {
+      "maxGzip": 1000,
+      "maxIncrement": 600
+    },
     "RatingDisplay": {
       "maxGzip": 1000,
       "maxIncrement": 600

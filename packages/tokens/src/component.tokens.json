@@ -2403,5 +2403,11 @@
       "$value": "{color.black}",
       "$type": "color"
     }
+  },
+  "icon": {
+    "size": {
+      "$value": "1.5rem",
+      "$type": "dimension"
+    }
   }
 }

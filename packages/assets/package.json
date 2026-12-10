@@ -1,0 +1,30 @@
+{
+  "name": "@mashrabiya-ui/assets",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DGA icons and other visual assets exported from the Platforms Code Figma files, with a manifest. Unofficial; not affiliated with the Saudi Digital Government Authority. Licensing: see licenses.json and docs/governance/dga-assets.md.",
+  "type": "module",
+  "files": [
+    "icons",
+    "dist",
+    "fonts",
+    "manifest.json",
+    "licenses.json",
+    "icon-data.d.ts"
+  ],
+  "sideEffects": false,
+  "exports": {
+    "./icons/*.svg": "./icons/*.svg",
+    "./icons/*": {
+      "types": "./icon-data.d.ts",
+      "default": "./dist/icons/*.js"
+    },
+    "./manifest.json": "./manifest.json",
+    "./fonts/*": "./fonts/*",
+    "./logos/*": "./logos/*",
+    "./images/*": "./images/*"
+  },
+  "scripts": {
+    "build": "node ../../scripts/dga-assets/build-registry.mjs"
+  }
+}
